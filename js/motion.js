@@ -1,4 +1,4 @@
-// Aivo Design — движение по прокрутке. Сцены держатся на js/stage.js (GSAP + ScrollTrigger, плавная прокрутка Lenis).
+// Aivo Design: движение по прокрутке. Сцены держатся на js/stage.js (GSAP + ScrollTrigger, плавная прокрутка Lenis).
 // Без скрипта, при сбое и при «меньше движения» каждый раздел показывает готовый вид.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,25 +50,6 @@
   if (!window.Stage || !Stage.live) return;   // дальше — только сцены на GSAP
   const gsap = window.gsap;
 
-  // ── Сцена «Роспись»: роспись пишется на весь экран, сжимается и рассыпается на пять приложений
-  Scenes.signature = (root) => Stage.scene(root, {
-    hold: 2,
-    build(tl, { q, stage }) {
-      const big = q('.sig-big')[0], tiles = q('.sig-row .tl'), names = q('.sig-row b');
-      // откуда вылетает каждая плитка: из центра росписи
-      const from = (axis) => (i, el) => {
-        const r = el.getBoundingClientRect(), b = big.getBoundingClientRect();
-        return axis === 'x' ? (b.left + b.width / 2) - (r.left + r.width / 2) : (b.top + b.height / 2) - (r.top + r.height / 2);
-      };
-      const start = { x: from('x'), y: from('y'), scale: 2.2, autoAlpha: 0, rotate: (i) => (i - 2) * 9 };
-      gsap.set(tiles, start); gsap.set(names, { autoAlpha: 0, y: 14 });
-      tl.fromTo(big, { clipPath: 'inset(0% 66% 0% 0%)', scale: 1.06, autoAlpha: 1 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.4 }, 0)
-        .to(big, { scale: 0.3, autoAlpha: 0, duration: 0.18, ease: 'power2.in' }, 0.46)
-        .fromTo(tiles, start, { x: 0, y: 0, scale: 1, autoAlpha: 1, rotate: 0, duration: 0.26, stagger: 0.035, ease: 'power3.out', immediateRender: true }, 0.5)
-        .fromTo(names, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.12, stagger: 0.025, immediateRender: true }, 0.74);
-    },
-  });
-
   // ── «Aivo Scan в деле»: снимок стоит окном в середине и раскрывается на весь экран, потом выходит карточка
   Scenes.window = (root) => Stage.scene(root, {
     hold: 1.4,
@@ -83,13 +64,33 @@
   Stage.smooth();
   Stage.init();
 
+  // Первый экран (только большой экран): экраны внутри росписи медленно плывут вверх,
+  // потом роспись уменьшается к знаку в шапке, и знак в шапке встаёт на место
+  const hero = $('.hero'), box = $('.mbox'), mark = $('.top .wm .sig');
+  if (hero && box && mark) {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 900px)', () => {
+      const ST = { scrub: true };
+      const at = (el) => { let x = 0, y = 0; for (let e = el; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y }; };
+      const span = () => hero.offsetHeight;
+      gsap.to('.hero .dr', { y: -300, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: () => '+=' + span(), invalidateOnRefresh: true, ...ST } });
+      const fly = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: () => '+=' + span(), invalidateOnRefresh: true, ...ST } });
+      // центр знака в шапке: шапка всегда у верха экрана, знак стоит у левого края ссылки .wm
+      const dot = () => { const r = mark.parentNode.getBoundingClientRect(); return { x: r.left + 16, y: r.top + r.height / 2 }; };
+      fly.to(box, {
+        x: () => dot().x - (at(box).x + box.offsetWidth / 2),
+        y: () => dot().y - (at(box).y + box.offsetHeight / 2 - at(hero).y - span()),
+        scale: () => 70 / box.offsetWidth,
+        ease: 'power1.in', duration: 1,
+      }, 0)
+        .to(box, { autoAlpha: 0, duration: 0.25, ease: 'none' }, 0.6)
+        .fromTo(mark, { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'power2.out', immediateRender: true }, 0.75);
+      return () => { gsap.set(mark, { clearProps: 'all' }); };
+    });
+  }
+
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const ST = { scrub: true };
-    // Первый экран уходит: слова поднимаются и бледнеют, телефон чуть оседает
-    gsap.to('.htext, .hlist', { yPercent: -8, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', ...ST } });
-    gsap.to('.hfield .phone-frame', { yPercent: 8, scale: 0.94, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', ...ST } });
-
     // «Обо мне»: первая фраза наливается чернилами, слово за словом
     const fill = $('[data-fill]');
     if (fill) {

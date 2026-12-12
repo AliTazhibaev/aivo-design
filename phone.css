@@ -1,0 +1,25 @@
+/* Aivo Design: рамка iPhone вокруг настоящих снимков экранов. Общая для главной и страницы Aivo Quran. */
+:root{
+  --pf-m1:#9da2aa; --pf-m2:#4a4e55; --pf-m3:#d6d9de; --pf-m4:#5b5f66; --pf-m5:#2e3136; --pf-m6:#a9adb4; --pf-m7:#60646b;
+  --pf-b1:#4f535a; --pf-b2:#b4b8bf; --pf-b3:#6b6f76; --pf-c1:#2a2d31; --pf-c2:#6d7178;
+  --pf-glass:#050506; --pf-on-glass:#F7F7F5; --pf-on-light:#111113;
+  --pf-shade-1:rgba(0,0,0,.55); --pf-shade-2:rgba(0,0,0,.22); --pf-rim:rgba(255,255,255,.07);
+  --pf-glare:rgba(255,255,255,.12); --pf-glare-0:rgba(255,255,255,0); --pf-home-d:rgba(255,255,255,.85); --pf-home-l:rgba(0,0,0,.8);
+}
+.phone-frame{--pw:calc(var(--h)*0.455);--sw:calc(var(--pw) - 14px);position:relative;width:var(--pw);padding:2.5px;border-radius:calc(var(--sw)*.125 + 7px);background:linear-gradient(135deg,var(--pf-m1) 0%,var(--pf-m2) 14%,var(--pf-m3) 30%,var(--pf-m4) 48%,var(--pf-m5) 66%,var(--pf-m6) 86%,var(--pf-m7) 100%);box-shadow:0 60px 100px -40px var(--pf-shade-1),0 24px 48px var(--pf-shade-2)}
+.pf-bezel{padding:4.5px;border-radius:calc(var(--sw)*.125 + 4.5px);background:var(--pf-glass);box-shadow:inset 0 0 0 1px var(--pf-rim)}
+.pf-screen{position:relative;border-radius:calc(var(--sw)*.125);overflow:hidden;background:var(--pf-glass)}
+.pf-screen::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(118deg,var(--pf-glare) 0%,var(--pf-glare-0) 30%)}
+.phone-frame .shots{aspect-ratio:440/956;position:relative}
+.phone-frame .shots>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone-frame .shots.pad{background:var(--pad)}.phone-frame .shots.pad>img{inset:auto;top:5.4%;left:0;width:100%;height:auto}
+.phone-island{position:absolute;z-index:3;top:calc(var(--sw)*.025);left:50%;width:calc(var(--sw)*.286);height:calc(var(--sw)*.084);transform:translateX(-50%);border-radius:99px;background:var(--pf-glass)}
+.pf-status{position:absolute;z-index:3;left:0;right:0;top:calc(var(--sw)*.025);height:calc(var(--sw)*.084);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--sw)*.085) 0 calc(var(--sw)*.11);color:var(--pf-on-glass);font:600 calc(var(--sw)*.039)/1 var(--font);letter-spacing:-.01em}
+.pf-status i{display:flex;align-items:center;gap:calc(var(--sw)*.014)}
+.pf-status svg{height:calc(var(--sw)*.03);width:auto}.pf-status svg.bat{height:calc(var(--sw)*.034)}
+.pf-home{position:absolute;z-index:3;left:50%;bottom:calc(var(--sw)*.018);transform:translateX(-50%);width:calc(var(--sw)*.32);height:calc(var(--sw)*.012);border-radius:99px;background:var(--pf-home-d)}
+.phone-frame.lt .pf-status{color:var(--pf-on-light)}.phone-frame.lt .pf-home{background:var(--pf-home-l)}
+.pf-btn{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,var(--pf-b1),var(--pf-b2) 60%,var(--pf-b3))}
+.pf-btn.l{left:-2px}.pf-btn.r{right:-2px;background:linear-gradient(90deg,var(--pf-b3),var(--pf-b2) 40%,var(--pf-b1))}
+.pf-action{top:17%;height:4.2%}.pf-vol1{top:24%;height:7.5%}.pf-vol2{top:33%;height:7.5%}.pf-side{top:26%;height:11%}
+.pf-btn.pf-cam{top:57%;height:6.5%;background:linear-gradient(90deg,var(--pf-c1),var(--pf-c2))}

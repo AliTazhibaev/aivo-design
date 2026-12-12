@@ -9,8 +9,8 @@
 html.js .scene.is-live { height: calc((var(--hold, 2) + 1) * 100svh); }
 html.js .scene.is-live > .scene-stage {
   position: sticky;
-  top: 0;
-  height: 100svh;
+  top: var(--stage-top, 0px);   /* под липкой шапкой страницы, если она есть */
+  height: calc(100svh - var(--stage-top, 0px));
   overflow: clip;       /* clip, not hidden: hidden would make the stage a scroll container */
   contain: layout paint;
 }
