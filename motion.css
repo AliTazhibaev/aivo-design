@@ -41,13 +41,13 @@
 /* ── Сцена «Роспись»: готовый вид (без движения) — заголовок и пять плиток */
 .sigscene{background:var(--bg)}
 .sigscene .scene-stage{padding:clamp(96px,11vw,176px) var(--m) clamp(72px,8vw,120px);display:grid;gap:clamp(40px,5vw,72px)}
-.sig-h{font-size:var(--s-h2);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.sig-h{font-size:var(--s-h2);font-weight:600;letter-spacing:-.03em;line-height:.95}
 .sig-big{display:none}
 .sig-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,24px)}
 .sig-row a{display:grid;gap:14px;text-decoration:none;color:var(--ink)}
 .sig-row .tl{aspect-ratio:1;border-radius:22.5%;background:var(--c);color:var(--f,#fff);display:grid;place-items:center;transition:transform .4s var(--ease-out)}
 .sig-row .tl .sig{width:100%;height:100%}
-.sig-row b{font-size:clamp(18px,1.9vw,28px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.sig-row b{font-size:clamp(18px,1.9vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .sig-row span.d{display:block;font-size:var(--s-sm);font-weight:400;color:var(--muted);letter-spacing:0;margin-top:4px}
 @media (hover:hover) and (pointer:fine){.sig-row a:hover .tl{transform:translateY(-6px)}}
 @media (max-width:767px){.sig-row{grid-template-columns:repeat(3,1fr);row-gap:28px}.sig-row span.d{display:none}}

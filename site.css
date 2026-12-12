@@ -6,6 +6,7 @@
   --m:clamp(16px,3.2vw,48px);
   --s-sm:16px; --s-body:18px; --s-h3:clamp(32px,3.4vw,48px); --s-h2:clamp(44px,5.6vw,84px); --s-h1:clamp(46px,6.6vw,108px);
   --ease:cubic-bezier(.2,.7,.2,1);
+  --ink-3:#8A8A84; --ink-4:#5E5E59; --ink-5:#D6D3CE; --ink-6:#A8A29E; --on-scan:#04231C;
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -13,7 +14,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--s-body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:.98;text-wrap:balance}
 p{margin:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
 ::selection{background:var(--ink);color:var(--bg)}
@@ -30,7 +31,7 @@ p{margin:0}
 
 /* Шапка */
 .nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);padding:18px var(--m);position:relative;z-index:5}
-.wm{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.wm{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:600;font-size:20px;letter-spacing:0;text-decoration:none}
 .wm .sig{width:44px;height:44px;margin:-6px}
 .nav a.nl{text-decoration:none;font-weight:500;padding:12px 0;position:relative}
 .nav a.nl::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
