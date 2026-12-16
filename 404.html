@@ -54,15 +54,15 @@
   <p id="invcode" style="font-size:clamp(40px,8vw,64px);font-weight:800;letter-spacing:.18em"></p>
   <p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
     <a id="invopen" class="btn" href="#">Открыть в Aivo Quran</a>
-    <a class="btn" style="background:var(--surface);color:var(--ink)" href="/quran/">Скачать приложение</a>
+    <a id="invstore" class="btn" style="background:var(--surface);color:var(--ink)" href="https://apps.apple.com/app/id6837655402">Скопировать код и открыть App Store</a>
   </p>
-  <p style="margin-top:24px;font-size:15px;line-height:1.5;color:var(--muted)">Если приложение уже стоит, но не открылось: зайдите во вкладку «Группы» → «Есть код приглашения?» и введите код.</p>
+  <p style="margin-top:24px;font-size:15px;line-height:1.5;color:var(--muted)">Нет приложения? Нажмите «Скопировать код и открыть App Store», установите Aivo Quran и откройте его: оно предложит вставить скопированный код. Если приложение уже стоит, но не открылось: зайдите во вкладку «Группы» → «Есть код приглашения?» и введите код.</p>
 </section>
 <script>
 (function(){var m=location.pathname.match(/^\/quran\/j\/([A-Za-z0-9]{6})\/?$/);if(!m)return;var c=m[1].toUpperCase();
 document.title='Приглашение в хатм — Aivo Quran';
 var d=document.querySelector('.doc');if(d)d.style.display='none';var s=document.getElementById('invite');s.hidden=false;
-document.getElementById('invcode').textContent=c;document.getElementById('invopen').href='aivoquran://j/'+c;})();
+document.getElementById('invcode').textContent=c;document.getElementById('invopen').href='aivoquran://j/'+c;var st=document.getElementById('invstore');st.addEventListener('click',function(e){e.preventDefault();var go=function(){location.href=st.href};try{navigator.clipboard.writeText(c).then(go,go)}catch(x){go()}});})();
 </script>
 </main>
 <footer class="mini"><span>© 2026 Aivo Design · Али Тажибаев</span><span><a href="/">aivodesign.site</a> · <a href="/diary/privacy.html">Конфиденциальность Aivo Diary</a> · <a href="/quran/privacy.html">Конфиденциальность Aivo Quran</a></span></footer>
