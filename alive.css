@@ -1,0 +1,91 @@
+/* Aivo Design: «живой» слой. Отклик на мышь и касание, живой первый экран, сцены при прокрутке.
+   Всё включается только классами, которые ставит js/alive.js:
+   .al       скрипт работает;
+   .al-move  человек не просил «меньше движения»;
+   .al-fine  есть мышь (hover:hover и pointer:fine).
+   Без скрипта страница прежняя.
+   Темп: отклик .18s (--ease-out), возврат и появление .7–1s (--ease-expo), смена цвета 1.2s (--ease-in-out). */
+
+@property --al-c{syntax:'<color>';inherits:false;initial-value:#00D4AA}
+
+/* ── Полоса прогресса прокрутки: по нижнему краю шапки, цветом текущего приложения */
+.al-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--al-c);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;transition:--al-c 1.2s var(--ease-in-out)}
+
+/* ── Первый экран: одно мягкое поле цвета за росписью; слова и роспись поверх */
+.al .hero{position:relative}
+.al .hero>.htext,.al .hero>.hmark{position:relative;z-index:1}
+.al-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.al-aura{--s:min(1100px,110vmin);position:absolute;left:calc(62% - var(--s)/2);top:calc(50% - var(--s)/2);width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--al-c) 18%,transparent),color-mix(in srgb,var(--al-c) 6%,transparent) 58%,transparent);
+  transition:--al-c 1.2s var(--ease-in-out)}
+@media (max-width:899px){.al-aura{left:calc(50% - var(--s)/2);top:calc(26% - var(--s)/2)}}
+@media (prefers-reduced-motion:no-preference){
+  .al-move .al-aura{animation:al-drift 21s ease-in-out infinite alternate}
+  /* приглушённые экраны внутри росписи медленно дышат */
+  .al-move .mbox .gh{animation:al-breathe 9s ease-in-out infinite alternate}
+  .al-hero-off .al-aura,.al-hero-off .mbox .gh{animation-play-state:paused}
+}
+@keyframes al-drift{from{transform:translate(-4%,3%) scale(1)}to{transform:translate(4%,-3%) scale(1.06)}}
+@keyframes al-breathe{from{opacity:1}to{opacity:.8}}
+
+/* Роспись сама показывает приложения по очереди: экран текущего проступает чуть ярче.
+   Наведение на подпись (data-on) главнее, тогда очередь не видна. */
+.mbox[data-al="scan"]:not([data-on]) .gh .p-scan,.mbox[data-al="diary"]:not([data-on]) .gh .p-diary,.mbox[data-al="quran"]:not([data-on]) .gh .p-quran,.mbox[data-al="pro"]:not([data-on]) .gh .p-pro,.mbox[data-al="cut"]:not([data-on]) .gh .p-cut{opacity:.7}
+.al-move .mbox .gh .p{transition:opacity 1.2s var(--ease-in-out)}
+.al-move .mbox[data-on] .gh .p{transition-duration:.35s}
+
+/* ── Курсор-след: тонкое кольцо идёт за мышью. Системный курсор остаётся. */
+.al-cursor{position:fixed;left:0;top:0;z-index:60;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s ease,--al-c 1.2s var(--ease-in-out)}
+.al-cursor.on{opacity:1}
+.al-cursor i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:1.5px solid #FCFCFA;box-shadow:0 0 0 1px rgba(21,21,23,.45);transition:transform .7s var(--ease-expo),background-color .3s ease}
+.al-cursor.is-link i{transform:scale(1.6);background-color:color-mix(in srgb,var(--al-c) 22%,transparent)}
+.al-cursor.is-down i{transform:scale(.8);transition-duration:.18s}
+.al-cursor.is-link.is-down i{transform:scale(1.35)}
+
+/* ── Магнитные кнопки: кнопка тянется к мыши. translate складывается с прежним transform.
+   У кнопок с .rise сохраняем их появление (opacity и transform .7s с задержкой). */
+.al-fine .btn{transition:transform .14s var(--ease-out),background-color .18s ease,color .18s ease,translate .7s var(--ease-expo)}
+.al-fine .btn.rise{transition:opacity .7s var(--ease),transform .7s var(--ease),translate .7s var(--ease-expo);transition-delay:calc(var(--i,0)*80ms),calc(var(--i,0)*80ms),0s}
+.al-fine .btn.al-mag{transition-property:transform,background-color,color,translate;transition-duration:.14s,.18s,.18s,.18s;transition-timing-function:var(--ease-out);transition-delay:0s}
+
+/* ── Волна от касания (палец и перо; у мыши отклик даёт кольцо и магнит) */
+.al-move .btn,.al-move .clinks a{position:relative;overflow:hidden;isolation:isolate}
+.al-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);pointer-events:none;z-index:-1;animation:al-ripple .7s var(--ease-out) forwards}
+@keyframes al-ripple{to{transform:scale(1);opacity:0}}
+
+/* ── Телефон в рамке наклоняется за мышью, по стеклу скользит блик */
+.al-glare{position:absolute;inset:0;z-index:6;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .7s var(--ease-expo);
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.18),rgba(255,255,255,0) 46%)}
+.frame.al-lit .al-glare{opacity:1}
+.al-fine .frame .soon{position:relative}
+
+/* ── Заказать: линия с точками слева от шагов, наполняется при прокрутке */
+.al .osteps{position:relative;padding-left:48px}
+.al .osteps::before,.al .osteps::after{content:"";position:absolute;left:5px;top:0;bottom:0;width:4px;border-radius:2px}
+.al .osteps::before{background:rgba(242,242,240,.14)}
+.al .osteps::after{background:var(--al-fc,var(--scan-lt));transform-origin:50% 0;transform:scaleY(1);transition:background-color 1.2s var(--ease-in-out)}
+.al-move .osteps::after{transform:scaleY(var(--al-r,0))}
+.al .osteps li{position:relative}
+.al .osteps li:nth-child(1){--dot:var(--scan-lt)}.al .osteps li:nth-child(2){--dot:var(--diary-lt)}.al .osteps li:nth-child(3){--dot:var(--gold)}.al .osteps li:nth-child(4){--dot:var(--cut-lt)}
+.al .osteps li::before{content:"";position:absolute;left:-48px;top:calc(clamp(40px,4.6vw,72px)*.47 - 7px);width:14px;height:14px;border-radius:50%;background:var(--dot);z-index:1;transition:background-color .4s ease,transform .7s var(--ease-expo)}
+.al-move .osteps li:not(.al-hit)::before{background:#5E5E59;transform:scale(.72)}
+@media (max-width:899px){.al .osteps{padding-left:36px}.al .osteps li::before{left:-36px}}
+
+/* ── Обо мне: цифры поднимаются, подписи выходят следом */
+@media (prefers-reduced-motion:no-preference){
+  .al-move .fig3 b{transform:scale(.84);transform-origin:0 100%;opacity:.2;transition:transform 1s var(--ease-expo),opacity .7s var(--ease-out)}
+  .al-move .fig3 li>span{opacity:0;translate:0 14px;transition:opacity .7s var(--ease-out) .18s,translate 1s var(--ease-expo) .18s}
+  .al-move .fig3 li.al-in b{transform:none;opacity:1}
+  .al-move .fig3 li.al-in>span{opacity:1;translate:0 0}
+  .al-move .fig3 li:nth-child(2) :is(b,span){transition-delay:.09s}.al-move .fig3 li:nth-child(3) :is(b,span){transition-delay:.18s}
+}
+
+/* ── Связаться: под номером рисуется черта, когда цифры докрутились */
+@media (prefers-reduced-motion:no-preference){
+  .al-move .contact .phone{position:relative;justify-self:start}
+  .al-move .contact .phone::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:4px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease-expo) .7s}
+  .al-move .contact .phone.in::after{transform:scaleX(1)}
+  .al-move .contact .phone:hover{text-decoration:none}
+}
+
+@media (prefers-reduced-motion:reduce){.al-cursor,.al-ripple{display:none}}
