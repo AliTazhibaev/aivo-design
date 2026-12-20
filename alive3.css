@@ -1,0 +1,96 @@
+/* Aivo Design: третий слой, для заказчика. Раздел «Соберите своё приложение» (живой макет в телефоне)
+   и нижняя полоса «Написать» на телефоне. Раздел виден и без скрипта: заголовок, текст, кнопка WhatsApp. */
+
+/* ── Шапка: на средних экранах пять пунктов тесно; «Обо мне» остаётся в подвале и в прокрутке */
+@media (max-width:1079px){.nav a.nl[href="#about"]{display:none}}
+
+/* ── Раздел: поле цвета выбранного приложения, слева выбор, справа телефон */
+.build{--acc:#00D4AA;--acc-ink:#04231C;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:40px;align-items:start;
+  padding:clamp(96px,10vw,160px) var(--m);background:var(--surface);background:color-mix(in srgb,var(--acc) 16%,var(--bg));color:var(--ink);transition:background-color 1.2s var(--ease-in-out)}
+.bhead{grid-column:1/7;display:grid;gap:24px}
+.build h2{font-size:var(--s-h2)}
+.bhead p{font-size:21px;line-height:1.45;max-width:26em}
+.bform{grid-column:1/7;display:grid;gap:28px;min-width:0}
+.bform>.btn{justify-self:start}
+.b-form{display:grid;gap:28px;min-width:0}
+.bnote{grid-column:1/7;font-size:var(--s-body);line-height:1.5;max-width:32em;color:var(--muted)}
+
+/* выбор: те же капсулы, что у кнопок сайта */
+.bform fieldset{margin:0;padding:0;border:0;min-width:0}
+.bform legend,.b-lbl{display:block;padding:0;margin-bottom:12px;font-size:16px;font-weight:500;color:var(--muted)}
+.b-chips{display:flex;flex-wrap:wrap;gap:8px}
+.b-chip{position:relative;display:inline-flex}
+.b-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.b-chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(28,25,23,.07);color:var(--ink);font-size:16px;font-weight:500;transition:background-color .18s ease,color .18s ease,transform .14s var(--ease-out)}
+.b-chip input:checked+span{background:var(--ink);color:var(--bg)}
+.b-chip input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.b-chip input:active+span{transform:scale(.96)}
+.b-big span{min-height:52px;padding:0 22px;font-size:17px}
+@media (hover:hover) and (pointer:fine){.b-chip:hover input:not(:checked)+span{background:rgba(28,25,23,.13)}}
+.b-sw span{width:44px;min-height:44px;padding:0;border-radius:50%;background:var(--c)}
+.b-sw input:checked+span{background:var(--c);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.bform input[type="text"]{width:100%;max-width:420px;min-height:52px;padding:12px 18px;border:0;border-radius:999px;background:var(--paper);color:var(--ink);font:400 17px/1.3 var(--font)}
+.bform input[type="text"]::placeholder{color:var(--ink-3)}
+.bform input[type="text"]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.b-send{display:grid;gap:16px;justify-items:start}
+.b-msg{font-size:16px;line-height:1.5;color:var(--muted);max-width:34em;white-space:pre-line}
+.b-msg b{color:var(--ink);font-weight:500}
+
+/* телефон: держится рядом, пока человек выбирает */
+.bphone{grid-column:8/13;grid-row:1/span 3;position:sticky;top:calc(var(--hdr) + 40px);display:grid;justify-items:center;gap:16px;margin:0;--h:min(72svh,640px)}
+.bphone figcaption{font-size:15px;color:var(--muted);text-align:center}
+.bphone .phone-frame{transition:transform .7s var(--ease-expo)}
+
+/* экран внутри телефона: макет приложения в цвете, который выбрал человек */
+.a3-app{position:absolute;inset:0;background:#F6F6F3;color:#1C1917;font-size:calc(var(--sw)*.052);line-height:1.3;padding:17% 6% 8%;display:flex;flex-direction:column;gap:.9em;overflow:hidden;text-align:left}
+.a3-top{display:flex;align-items:center;gap:.7em;min-width:0}
+.a3-ico{width:2.7em;height:2.7em;border-radius:.75em;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;flex:none;transition:background-color .6s ease,color .6s ease}
+.a3-ico svg{width:118%;height:118%}
+.a3-top>div{min-width:0}
+.a3-name{display:block;font-weight:600;font-size:1.3em;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a3-sub{display:block;font-size:.8em;color:#57534E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a3-card{border-radius:1em;background:var(--acc);color:var(--acc-ink);padding:1em 1.1em;transition:background-color .6s ease,color .6s ease}
+.a3-card span{display:block;font-size:.85em;opacity:.8}
+.a3-card b{display:block;margin-top:.15em;font-size:2.5em;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.a3-rows{display:grid;gap:.5em}
+.a3-row{display:flex;align-items:center;gap:.7em;padding:.65em .7em;border-radius:.85em;background:#fff}
+.a3-row i{width:2.1em;height:2.1em;border-radius:.6em;background:color-mix(in srgb,var(--acc) 32%,#fff);display:grid;place-items:center;font-style:normal;font-weight:600;flex:none}
+.a3-row>div{min-width:0}
+.a3-row b{display:block;font-weight:600;font-size:.95em}
+.a3-row small{display:block;font-size:.82em;color:#57534E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a3-empty{font-size:.85em;color:#57534E}
+.a3-tabs{margin-top:auto;display:flex;justify-content:space-around;gap:.3em;padding:.55em .4em;border-radius:1.1em;background:#fff}
+.a3-tabs:empty{display:none}
+.a3-tabs span{display:grid;justify-items:center;gap:.25em;min-width:0;font-size:.72em;color:#8A8A84}
+.a3-tabs small{font-size:1em;max-width:6.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a3-tabs i{width:2.3em;height:2.3em;border-radius:.75em;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:1.15em;background:#EFEFEB;color:#1C1917}
+.a3-tabs .on{color:#1C1917}
+.a3-tabs .on i{background:var(--acc);color:var(--acc-ink)}
+@media (prefers-reduced-motion:no-preference){
+  .a3-row.new{animation:a3-in .7s var(--ease-expo) both}
+  .a3-pop{animation:a3-pop .5s var(--ease-expo)}
+}
+@keyframes a3-in{from{opacity:0;translate:0 .9em}}
+@keyframes a3-pop{from{transform:scale(.96)}}
+
+@media (max-width:899px){
+  .bhead,.bform,.bnote{grid-column:1/-1}
+  .bphone{grid-column:1/-1;grid-row:auto;position:static;--h:min(66svh,520px)}
+  .bhead{order:0}.bphone{order:1}.bform{order:2}.bnote{order:3}
+}
+
+/* ── Телефон: нижняя полоса «Написать», пока на экране нет своей кнопки WhatsApp */
+.a3-bar{display:none}
+/* на телефоне поднимаем надпись пасхалки над полосой */
+html:has(.a3-bar.on) .al2-toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+@media (max-width:899px){
+  .a3-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px var(--m) calc(10px + env(safe-area-inset-bottom));background:var(--night);color:var(--on-night);text-decoration:none;
+    transform:translateY(110%);visibility:hidden;transition:transform .5s var(--ease-expo),visibility 0s .5s}
+  .a3-bar.on{transform:none;visibility:visible;transition:transform .5s var(--ease-expo),visibility 0s}
+  .a3-bar span{display:grid;gap:2px;font-size:14px;color:var(--night-muted);line-height:1.3}
+  .a3-bar span b{font-size:17px;font-weight:600;color:var(--on-night)}
+  .a3-bar em{font-style:normal;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--tint,var(--scan));color:var(--tint-ink,var(--on-scan));font-weight:600;font-size:16px;flex:none}
+  .a3-bar:focus-visible{outline:3px solid var(--on-night);outline-offset:-6px}
+}
+@media (max-width:899px) and (prefers-reduced-motion:reduce){.a3-bar,.a3-bar.on{transition:none}}

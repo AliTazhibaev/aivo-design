@@ -2,7 +2,7 @@
 // 1) Перо: за курсором на первом экране тянется чернильный след цветом текущего приложения.
 // 2) Цвет сайта: человек выбирает приложение, сайт перекрашивается; выбор хранится только в localStorage
 //    этого браузера и только после нажатия.
-// 3) Конструктор заказа: для чего, где, языки, пара слов о задаче; кнопка WhatsApp получает готовое сообщение.
+// 3) Конструктор заказа переехал в js/alive3.js (раздел «Соберите своё приложение»).
 // 4) Подвал: буквы «Aivo Design» поднимаются под мышью, волной от касания.
 // 5) Звук щелчков: выключен, пока человек сам не включит.
 // 6) Пасхалка: код Konami или пять щелчков по знаку в шапке, роспись расписывается заново.
@@ -67,14 +67,12 @@
     if (A()) A().lock(k);
     $$('.al2-tint [data-k]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.k || null) === k)));
   };
-  const acts = $('.hero .acts');
-  if (acts) {
+  const legalRow = $('.foot .legal');
+  if (legalRow) {
     const box = d.createElement('div');
     box.className = 'al2-tint';
     box.setAttribute('role', 'group');
     box.setAttribute('aria-labelledby', 'al2-tint-t');
-    box.dataset.load = '';
-    box.style.setProperty('--d', '420ms');
     const label = Object.assign(d.createElement('span'), { className: 'al2-tint__t', id: 'al2-tint-t', textContent: 'Цвет сайта' });
     const auto = Object.assign(d.createElement('button'), { type: 'button', className: 'al2-auto', textContent: 'Авто' });
     auto.dataset.k = '';
@@ -95,7 +93,7 @@
       applyTint(k);
       store.set('aivo-tint', k);
     });
-    acts.after(box);
+    legalRow.before(box);
   }
   applyTint(tint);
 
@@ -156,61 +154,6 @@
       if (pts.length > 48) pts.shift();
       if (!on) { on = true; requestAnimationFrame(frame); }
     }, { passive: true });
-  }
-
-  // ── 3) Конструктор заказа: готовое сообщение в WhatsApp
-  const ohead = $('.order .ohead');
-  const waBtns = $$('.order .ohead .btn, .order .btn2');
-  if (ohead && waBtns.length) {
-    const WA = 'https://wa.me/996990551884?text=';
-    const form = d.createElement('form');
-    form.className = 'al2-build';
-    form.setAttribute('aria-label', 'Собрать заявку на приложение');
-    const group = (legend, name, type, items) => {
-      const fs = d.createElement('fieldset');
-      fs.append(Object.assign(d.createElement('legend'), { textContent: legend }));
-      const wrap = Object.assign(d.createElement('div'), { className: 'al2-chips' });
-      items.forEach(([value, text]) => {
-        const l = Object.assign(d.createElement('label'), { className: 'al2-chip' });
-        const i = Object.assign(d.createElement('input'), { type, name, value });
-        l.append(i, Object.assign(d.createElement('span'), { textContent: text }));
-        wrap.append(l);
-      });
-      fs.append(wrap);
-      return fs;
-    };
-    form.append(
-      group('Для чего', 'for', 'radio', [['для бизнеса', 'Для бизнеса'], ['для себя', 'Для себя или семьи']]),
-      group('Где', 'where', 'checkbox', [['iPhone', 'iPhone'], ['Android', 'Android'], ['браузер', 'Браузер']]),
-      group('Языки', 'lang', 'checkbox', [['русский', 'Русский'], ['кыргызский', 'Кыргызский'], ['турецкий', 'Турецкий']]),
-    );
-    const tl = Object.assign(d.createElement('label'), { className: 'al2-lbl', htmlFor: 'al2-task', textContent: 'Коротко о задаче' });
-    const task = Object.assign(d.createElement('input'), { type: 'text', id: 'al2-task', name: 'task', maxLength: 160, autocomplete: 'off', placeholder: 'Например, учёт заказов цеха' });
-    const tw = d.createElement('div'); tw.append(tl, task);
-    const msg = Object.assign(d.createElement('p'), { className: 'al2-msg' });
-    form.append(tw, msg);
-    form.addEventListener('submit', (e) => e.preventDefault());
-
-    const text = () => {
-      const fd = new FormData(form);
-      const forWhat = fd.get('for'), where = fd.getAll('where'), langs = fd.getAll('lang');
-      const t = String(fd.get('task') || '').trim();
-      let s = 'Здравствуйте! Хочу приложение' + (forWhat ? ` ${forWhat}` : '') + '.';
-      if (where.length) s += ` Где: ${where.join(', ')}.`;
-      if (langs.length) s += ` Языки: ${langs.join(', ')}.`;
-      if (t) s += ` Задача: ${t.replace(/[.\s]+$/, '')}.`;
-      return s;
-    };
-    const update = () => {
-      const s = text();
-      msg.replaceChildren('Сообщение: ', Object.assign(d.createElement('b'), { textContent: s }));
-      waBtns.forEach((b) => { b.href = WA + encodeURIComponent(s); });
-    };
-    form.addEventListener('change', (e) => { if (e.target.closest('.al2-chip')) tick(e.target.checked ? 1.25 : 0.9); update(); });
-    form.addEventListener('input', update);
-    const p = $('p', ohead);
-    if (p) p.after(form); else ohead.append(form);
-    update();
   }
 
   // ── 4) Буквы подвала

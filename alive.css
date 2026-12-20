@@ -36,7 +36,8 @@
 
 /* ── Курсор-след: тонкое кольцо идёт за мышью. Системный курсор остаётся. */
 .al-cursor{position:fixed;left:0;top:0;z-index:60;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s ease,--al-c 1.2s var(--ease-in-out)}
-.al-cursor.on{opacity:1}
+/* кольцо видно только над ссылками и кнопками: подсветка цели, а не второй курсор */
+.al-cursor.on.is-link{opacity:1}
 .al-cursor i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:1.5px solid #FCFCFA;box-shadow:0 0 0 1px rgba(21,21,23,.45);transition:transform .7s var(--ease-expo),background-color .3s ease}
 .al-cursor.is-link i{transform:scale(1.6);background-color:color-mix(in srgb,var(--al-c) 22%,transparent)}
 .al-cursor.is-down i{transform:scale(.8);transition-duration:.18s}
