@@ -195,6 +195,6 @@
     new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; sync(); }).observe(hero);
     // там, где есть своя кнопка WhatsApp, полоса уходит
     const own = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) busy.add(e.target); else busy.delete(e.target); }); sync(); });
-    $$('#build .b-send, .order, .contact, .foot').forEach((x) => own.observe(x));
+    $$('#build .b-send, .contact, .foot').forEach((x) => own.observe(x));
   }
 })();
