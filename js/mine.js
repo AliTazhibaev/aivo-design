@@ -113,20 +113,45 @@
   function head() { const i = el('i', 'ap-ico'); i.append(el('span', '', letter())); const t = el('div', 'tx'); t.append(el('b', '', title()), el('small', '', hello)); top.replaceChildren(i, t); const si = el('i'); si.append(el('span', '', letter())); splash.replaceChildren(si, el('b', '', title())); }
   function paint() { const c = COLS[S.col || IND[S.ind].col]; sec.style.setProperty('--acc', c[0]); sec.style.setProperty('--acc-ink', c[1]); sec.dataset.dark = (S.col || IND[S.ind].col) === 'pro' ? '1' : ''; const r = $(`input[value="${S.col || IND[S.ind].col}"]`, gCol); if (r) r.checked = true; }
   function text() { const v = IND[S.ind], L = ['Здравствуйте! Собрал приложение на aivodesign.site.', `Название: ${S.name || 'пока не решил'}.`, `Для: ${v.of}.`]; if (S.feats.size) L.push(`Разделы: ${want().map((i) => v.feats[i][0]).join(', ')}.`); if (S.where.size) L.push(`Где: ${[...S.where].join(', ')}.`); if (S.lang.size) L.push(`Языки: ${[...S.lang].join(', ')}.`); L.push(`Посмотреть: ${link()}`); return L.join('\n'); }
-  const upd = () => { send.href = WA + encodeURIComponent(text()); };
+  const upd = () => { send.href = WA + encodeURIComponent(text()); story(); };
   function setInd(k, quiet) { S.ind = k; S.feats = new Set([0, 1, 2, 3, 4]); $(`input[value="${k}"]`, gInd).checked = true; nameI.placeholder = IND[k].name; fillFeats(); paint(); head(); if (!quiet && !reduce) { splash.classList.remove('go'); void splash.offsetWidth; splash.classList.add('go'); } open(-1); upd(); }
   function fillFeats() { $('.m-chips', gFeat).replaceChildren(...IND[S.ind].feats.map((f, i) => chip('checkbox', 'm-feat', String(i), f[0], S.feats.has(i)))); }
+
+  /* ── то же приложение дальше по странице: «Как я работаю» и «Связаться» ── */
+  const stages = [], frame = $('.oview'), lis = $$('.osteps li'), my = $('.mycard');
+  const ava = (cls) => { const i = el('i', cls); i.append(el('span', '', letter())); return i; };
+  const bub = (me, s) => el('div', me ? 'bub me' : 'bub', s);
+  const homeStatic = () => { const v = IND[S.ind], ids = want(), w = el('div', 'st-home'), h = el('div', 'ap-top'), c = el('div', 'ap-card'), g = el('div', 'ap-tiles'), n = el('div', 'tx'); n.append(el('b', '', title()), el('small', '', hello)); h.append(ava('ap-ico'), n); c.append(el('span', '', v.card[0]), el('b', '', num(v.card[1])), el('small', '', v.card[2])); g.append(...ids.map((i) => { const t = el('div', 'tile'); t.append(ic(v.feats[i][2]), el('b', '', v.feats[i][0])); return t; })); const tb = el('div', 'ap-tabs'); tb.append(...['home', ...ids.slice(0, 4).map((i) => v.feats[i][2])].map((q, i) => { const s = el('span', i ? '' : 'on'); s.append(ic(q)); return s; })); const li = ids.find((i) => v.feats[i][3] === 'list'), l = el('div', 'ap-list'); if (li != null) l.append(...v.feats[li][4].rows.slice(0, 2).map((r) => { const b = el('div', 'ap-row'); b.append(tx(r[0], r[1]), el('em', '', v.feats[li][4].st[r[2]])); return b; })); w.append(h, c, g, l, tb); return w; };
+  const DRAW = [
+    () => { const w = el('div', 'st-chat'), v = IND[S.ind]; w.append(el('div', 'who', 'Али'), bub(1, `Здравствуйте! Хочу приложение для ${v.of}${S.name ? `, название «${S.name}»` : ''}.`), bub(0, 'Здравствуйте! Кто будет им пользоваться?'), bub(1, S.ind === 'self' ? 'Я и семья.' : 'Я и сотрудники, с телефонов.'), bub(0, 'Понял. Что нужно в первую очередь?'), bub(1, (want().slice(0, 2).map((i) => v.feats[i][0]).join(' и ') || 'Пока думаю') + '.'), bub(0, 'Хорошо. Нарисую экраны и покажу.')); return [w]; },
+    () => { const h = homeStatic(); h.classList.add('wire'); return [h, el('div', 'pin', 'Эту кнопку повыше')]; },
+    () => [homeStatic()],
+    () => { const w = el('div', 'st-desk'), g = el('div', 'grid'), a = el('div', 'one'), s = el('div', 'sheet'), n = el('div', 'tx'); for (let i = 0; i < 11; i++) g.append(el('u')); a.append(ava('ap-ico'), el('small', '', title())); g.append(a); n.append(el('b', '', title()), el('small', '', 'Установлено')); s.append(ava('ap-ico'), n, el('em', '', 'Открыть')); w.append(g, s); return [w]; }
+  ];
+  function mkShell() { const s = src.cloneNode(true), a = el('div', 'ap st'); s.removeAttribute('data-ui'); s.removeAttribute('style'); $$('.al-glare', s).forEach((g) => g.remove()); const q = $('.shots', s); q.classList.remove('pad'); q.replaceChildren(a); return [s, a]; }
+  if (frame && lis.length === 4) {
+    lis.forEach((li, i) => { const [s1, a1] = mkShell(), [s2, a2] = mkShell(), m = el('div', 'omini'); m.setAttribute('aria-hidden', 'true'); m.append(s1); li.append(m); s2.classList.toggle('on', !i); frame.append(s2); stages.push([i, a1], [i, a2]); });
+    if ('IntersectionObserver' in window) { const so = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const n = lis.indexOf(e.target); [...frame.children].forEach((c, k) => { c.classList.toggle('on', k === n); c.classList.toggle('past', k < n); }); }), { rootMargin: '-49% 0px -49% 0px' }); lis.forEach((l) => so.observe(l)); }
+    $('.order').classList.add('has-view');
+  }
+  let touched = shared, storyT = 0;
+  function story() { clearTimeout(storyT); storyT = setTimeout(() => {
+    const c = COLS[S.col || IND[S.ind].col], R = d.documentElement.style; R.setProperty('--my', c[0]); R.setProperty('--my-ink', c[1]);
+    stages.forEach(([i, a]) => a.replaceChildren(...DRAW[i]()));
+    if (my) { my.hidden = !touched; if (touched) { const n = el('div', 'tx'), go = el('a', 'btn', 'Отправить Али'), back = el('a', 'link', 'Изменить'); go.href = send.href; back.href = '#build'; n.append(el('b', '', title()), el('span', '', want().map((i) => IND[S.ind].feats[i][0]).join(', ') || 'Разделы не выбраны')); const ac = el('div', 'acts'); ac.append(go, back); my.replaceChildren(ava('ap-ico'), n, ac); } }
+  }, 120); }
+
   const f0 = new Set(S.feats); setInd(S.ind, true); S.feats = f0; fillFeats(); open(-1); upd();
 
-  sec.addEventListener('change', (e) => { const t = e.target, v = t.value, sw = (set) => { t.checked ? set.add(v) : set.delete(v); };
+  sec.addEventListener('change', (e) => { touched = true; const t = e.target, v = t.value, sw = (set) => { t.checked ? set.add(v) : set.delete(v); };
     if (t.name === 'm-ind') setInd(v);
     if (t.name === 'm-feat') { t.checked ? S.feats.add(+v) : S.feats.delete(+v); open(S.tab < 0 ? -1 : S.tab, 'keep'); if (S.tab < 0 && t.checked) { const n = $(`.ap-tiles [data-t="${v}"]`, view); if (n) n.classList.add('new'); } }
     if (t.name === 'm-col') { S.col = v; paint(); }
     if (t.name === 'm-where') sw(S.where); if (t.name === 'm-lang') sw(S.lang); upd(); });
-  nameI.addEventListener('input', () => { S.name = nameI.value.trim().replace(/\s+/g, ' '); head(); upd(); });
+  nameI.addEventListener('input', () => { touched = true; S.name = nameI.value.trim().replace(/\s+/g, ' '); head(); upd(); });
   sec.addEventListener('submit', (e) => e.preventDefault());
   share.addEventListener('click', async () => { const url = link(); try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title: title(), text: `Приложение «${title()}», пример`, url }); return; } await navigator.clipboard.writeText(url); said.textContent = 'Ссылка скопирована. По ней откроется ваше приложение.'; } catch (e) { if (e && e.name === 'AbortError') return; said.textContent = url; } });
-  addEventListener('hashchange', () => { if (!read()) return; stop(); const f = new Set(S.feats); nameI.value = S.name; setInd(S.ind); S.feats = f; fillFeats(); open(-1); upd(); sec.scrollIntoView(); });
+  addEventListener('hashchange', () => { if (!read()) return; stop(); touched = true; const f = new Set(S.feats); nameI.value = S.name; setInd(S.ind); S.feats = f; fillFeats(); open(-1); upd(); sec.scrollIntoView(); });
 
   /* ── телефон чуть поворачивается за мышью ── */
   if (!reduce && matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)').matches) sec.addEventListener('pointermove', (e) => { const r = sec.getBoundingClientRect(), inside = shell.contains(e.target); shell.style.transform = inside ? 'none' : `perspective(1400px) rotateY(${(-16 + (e.clientX - r.left) / r.width * 18).toFixed(1)}deg) rotateX(${(5 - (e.clientY - r.top) / r.height * 8).toFixed(1)}deg)`; });

@@ -82,9 +82,9 @@
         scale: () => 70 / box.offsetWidth,
         ease: 'power1.in', duration: 1,
       }, 0)
-        .to(box, { autoAlpha: 0, duration: 0.25, ease: 'none' }, 0.6)
-        .fromTo(mark, { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'power2.out', immediateRender: false }, 0.75);
-      gsap.fromTo(mark, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: hero, start: 'top 60%', end: 'top 20%', ...ST } });
+        .to(box, { autoAlpha: 0, duration: 0.25, ease: 'none' }, 0.6);
+      // знак в шапке виден всегда, прячется только пока на экране большая роспись
+      ScrollTrigger.create({ trigger: hero, start: 'top 45%', end: () => '+=' + (innerHeight * .45 + span() * .72), invalidateOnRefresh: true, toggleClass: { targets: mark, className: 'away' } });
       return () => { gsap.set(mark, { clearProps: 'all' }); };
     });
   }

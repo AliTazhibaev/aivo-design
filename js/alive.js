@@ -266,7 +266,8 @@
     late.forEach((f) => f.classList.add('al-in'));
     turns.forEach(([p, t]) => { p.style.transform = `perspective(1000px) rotateX(${(t * 6).toFixed(2)}deg)`; });
     // узкий экран: роспись уходит вверх чуть быстрее слов
-    if (heroH && hmark && y < heroH + 200) hmark.style.translate = `0 ${(-y * 0.08).toFixed(1)}px`;
+    const hy = heroH ? y - hero.offsetTop : 0;
+    if (heroH && hmark && hy < heroH + 200) hmark.style.translate = `0 ${(-Math.max(0, hy) * 0.08).toFixed(1)}px`;
     if (fine) kick();
   }
   const onScroll = () => { if (!sTick) { sTick = true; requestAnimationFrame(scrollFrame); } };
