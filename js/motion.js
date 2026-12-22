@@ -83,7 +83,8 @@
         ease: 'power1.in', duration: 1,
       }, 0)
         .to(box, { autoAlpha: 0, duration: 0.25, ease: 'none' }, 0.6)
-        .fromTo(mark, { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'power2.out', immediateRender: true }, 0.75);
+        .fromTo(mark, { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'power2.out', immediateRender: false }, 0.75);
+      gsap.fromTo(mark, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: hero, start: 'top 60%', end: 'top 20%', ...ST } });
       return () => { gsap.set(mark, { clearProps: 'all' }); };
     });
   }
