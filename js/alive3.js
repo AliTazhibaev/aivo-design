@@ -12,7 +12,7 @@
   if (hero && 'IntersectionObserver' in window) {
     const bar = el('a', 'a3-bar');
     bar.href = WA + encodeURIComponent('Здравствуйте, пишу с сайта Aivo Design');
-    const t = el('span'); t.append(el('b', '', 'Написать Али'), d.createTextNode('Отвечаю сам, по-русски и по-кыргызски'));
+    const t = el('span'); t.append(el('b', '', 'Написать Али'), d.createTextNode('Отвечаю сам'));
     bar.append(t, el('em', '', 'WhatsApp'));
     bar.setAttribute('aria-label', 'Написать Али в WhatsApp');
     d.body.append(bar);
@@ -23,7 +23,7 @@
       bar.classList.toggle('on', !heroOn && busy.size === 0);
       // внутри конструктора полоса отправляет собранное описание: кнопка внизу формы далеко
       bt.textContent = inBuild ? 'Собрали? Отправьте' : 'Написать Али';
-      bs.textContent = inBuild ? 'Описание уйдёт в WhatsApp как есть' : 'Отвечаю сам, по-русски и по-кыргызски';
+      bs.textContent = inBuild ? 'Описание уйдёт в WhatsApp как есть' : 'Отвечаю сам';
       be.textContent = inBuild ? 'Отправить' : 'WhatsApp';
       bar.setAttribute('aria-label', inBuild ? 'Отправить собранное описание в WhatsApp' : 'Написать Али в WhatsApp');
     };

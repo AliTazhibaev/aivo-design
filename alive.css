@@ -16,7 +16,7 @@
 .al .hero>.htext,.al .hero>.hmark{position:relative;z-index:1}
 .al-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .al-aura{--s:min(1100px,110vmin);position:absolute;left:calc(62% - var(--s)/2);top:calc(50% - var(--s)/2);width:var(--s);height:var(--s);border-radius:50%;
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--al-c) 18%,transparent),color-mix(in srgb,var(--al-c) 6%,transparent) 58%,transparent);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--al-c) 9%,transparent),color-mix(in srgb,var(--al-c) 3%,transparent) 58%,transparent);
   transition:--al-c 1.2s var(--ease-in-out)}
 @media (max-width:899px){.al-aura{left:calc(50% - var(--s)/2);top:calc(26% - var(--s)/2)}}
 @media (prefers-reduced-motion:no-preference){
@@ -30,7 +30,7 @@
 
 /* Роспись сама показывает приложения по очереди: экран текущего проступает чуть ярче.
    Наведение на подпись (data-on) главнее, тогда очередь не видна. */
-.mbox[data-al="scan"]:not([data-on]) .gh .p-scan,.mbox[data-al="diary"]:not([data-on]) .gh .p-diary,.mbox[data-al="quran"]:not([data-on]) .gh .p-quran,.mbox[data-al="pro"]:not([data-on]) .gh .p-pro,.mbox[data-al="cut"]:not([data-on]) .gh .p-cut{opacity:.7}
+.mbox[data-al="scan"]:not([data-on]) .gh .p-scan,.mbox[data-al="diary"]:not([data-on]) .gh .p-diary,.mbox[data-al="quran"]:not([data-on]) .gh .p-quran,.mbox[data-al="pro"]:not([data-on]) .gh .p-pro,.mbox[data-al="cut"]:not([data-on]) .gh .p-cut{opacity:1}
 .al-move .mbox .gh .p{transition:opacity 1.2s var(--ease-in-out)}
 .al-move .mbox[data-on] .gh .p{transition-duration:.35s}
 

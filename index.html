@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="phone.css?v=1">
 <link rel="stylesheet" href="js/stage.css?v=1">
 <link rel="stylesheet" href="motion.css?v=2">
-<link rel="stylesheet" href="alive.css?v=2">
+<link rel="stylesheet" href="alive.css?v=3">
 <link rel="stylesheet" href="alive2.css?v=3">
 <link rel="stylesheet" href="alive3.css?v=2">
 <link rel="stylesheet" href="mine.css?v=1">
@@ -36,7 +36,7 @@
 /* Hallmark · waive 24b · two optical nudges, 2.5px and 4.5px, in the phone frame metal · the iPhone bezel widths copy the real device and the aivoscan.work frame */
 :root{
   --night:#151517; --night-2:#1E1E21; --on-night:#F1F0EC; --on-night-2:#CFCDC7; --night-muted:#A9A7A1;
-  --ghost:.4; --hdr:76px; --stage-top:var(--hdr);
+  --ghost:.82; --hdr:76px; --stage-top:var(--hdr);
   --scan-lt:#00D4AA; --diary-lt:#7FB2EE; --cut-lt:#F0956A;
   --diary-ink:#08172E; --quran-ink:#EBDDB0; --cut-ink:#1F0D04; --pro-ink:#F2F2F0; --on-dark:#FCFCFA;
   --quran-pad:#071510; --show-bg:#0d0f12;
@@ -47,10 +47,26 @@ html,body{overflow-x:clip}
 /* ── Шапка: тёмная полоса, держится сверху; знак в ней появляется, когда большая роспись уходит */
 .top{position:sticky;top:0;z-index:5;min-height:var(--hdr);background:var(--night);color:var(--on-night)}
 .top .btn{background:var(--on-night);color:var(--night)}
+.pm{display:none}
+@media (max-width:760px){
+  .top{gap:8px}
+  .pm{display:block}
+  .pm summary{display:grid;place-items:center;width:46px;height:46px;margin-right:-8px;border-radius:50%;list-style:none;cursor:pointer}
+  .pm summary::-webkit-details-marker{display:none}
+  .pm i{position:relative;width:22px;height:10px}
+  .pm i::before,.pm i::after{content:"";position:absolute;left:0;right:0;height:2px;border-radius:1px;background:currentColor;transition:transform .25s var(--ease)}
+  .pm i::before{top:0}.pm i::after{bottom:0}
+  .pm[open] i::before{transform:translateY(4px) rotate(45deg)}.pm[open] i::after{transform:translateY(-4px) rotate(-45deg)}
+  .pm nav{position:absolute;left:0;right:0;top:100%;display:grid;padding:8px var(--m) 24px;background:var(--night);max-height:calc(100svh - var(--hdr));overflow-y:auto}
+  .pm nav a{display:flex;align-items:center;min-height:56px;font-size:24px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+  /* внизу уже есть полоса «Написать»: вторая такая же кнопка сверху не нужна */
+  .top .btn{transition:opacity .25s ease,visibility 0s}
+  html:has(.a3-bar.on) .top .btn{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+}
 .top :focus-visible,.hero :focus-visible{outline-color:var(--on-night)}
 
 /* ── Первый экран: слева слова, справа роспись, сквозь неё экраны приложений */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,3vw,56px);align-items:end;min-height:calc(100svh - var(--hdr));padding:clamp(16px,2vw,32px) var(--m) clamp(40px,5vw,64px);background:var(--night);color:var(--on-night)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,3vw,56px);align-items:center;min-height:calc(100svh - var(--hdr));padding:clamp(16px,2vw,32px) var(--m) clamp(40px,5vw,64px);background:var(--night);color:var(--on-night)}
 .htext{padding-bottom:8px}
 .hero h1{font-size:clamp(40px,4.4vw,68px);font-weight:600;letter-spacing:-.035em;line-height:1.02;max-width:9em;overflow-wrap:break-word;min-width:0}
 .hero .lead{font-size:20px;line-height:1.45;color:var(--on-night-2);max-width:24em;margin-top:24px}
@@ -63,12 +79,10 @@ html,body{overflow-x:clip}
 .mbox .p{transition:opacity .35s var(--ease)}
 .gh .p{opacity:var(--ghost)}
 .mfill{fill:var(--on-night)}
-.base{fill:var(--on-night)}
-.edge{fill:none;stroke:var(--on-night);stroke-width:26}
-.cutf{fill:var(--cut)}
-.mbox[data-on] .gh .p{opacity:.12}
-.mbox[data-on] .lit .p{opacity:.3}
-.mbox[data-on="scan"] :is(.gh,.lit) .p-scan,.mbox[data-on="diary"] :is(.gh,.lit) .p-diary,.mbox[data-on="quran"] :is(.gh,.lit) .p-quran,.mbox[data-on="pro"] :is(.gh,.lit) .p-pro,.mbox[data-on="cut"] :is(.gh,.lit) .p-cut{opacity:1}
+.lit{transition:opacity .35s var(--ease)}
+.mbox[data-on] .gh .p{opacity:.25}
+.mbox[data-on] .lit{opacity:.16}
+.mbox[data-on="scan"] .gh .p-scan,.mbox[data-on="diary"] .gh .p-diary,.mbox[data-on="quran"] .gh .p-quran,.mbox[data-on="pro"] .gh .p-pro,.mbox[data-on="cut"] .gh .p-cut{opacity:1}
 .lb{position:absolute;display:grid;gap:2px;padding:8px 0;font-size:15px;line-height:1.3;color:var(--on-night);text-decoration:none;white-space:nowrap;transition:opacity .3s var(--ease)}
 .lb b{font-size:16px;font-weight:600;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s var(--ease)}
 .lb span{color:var(--night-muted)}
@@ -89,7 +103,7 @@ html:not(.js) .apps{--ab:var(--bg);--ai:var(--ink);--bb:var(--ink);--bi:var(--bg
 .step .what{font-size:21px;line-height:1.45;margin-top:24px;max-width:25em}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:12px clamp(16px,2vw,32px);margin:36px 0 0;font-size:var(--s-body)}
 .facts dt{opacity:.72}.facts dd{margin:0;font-weight:500}
-.step .go{margin-top:32px;display:inline-flex}
+.step .go{margin-top:32px;display:inline-flex;align-self:flex-start}
 .step .btn{background:var(--bb);color:var(--bi)}
 .step .link{color:inherit}
 .step .more{margin-left:28px}
@@ -118,10 +132,16 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
 /* ── Обо мне */
 .about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:48px;padding:clamp(120px,14vw,200px) var(--m) 0;align-items:start}
 .about h2{grid-column:1/-1;font-size:var(--s-h2)}
-.about .fig3{grid-column:8/13;list-style:none;margin:0;padding:0;display:grid;gap:clamp(28px,3vw,44px);align-content:start}
-.about .fig3 li{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:clamp(16px,2vw,32px)}
-.about .fig3 b{font-size:clamp(72px,8vw,132px);font-weight:600;letter-spacing:-.03em;line-height:1;min-width:.62em}
-.about .fig3 li>span{font-size:var(--s-body);line-height:1.45;max-width:20em}
+.about .live{grid-column:8/13}
+.live h3{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.2}
+.live ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.live a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:4px 18px;padding:16px 20px 16px 16px;border-radius:24px;background:var(--surface);text-decoration:none;transition:background-color .18s ease}
+.live .ic{width:64px;height:64px;border-radius:22.5%;background:var(--c);color:var(--on-dark)}
+.live .ic .sig{width:100%;height:100%}
+.live b{display:block;font-size:20px;font-weight:600;line-height:1.25}
+.live small{display:block;margin-top:2px;font-size:16px;line-height:1.35;color:var(--muted)}
+.live em{font-style:normal;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+@media (hover:hover) and (pointer:fine){.live a:hover{background:var(--paper)}}
 .about .txt{grid-column:1/7;display:grid;gap:28px;font-size:clamp(22px,2.1vw,30px);line-height:1.3;letter-spacing:0}
 
 /* ── Заказать: графитовое поле, слева заголовок, справа шаги крупно */
@@ -135,6 +155,7 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
 .osteps li:nth-child(1) h3{color:var(--scan-lt)}.osteps li:nth-child(2) h3{color:var(--diary-lt)}.osteps li:nth-child(3) h3{color:var(--gold)}.osteps li:nth-child(4) h3{color:var(--cut-lt)}
 
 /* ── Связаться */
+.foot .cols a{min-height:32px}
 .contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:48px;align-items:end;margin-top:clamp(120px,14vw,200px);padding:clamp(80px,9vw,140px) var(--m);background:var(--surface)}
 .contact .ctxt{grid-column:1/8;display:grid;gap:28px;align-content:end}
 .contact h2{font-size:var(--s-h2)}
@@ -142,6 +163,9 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
 .contact .phone{font-size:clamp(36px,4.6vw,72px);font-weight:600;letter-spacing:-.025em;line-height:1;text-decoration:none;font-variant-numeric:tabular-nums}
 .contact .phone:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px}
 .contact .ctxt .btn{justify-self:start}
+/* письмо заканчивается подписью; если человек собрал приложение, на её месте его карточка */
+.csig{display:none}
+@media (min-width:900px){.csig{display:block;grid-column:8/13;grid-row:1;width:min(100%,460px);aspect-ratio:1;margin:-90px 0 -40px;justify-self:center}.contact .ctxt{grid-row:1/3}.contact .clinks{grid-row:2}.contact:has(.mycard:not([hidden])) .csig{display:none}}
 .clinks{grid-column:9/13;list-style:none;margin:0;padding:0;display:grid;gap:12px;align-self:end}
 .clinks a{display:grid;gap:4px;padding:20px 24px;border-radius:18px;background:var(--bg);text-decoration:none;transition:background-color .18s ease,transform .3s var(--ease)}
 .clinks span{font-size:var(--s-sm);color:var(--muted)}
@@ -170,11 +194,11 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
   .hmark{order:-1;justify-items:stretch;padding:48px 0 44px}
   .mbox{width:100%;min-width:0}
   .lb{font-size:14px;padding:4px 0}.lb b{font-size:15px}.lb span{display:none}
-  .about .txt,.about .fig3{grid-column:1/-1}
-  .show{background:var(--bg)}
+  .about .txt,.about .live{grid-column:1/-1}
+  .steps{gap:88px}.step .fig{--h:min(66svh,580px);margin-bottom:32px}.step .soon{width:200px}
   .show>.scene-stage{min-height:auto;display:block}
-  .show .scene-stage>img{position:relative;top:0;height:70svh;clip-path:inset(7% 0 7% 0);margin-top:-4.9svh;object-position:60% 50%}
-  .show .card{margin:-80px var(--m) 0;width:auto}
+  .show .scene-stage>img{position:relative;top:0;height:56svh;clip-path:inset(7% 0 7% 0);margin-top:-3.9svh;object-position:60% 50%}
+  .show .card{margin:0;width:auto;background:none;padding:8px var(--m) 56px}
   .contact .ctxt,.clinks{grid-column:1/-1}
   .order .ohead,.osteps{grid-column:1/-1;position:static}
   .foot .row{grid-template-columns:1fr 1fr;row-gap:48px}
@@ -185,7 +209,7 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 8700 8700"><path d="M2339.9 5489.79c-333.52,-32.36 -450.83,-328.7 -451.41,-624.26 -0.57,-294.59 94.98,-628.82 199.79,-902.37 110.71,-288.96 262.98,-593.8 450.24,-840.36 152.12,-200.31 395.49,-446.38 674.04,-375.31 253.6,64.71 380.2,289.78 448.8,524.73 20.22,69.21 36.52,140.79 50.2,213.53 178.41,-276.93 347.43,-559.98 506.08,-841.45 58.7,-104.17 191.52,-141.24 295.69,-82.54 104.15,58.7 141.23,191.52 82.52,295.69 -243.58,432.18 -511.97,869.85 -800.72,1284.06 29.21,254.25 95.5,690.69 259.22,728.74 2.78,0.66 5.17,1.25 7.95,2.02 161.88,44.12 423.31,-45.81 571.63,-107.32 281.93,-116.9 559.63,-287.18 807.16,-464.88 15.48,-11.12 30.99,-22.36 46.49,-33.7 -63,-48.65 -125.6,-97.69 -185.87,-149.39 -135.52,-116.24 -272.88,-261.35 -272.85,-451.58 -11.01,-379.36 431.71,-628.72 744.51,-726.93 326.76,-102.6 838.43,-139.85 1006.31,237.3 151.79,323.84 -251.72,777.43 -609.06,1096.33 311.85,307.43 507.92,671.38 439.54,1142.57 -1.55,10.67 -3.5,19.66 -6.52,30 -268.69,914.98 -1598.05,751.73 -2304.44,617.67 -117.48,-22.29 -195.09,-136.28 -172.8,-253.74 22.31,-117.46 136.28,-195.07 253.74,-172.79 420.77,79.86 1612.55,279.84 1802.56,-299.33 42.04,-332.72 -125.11,-576.84 -349.3,-786.75 -15.24,11.64 -29.49,22.39 -42.63,32.24 -427.47,320.28 -1278.98,859.23 -1838.76,710.2 -301.94,-72.41 -442.03,-356.62 -515.96,-662.72 -162.76,208.89 -343.97,425.59 -540.96,601.8 -145.24,129.92 -348.41,282.24 -555.19,258.53zm3496.82 -1502.24c101.78,-89.15 199.2,-182.63 288.45,-279.48 55.85,-60.56 233.79,-268.04 252.65,-363.67 -22.01,-25.32 -84.75,-36 -110.1,-39.01 -116.08,-13.78 -253.74,12.58 -364.31,47.27 -118.61,37.25 -247.95,96.82 -344.49,175.92 -24.71,20.25 -97.61,88.19 -96.08,124.8 0.07,1.67 0.1,3.24 0.14,4.8 19.47,46.35 140.34,145.82 176.21,174.74 65.33,52.7 131.62,103.42 197.53,154.62zm-2490.85 36.95c-18.34,-175.36 -74.68,-795.87 -233.47,-854.14 -83.3,19.83 -241.72,230.74 -284.16,292.91 -149.63,219.28 -272.55,479.23 -362.05,729.42 -73.18,204.52 -150.1,477.25 -143.17,696 1.37,43.65 8.02,116.4 32.1,154.54 7.6,12.02 12.88,13.19 27.59,14.53 0.38,0.05 0.75,0.07 1.1,0.1 67.32,-10.94 222.09,-149.14 268.11,-192.92 178.35,-169.6 342.72,-372.23 492.03,-567.56 68.32,-89.39 135.66,-180.46 201.91,-272.88z"/></symbol><clipPath id="tc-scan"><rect x="1800" y="2450" width="1620" height="3800" rx="110"/></clipPath><clipPath id="tc-quran"><rect x="3480" y="2450" width="1680" height="1820" rx="110"/></clipPath><clipPath id="tc-diary"><rect x="5220" y="2450" width="1680" height="1820" rx="110"/></clipPath><clipPath id="tc-pro"><rect x="3480" y="4330" width="1680" height="1920" rx="110"/></clipPath><clipPath id="tc-cut"><rect x="5220" y="4330" width="1680" height="1920" rx="110"/></clipPath><mask id="hm" maskUnits="userSpaceOnUse" x="1750" y="2400" width="5200" height="3900" style="mask-type:alpha"><use href="#s" width="8700" height="8700" class="mfill"/></mask></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 8700 8700"><path d="M2339.9 5489.79c-333.52,-32.36 -450.83,-328.7 -451.41,-624.26 -0.57,-294.59 94.98,-628.82 199.79,-902.37 110.71,-288.96 262.98,-593.8 450.24,-840.36 152.12,-200.31 395.49,-446.38 674.04,-375.31 253.6,64.71 380.2,289.78 448.8,524.73 20.22,69.21 36.52,140.79 50.2,213.53 178.41,-276.93 347.43,-559.98 506.08,-841.45 58.7,-104.17 191.52,-141.24 295.69,-82.54 104.15,58.7 141.23,191.52 82.52,295.69 -243.58,432.18 -511.97,869.85 -800.72,1284.06 29.21,254.25 95.5,690.69 259.22,728.74 2.78,0.66 5.17,1.25 7.95,2.02 161.88,44.12 423.31,-45.81 571.63,-107.32 281.93,-116.9 559.63,-287.18 807.16,-464.88 15.48,-11.12 30.99,-22.36 46.49,-33.7 -63,-48.65 -125.6,-97.69 -185.87,-149.39 -135.52,-116.24 -272.88,-261.35 -272.85,-451.58 -11.01,-379.36 431.71,-628.72 744.51,-726.93 326.76,-102.6 838.43,-139.85 1006.31,237.3 151.79,323.84 -251.72,777.43 -609.06,1096.33 311.85,307.43 507.92,671.38 439.54,1142.57 -1.55,10.67 -3.5,19.66 -6.52,30 -268.69,914.98 -1598.05,751.73 -2304.44,617.67 -117.48,-22.29 -195.09,-136.28 -172.8,-253.74 22.31,-117.46 136.28,-195.07 253.74,-172.79 420.77,79.86 1612.55,279.84 1802.56,-299.33 42.04,-332.72 -125.11,-576.84 -349.3,-786.75 -15.24,11.64 -29.49,22.39 -42.63,32.24 -427.47,320.28 -1278.98,859.23 -1838.76,710.2 -301.94,-72.41 -442.03,-356.62 -515.96,-662.72 -162.76,208.89 -343.97,425.59 -540.96,601.8 -145.24,129.92 -348.41,282.24 -555.19,258.53zm3496.82 -1502.24c101.78,-89.15 199.2,-182.63 288.45,-279.48 55.85,-60.56 233.79,-268.04 252.65,-363.67 -22.01,-25.32 -84.75,-36 -110.1,-39.01 -116.08,-13.78 -253.74,12.58 -364.31,47.27 -118.61,37.25 -247.95,96.82 -344.49,175.92 -24.71,20.25 -97.61,88.19 -96.08,124.8 0.07,1.67 0.1,3.24 0.14,4.8 19.47,46.35 140.34,145.82 176.21,174.74 65.33,52.7 131.62,103.42 197.53,154.62zm-2490.85 36.95c-18.34,-175.36 -74.68,-795.87 -233.47,-854.14 -83.3,19.83 -241.72,230.74 -284.16,292.91 -149.63,219.28 -272.55,479.23 -362.05,729.42 -73.18,204.52 -150.1,477.25 -143.17,696 1.37,43.65 8.02,116.4 32.1,154.54 7.6,12.02 12.88,13.19 27.59,14.53 0.38,0.05 0.75,0.07 1.1,0.1 67.32,-10.94 222.09,-149.14 268.11,-192.92 178.35,-169.6 342.72,-372.23 492.03,-567.56 68.32,-89.39 135.66,-180.46 201.91,-272.88z"/></symbol><clipPath id="tc-scan"><rect x="1800" y="2450" width="1620" height="3800" rx="110"/></clipPath><clipPath id="tc-quran"><rect x="3480" y="2450" width="1680" height="1820" rx="110"/></clipPath><clipPath id="tc-diary"><rect x="5220" y="2450" width="1680" height="1820" rx="110"/></clipPath><clipPath id="tc-pro"><rect x="3480" y="4330" width="1680" height="1920" rx="110"/></clipPath><clipPath id="tc-cut"><rect x="5220" y="4330" width="1680" height="1920" rx="110"/></clipPath></svg>
 <a class="skip" href="#apps">К приложениям</a>
 
 <header class="nav top">
@@ -195,6 +219,9 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
   <a class="nl" href="#about">Обо мне</a>
   <a class="nl" href="#contact">Связаться</a>
   <a class="btn" href="https://wa.me/996990551884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%BF%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Aivo%20Design">Написать</a>
+  <details class="pm"><summary><span class="sr-only">Меню</span><i aria-hidden="true"></i></summary>
+    <nav aria-label="Разделы"><a href="#apps">Приложения</a><a href="#build">Собрать своё</a><a href="#order">Как я работаю</a><a href="#about">Обо мне</a><a href="#contact">Связаться</a></nav>
+  </details>
 </header>
 
 <main id="top">
@@ -218,8 +245,8 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
   </div>
   <div class="hmark">
     <div class="mbox">
-      <svg class="gh" viewBox="1750 2400 5200 3900" aria-hidden="true" focusable="false"><g class="p p-scan" clip-path="url(#tc-scan)"><g class="dr" style="--at:.2s"><image href="img/scr-model.webp" x="1800" y="2450" width="1620" height="4100" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-quran" clip-path="url(#tc-quran)"><g class="dr" style="--at:.6s"><image href="img/q-group.webp" x="3480" y="2450" width="1680" height="2120" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-diary" clip-path="url(#tc-diary)"><g class="dr" style="--at:.95s"><image href="img/d-money.webp" x="5220" y="2450" width="1680" height="2120" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-pro" clip-path="url(#tc-pro)"><g class="dr" style="--at:.6s"><image href="img/p-home.webp" x="3480" y="4330" width="1680" height="2220" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-cut" clip-path="url(#tc-cut)"><g class="dr" style="--at:.95s"><rect class="cutf" x="5220" y="4330" width="1680" height="2220"/></g></g></svg>
-      <svg class="lit" viewBox="1750 2400 5200 3900" role="img" aria-label="Роспись Aivo, сквозь неё видны экраны Aivo Scan, Aivo Quran, Aivo Diary и Aivo Pro; Aivo Cut скоро" focusable="false"><g mask="url(#hm)"><rect class="base" x="1750" y="2400" width="5200" height="3900"/><g class="p p-scan" clip-path="url(#tc-scan)"><g class="dr" style="--at:.2s"><image href="img/scr-model.webp" x="1800" y="2450" width="1620" height="4100" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-quran" clip-path="url(#tc-quran)"><g class="dr" style="--at:.6s"><image href="img/q-group.webp" x="3480" y="2450" width="1680" height="2120" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-diary" clip-path="url(#tc-diary)"><g class="dr" style="--at:.95s"><image href="img/d-money.webp" x="5220" y="2450" width="1680" height="2120" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-pro" clip-path="url(#tc-pro)"><g class="dr" style="--at:.6s"><image href="img/p-home.webp" x="3480" y="4330" width="1680" height="2220" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-cut" clip-path="url(#tc-cut)"><g class="dr" style="--at:.95s"><rect class="cutf" x="5220" y="4330" width="1680" height="2220"/></g></g><use href="#s" width="8700" height="8700" class="edge"/></g></svg>
+      <svg class="gh" viewBox="1750 2400 5200 3900" aria-hidden="true" focusable="false"><g class="p p-scan" clip-path="url(#tc-scan)"><rect class="tb" x="1800" y="2450" width="1620" height="3800" style="fill:#04203D"/><g class="dr" style="--at:.2s;opacity:1;mix-blend-mode:normal"><image href="img/scr-model.webp" x="1800" y="2450" width="1620" height="4100" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-quran" clip-path="url(#tc-quran)"><rect class="tb" x="3480" y="2450" width="1680" height="1820" style="fill:var(--quran)"/><g class="dr" style="--at:.6s;opacity:1;mix-blend-mode:normal"><image href="img/q-home.webp" x="3480" y="2450" width="1680" height="2120" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-diary" clip-path="url(#tc-diary)"><rect class="tb" x="5220" y="2450" width="1680" height="1820" style="fill:var(--diary)"/><g class="dr" style="--at:.95s;opacity:1;mix-blend-mode:multiply"><image href="img/d-money.webp" x="5220" y="2450" width="1680" height="2120" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-pro" clip-path="url(#tc-pro)"><rect class="tb" x="3480" y="4330" width="1680" height="1920" style="fill:#3A3A41"/><g class="dr" style="--at:.6s;opacity:0.9;mix-blend-mode:multiply"><image href="img/p-projects.webp" x="3480" y="4330" width="1680" height="2220" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-cut" clip-path="url(#tc-cut)"><rect class="tb" x="5220" y="4330" width="1680" height="1920" style="fill:var(--cut)"/></g></svg>
+      <svg class="lit" viewBox="1750 2400 5200 3900" role="img" aria-label="Роспись Aivo поверх экранов Aivo Scan, Aivo Quran, Aivo Diary и Aivo Pro; Aivo Cut скоро" focusable="false"><use href="#s" width="8700" height="8700" class="mfill"/></svg>
       <a class="lb lb-scan up" data-k="scan" href="#app-scan" style="--at:.2s"><b>Aivo Scan</b><span>Мебель в 3D</span></a>
       <a class="lb lb-quran up" data-k="quran" href="#app-quran" style="--at:.6s"><b>Aivo Quran</b><span>Читать и хатм вместе</span></a>
       <a class="lb lb-diary up" data-k="diary" href="#app-diary" style="--at:.95s"><b>Aivo Diary</b><span>Деньги голосом</span></a>
@@ -308,21 +335,26 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
   <div class="txt">
     <p data-fill>Я разработчик программного обеспечения. Делаю приложения под настоящие задачи людей и бизнеса.</p>
     <p>Сам придумываю, рисую и собираю каждое приложение. Проверяю с теми, кто будет им пользоваться, и только потом выпускаю.</p>
+    <p>Делаю для iPhone, Android и браузера, на русском, кыргызском и турецком.</p>
   </div>
-  <ul class="fig3">
-    <li><b data-roll>3</b><span>приложения в App Store: Aivo Scan, Aivo Diary и Aivo Quran</span></li>
-    <li><b data-roll>3</b><span>языка: русский, кыргызский, турецкий</span></li>
-    <li><b data-roll>3</b><span>платформы: iPhone, Android и браузер</span></li>
-  </ul>
+  <div class="live">
+    <h3 class="rise">Уже в App Store</h3>
+    <ul class="rise" style="--i:1">
+      <li><a href="https://apps.apple.com/kg/app/aivo-scan/id6831321228" aria-label="Aivo Scan в App Store"><span class="ic" style="--c:var(--scan)"><svg class="sig" aria-hidden="true"><use href="#s"/></svg></span><span><b>Aivo Scan</b><small>Мебель в 3D</small></span><em>Открыть</em></a></li>
+      <li><a href="https://apps.apple.com/app/id6836664495" aria-label="Aivo Diary в App Store"><span class="ic" style="--c:var(--diary)"><svg class="sig" aria-hidden="true"><use href="#s"/></svg></span><span><b>Aivo Diary</b><small>Деньги голосом</small></span><em>Открыть</em></a></li>
+      <li><a href="https://apps.apple.com/app/id6837655402" aria-label="Aivo Quran в App Store"><span class="ic" style="--c:var(--quran)"><svg class="sig" aria-hidden="true"><use href="#s"/></svg></span><span><b>Aivo Quran</b><small>Читать и хатм вместе</small></span><em>Открыть</em></a></li>
+    </ul>
+  </div>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="ctxt">
     <h2 id="contact-h">Связаться</h2>
     <p>Нужно приложение, вопрос по Aivo Scan или Aivo Pro: пишите. Отвечаю сам, по-русски и по-кыргызски.</p>
-    <a class="phone" data-roll href="tel:+996990551884">+996 990 551 884</a>
+    <a class="phone in" href="tel:+996990551884">+996 990 551 884</a>
     <a class="btn" href="https://wa.me/996990551884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%BF%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Aivo%20Design">Написать в WhatsApp</a>
   </div>
+  <svg class="sig csig" aria-hidden="true"><use href="#s"/></svg>
   <div class="mycard" hidden></div>
   <ul class="clinks">
     <li><a href="https://instagram.com/aivo.design"><span>Instagram</span><b>@aivo.design</b></a></li>
@@ -359,6 +391,11 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
     a.addEventListener('mouseenter',on);a.addEventListener('focus',on);
     a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
   })}
+  // Меню на телефоне закрывается после выбора, по Esc и касанию мимо
+  var pm=document.querySelector('.pm');
+  if(pm){pm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){pm.open=false})});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pm.open){pm.open=false;pm.querySelector('summary').focus()}});
+    document.addEventListener('click',function(e){if(pm.open&&!pm.contains(e.target))pm.open=false})}
   // Раздел «Приложения»: телефон в рамке, цвет раздела: цвет текущего приложения
   var apps=document.querySelector('.apps'),frame=document.querySelector('.frame'),steps=[].slice.call(document.querySelectorAll('.step'));
   steps.forEach(function(s,i){var f=s.querySelector('.fig').cloneNode(true);f.querySelectorAll('[loading]').forEach(function(im){im.removeAttribute('loading')});if(i===0)f.classList.add('on');frame.appendChild(f)});
@@ -384,7 +421,7 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
 <script src="js/motion.js?v=4"></script>
 <script src="js/alive.js?v=3"></script>
 <script src="js/alive2.js?v=2"></script>
-<script src="js/alive3.js?v=3"></script>
+<script src="js/alive3.js?v=4"></script>
 <script src="js/mine.js?v=1"></script>
 </body>
 </html>
