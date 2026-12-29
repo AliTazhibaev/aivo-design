@@ -46,6 +46,12 @@
     hero.prepend(sky);
   }
 
+  // роспись пишется, когда человек до неё доходит, а не пока она за краем экрана
+  if (mbox) {
+    if (reduce || !hasIO) mbox.classList.add('seen');
+    else { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { mbox.classList.add('seen'); io.disconnect(); } }, { threshold: .45 }); io.observe(mbox); }
+  }
+
   let heroKey = 'scan', inHeroZone = true, heroVis = true, hovering = false, auraPin = null;
   const setHeroKey = (k) => {
     heroKey = k;

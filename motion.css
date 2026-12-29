@@ -12,16 +12,20 @@
 .ln{display:block;overflow:clip;padding-bottom:.1em;margin-bottom:-.1em}
 .ln>span{display:block}
 
-/* ── Первый экран: роспись пишется слева направо за 1,2 с, экраны проступают, когда перо до них доходит.
+/* ── Первый экран: слова поднимаются, экраны проступают по очереди.
    Только на большом экране и только если человек не просил «меньше движения»; иначе сразу готовая картинка. */
 @media (min-width:900px) and (prefers-reduced-motion:no-preference){
   .js .hero [data-load]{opacity:0;transform:translateY(14px);animation:m-rise .6s var(--ease-out) forwards;animation-delay:var(--d)}
-  .js .hero .lit{animation:h-draw 1.2s var(--ease-in-out) .2s backwards}
   .js .hero .gh .dr{animation:h-fade .7s var(--ease-out) backwards;animation-delay:var(--at)}
   .js .hero .lb{animation:h-fade .5s var(--ease-out) backwards;animation-delay:calc(var(--at) + .15s)}
 }
+/* роспись пишется пером, одной линией, на любом экране */
+@media (prefers-reduced-motion:no-preference){
+  .al .mbox:not(.seen) :is(.ink,.ink-sh){opacity:0}
+  .al .mbox.seen :is(.ink,.ink-sh){animation:ink-draw 2.2s cubic-bezier(.6,.05,.25,1) both}
+}
+@keyframes ink-draw{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
 @keyframes m-rise{to{opacity:1;transform:none}}
-@keyframes h-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes h-fade{from{opacity:0}}
 
 /* ── Приложения: телефон в рамке меняется — новый выезжает снизу, старый уходит вверх */

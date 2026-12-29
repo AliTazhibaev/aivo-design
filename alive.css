@@ -26,7 +26,7 @@
   .al-hero-off .al-aura,.al-hero-off .mbox .gh{animation-play-state:paused}
 }
 @keyframes al-drift{from{transform:translate(-4%,3%) scale(1)}to{transform:translate(4%,-3%) scale(1.06)}}
-@keyframes al-breathe{from{opacity:1}to{opacity:.8}}
+@keyframes al-breathe{from{opacity:1}to{opacity:.92}}
 
 /* Роспись сама показывает приложения по очереди: экран текущего проступает чуть ярче.
    Наведение на подпись (data-on) главнее, тогда очередь не видна. */

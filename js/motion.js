@@ -82,6 +82,8 @@
         scale: () => 70 / box.offsetWidth,
         ease: 'power1.in', duration: 1,
       }, 0)
+        // линия толстеет до настоящего знака, пока летит к шапке
+        .to('.hero .ink', { strokeWidth: 430, ease: 'power1.in', duration: 0.6 }, 0)
         .to(box, { autoAlpha: 0, duration: 0.25, ease: 'none' }, 0.6);
       // знак в шапке виден всегда, прячется только пока на экране большая роспись
       ScrollTrigger.create({ trigger: hero, start: 'top 45%', end: () => '+=' + (innerHeight * .45 + span() * .72), invalidateOnRefresh: true, toggleClass: { targets: mark, className: 'away' } });
