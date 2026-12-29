@@ -1,7 +1,7 @@
 /* Aivo Design: первый экран. Поле цвета выбранного дела, слева выбор, справа телефон с живым примером. */
 .mine{--acc:#00D4AA;--acc-ink:#04231C;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,3vw,56px);row-gap:clamp(18px,2.6svh,28px);min-height:calc(100svh - var(--hdr));padding:clamp(28px,5svh,56px) var(--m) clamp(28px,4svh,48px);background:var(--acc);color:var(--acc-ink);transition:background-color .8s var(--ease),color .5s var(--ease);overflow:clip}
 .mine :focus-visible,.m-chip input:focus-visible+span{outline:3px solid var(--acc-ink);outline-offset:3px}
-.m-head{grid-column:1}.m-head h1{font-size:clamp(38px,4.7vw,76px);line-height:.98;letter-spacing:-.035em;max-width:11em}
+.m-head{grid-column:1}.m-head h1{font-size:clamp(38px,4vw,68px);line-height:1;letter-spacing:-.035em;max-width:14.5em}
 .m-head p{margin-top:18px;font-size:20px;line-height:1.42;max-width:31em}
 .m-a,.m-b{grid-column:1;display:grid;gap:clamp(16px,2.2svh,24px);align-content:start;min-width:0}
 .mine fieldset{margin:0;padding:0;border:0;min-width:0}.mine legend,.m-name>span{display:block;padding:0;margin-bottom:8px;font-size:16px;line-height:1.3;font-weight:500}
@@ -34,7 +34,7 @@
 .dots{grid-column:1/-1;display:flex;gap:.3em;margin-top:.6em}.dots u{flex:1;height:.35em;border-radius:9px;background:#E3E3DE;transition:background-color .35s}.dots .on{background:var(--acc)}
 .ap .ap-row.pe{grid-template-columns:auto minmax(0,1fr) auto}.ava{width:2.9em;height:2.9em;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;background:#EDEDE8;transition:background-color .3s}.act .ava,.act em{background:var(--acc);color:var(--acc-ink)}
 .ap .ap-fab{position:absolute;right:1.3em;bottom:1em;width:4.2em;height:4.2em;border-radius:1.4em;background:#1C1917;color:#fff;display:grid;place-items:center}.ap-view:has(.ap-fab){position:static;padding-bottom:6em}.ap .ap-fab{bottom:calc(5.6em + 5%)}
-.ap-cell{grid-template-columns:minmax(0,1fr) auto 2.2em auto}.ap-cell strong{font-size:1.25em;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}.ap .pm{width:2.5em;height:2.5em;border-radius:50%;background:#EDEDE8;text-align:center;font-size:1.05em;font-weight:600}
+.ap-cell{grid-template-columns:minmax(0,1fr) auto 2.2em auto}.ap-cell strong{font-size:1.25em;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}.ap .stp{width:2.5em;height:2.5em;border-radius:50%;background:#EDEDE8;text-align:center;font-size:1.05em;font-weight:600}
 .bar{grid-column:1/-1;height:.4em;border-radius:9px;background:#E3E3DE;overflow:hidden;margin-top:.6em}.bar u{display:block;height:100%;background:var(--acc);transform-origin:0 0;transition:transform .4s var(--ease),background-color .3s}.low .bar u{background:#C8321F}.low small{color:#B02A18}
 .ap-cell.mo{grid-template-columns:minmax(0,1fr) auto;padding:.95em 1.1em}.mo b{font-weight:500}.mo strong{font-size:1.05em}.mo .in{color:#0b7a4b}
 .sw{width:3.4em;height:2em;border-radius:99px;background:#D8D8D2;position:relative;transition:background-color .25s}.sw::after{content:"";position:absolute;left:.2em;top:.2em;width:1.6em;height:1.6em;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}[aria-checked=true] .sw{background:var(--acc)}[aria-checked=true] .sw::after{transform:translateX(1.4em)}
@@ -59,8 +59,34 @@
 .hero h2{font-size:clamp(40px,4.4vw,68px);font-weight:600;letter-spacing:-.035em;line-height:1.02;max-width:9em}
 @media (max-width:899px){.mine{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:24px;padding-top:28px;min-height:0}.m-head,.m-a,.m-b{grid-column:1}.m-head p{font-size:18px;margin-top:14px}.m-phone{grid-column:1;grid-row:auto;position:static;--h:min(calc((100vw - 32px)/.455),740px);padding-top:8px}.m-acts .btn{width:100%}.m-chip span{padding:0 16px}}
 
+/* что сделать: сайт или приложение; рядом название */
+.m-kind .m-chip span{min-height:60px;padding:0 28px;font-size:20px;font-weight:600}
+@media (min-width:900px){.m-a{grid-template-columns:auto minmax(0,1fr);column-gap:28px}.m-a>.m-ind{grid-column:1/-1}}
+@media (max-width:899px){.m-kind .m-chips{display:grid;grid-template-columns:1fr 1fr}.m-kind .m-chip span{width:100%;min-height:56px;justify-content:center;padding:0 12px}}
+
+/* пример сайта: адресная строка браузера, под ней страница клиента */
+.sw-bar{display:none;align-items:center;justify-content:center;gap:.5em;margin:.1em 1.2em .8em;padding:.65em 1em;border-radius:99px;background:#E6E6E1;color:#5b5752;font-size:1em}.sw-bar svg{width:1.1em;height:1.1em}
+.ap.site .sw-bar{display:flex}.ap.site :is(.ap-top,.ap-tabs){display:none}
+.ap.site .ap-view,.st-site{position:relative;padding:0 0 1.5em;gap:0;background:#fff}.ap.site .ap-view.go>.sw-nav{animation:none}
+.st-site{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}.st-site>*{flex:none}
+.sw-hero{background:var(--acc);color:var(--acc-ink);padding:1.4em 1.4em 1.7em;transition:background-color .6s,color .6s}
+.sw-logo{display:flex;align-items:center;gap:.6em;font-weight:600;font-size:1.1em}.sw-logo i{flex:none;width:2em;height:2em;border-radius:.6em;background:var(--acc-ink);color:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:700}.sw-logo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw-hero>b{display:block;margin-top:1.05em;font-size:2.75em;line-height:1.02;letter-spacing:-.04em}.sw-hero>p{margin:.8em 0 0;font-size:1.15em;line-height:1.4}
+.ap .sw-go{display:inline-flex;align-items:center;justify-content:center;min-height:3.2em;margin-top:1.2em;padding:0 1.6em;border-radius:99px;background:var(--acc-ink);color:var(--acc);font-weight:600;font-size:1.08em}
+.sw-nav{position:sticky;top:0;z-index:1;display:flex;gap:.4em;overflow-x:auto;scrollbar-width:none;padding:.7em 1.1em;background:#fff}.sw-nav::-webkit-scrollbar{display:none}.ap .sw-nav button{flex:none;padding:.6em .95em;border-radius:99px;background:#EFEFEA;font-weight:500}
+.sw-sec{padding:1em 1.3em .6em;display:grid;gap:.75em}.sw-sec>b{font-size:1.75em;letter-spacing:-.03em;line-height:1.1}.sw-sec p{margin:0;font-size:1.08em;line-height:1.45}
+.sw-items{display:grid;grid-template-columns:1fr 1fr;gap:.6em}.ap .sw-item{display:grid;align-content:space-between;gap:1.6em;min-height:8em;padding:1em;border-radius:1.2em;background:#F1F1ED;transition:background-color .25s,color .25s}.sw-item svg{width:2.1em;height:2.1em}.sw-item b{display:block;font-size:1.12em;line-height:1.2}.ap .sw-item.on{background:var(--acc);color:var(--acc-ink)}.sw-item.on small{color:inherit}
+.sw-form{padding:1.1em;border-radius:1.4em;background:#F1F1ED;display:grid;gap:.6em}.sw-form u{display:block;padding:.95em 1.1em;border-radius:1em;background:#fff;color:#5b5752;text-decoration:none}.ap .sw-form .sw-go{margin:.2em 0 0;width:100%}
+.ap .sw-q{display:grid;gap:.5em;width:100%;padding:1em 1.1em;border-radius:1.1em;background:#F1F1ED}.sw-q small{display:none!important;white-space:normal!important;font-size:1em;line-height:1.4}.sw-q[aria-expanded=true] small{display:block!important}
+.sw-map{position:relative;height:9em;border-radius:1.3em;overflow:hidden;background:linear-gradient(64deg,transparent 46%,#fff 46% 53%,transparent 53%),linear-gradient(-24deg,transparent 30%,#fff 30% 36%,transparent 36% 68%,#fff 68% 72%,transparent 72%),#E3E4DC}.sw-map i{position:absolute;left:50%;top:50%;width:1.9em;height:1.9em;margin:-1.4em 0 0 -.95em;border-radius:50% 50% 50% 0;rotate:-45deg;background:#1C1917;border:.5em solid var(--acc)}
+.wire :is(.sw-hero,.sw-item,.sw-go,.sw-logo i,.sw-nav button){background:#fff!important;color:#77736d!important;border:.14em dashed #A9A59E}.wire .sw-hero{border-width:0 0 .14em}
+.st-site~.sheet{position:absolute;left:1em;right:1em;bottom:1.6em;box-shadow:0 .4em 2em rgba(28,25,23,.18)}
+
+.st-site~.pin{top:50.5%;z-index:2}
+.osteps .ap p{max-width:none;color:inherit;opacity:1;transform:none;transition:none}.osteps .sw-hero>p{margin:.8em 0 0;font-size:1.15em;line-height:1.4}.osteps .sw-sec p{margin:0;font-size:1.08em;line-height:1.45}
+
 /* невысокий экран ноутбука: кнопка отправки должна быть видна сразу */
-@media (min-width:900px) and (max-height:860px){.mine{row-gap:14px;padding-top:24px;padding-bottom:20px}.m-head h1{font-size:clamp(36px,3.9vw,54px)}.m-head p{margin-top:10px;font-size:18px}.m-a,.m-b{gap:12px}.mine legend,.m-name>span{margin-bottom:6px}.m-chip span{min-height:40px}.m-sw span{width:40px}.m-name input{height:50px;font-size:20px}.mine .btn{min-height:50px}
+@media (min-width:900px) and (max-height:960px){.mine{row-gap:14px;padding-top:24px;padding-bottom:20px}.m-head h1{font-size:clamp(36px,3.7vw,54px)}.m-head p{margin-top:10px;font-size:18px}.m-a,.m-b{gap:12px}.mine legend,.m-name>span{margin-bottom:6px}.m-chip span{min-height:40px}.m-sw span{width:40px}.m-name input{height:50px;font-size:20px}.m-kind .m-chip span{min-height:50px;padding:0 24px;font-size:18px}.mine .btn{min-height:50px}
   .m-b{grid-template-columns:auto 1fr;column-gap:40px}.m-b>*{grid-column:1/-1}.m-b>.m-col{grid-column:1}.m-b>.m-more{grid-column:2;align-self:end}.m-b>.m-more[open]{grid-column:1/-1}.m-phone{top:calc(var(--hdr) + 12px);gap:8px;--h:calc(100svh - var(--hdr) - 76px)}}
 
 /* знак в шапке уступает место большой росписи */
