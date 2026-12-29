@@ -18,11 +18,7 @@ Aivo Design (https://aivodesign.site, Instagram @aivo.design) — сайты, п
 
 НАШИ ПРОДУКТЫ (рекламировать их тоже; они же примеры работ)
 
-Aivo Scan — для мебельных цехов и сборщиков.
-  Сборщик наводит телефон на QR-код детали и видит шкаф целиком в 3D: где стоит эта деталь и как его собрать.
-  Польза: меньше вопросов цеху и ошибок при сборке. Модели из Базиса и SketchUp.
-  iPhone, Android, браузер. Сайт и цены: https://aivoscan.work (новости: https://aivoscan.work/claude.txt)
-  App Store: https://apps.apple.com/kg/app/aivo-scan/id6831321228
+Aivo Scan — всё о нём в его заметке: https://aivoscan.work/claude.txt
 
 Aivo Diary — личный блокнот денег и дел, для себя и семьи.
   Сказал «600 за еду» — запись готова. Потом можно спросить, сколько ушло за неделю.
