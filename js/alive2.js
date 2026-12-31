@@ -210,7 +210,7 @@
     partyOn = true;
     const toTop = () => { if (window.Stage && Stage.lenis) Stage.lenis.scrollTo(0); else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
     if (scrollY > 10) toTop();
-    toast.textContent = 'Пять приложений, одна роспись. Её ставит сам Али.';
+    toast.textContent = 'Одна роспись на всех приложениях. Её ставит сам Али.';
     requestAnimationFrame(() => toast.classList.add('on'));
     tick(1.5);
     if (!reduce) {

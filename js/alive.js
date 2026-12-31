@@ -22,7 +22,7 @@
   if (fine) root.classList.add('al-fine');
 
   // ── Цвет: один на всё живое (полоса, свечение, курсор), меняется по приложениям и разделам
-  const C = { scan: '#00D4AA', diary: '#7FB2EE', quran: '#D9B45F', pro: '#F1F0EC', cut: '#F0956A' };
+  const C = { scan: '#00D4AA', diary: '#7FB2EE', quran: '#D9B45F', pro: '#F1F0EC', cut: '#F0956A', meter: '#FFC714' };
   const ORDER = ['scan', 'quran', 'diary', 'pro', 'cut'];
   const RAIL = [C.scan, C.diary, C.quran, C.cut];            // цвета шагов «Заказать», как у их заголовков
   const tinted = [];
