@@ -11,8 +11,8 @@
   let off = false;
   try { off = localStorage.getItem(KEY) === 'off'; } catch (e) { /* без хранилища не запоминаем */ }
   const seen = new Set();
-  // на большом экране все телефоны стоят стопкой в рамке слева: живёт только показанный
-  const shown = (v) => { const f = v.closest('.frame .fig'); return seen.has(v) && (!f || f.classList.contains('on')); };
+  // на первом экране открыта одна программа: живёт только её экран
+  const shown = (v) => { const f = v.closest('.wall .sp'); return seen.has(v) && (!f || f.classList.contains('on')); };
   const sync = () => vids.forEach((v) => {
     const go = shown(v) && !off && !calm.matches && !(net && net.saveData) && !d.hidden;
     if (!go) { if (v.src && !v.paused) v.pause(); if ((off || calm.matches) && v.classList.contains('on')) v.classList.remove('on'); return; }
@@ -22,21 +22,21 @@
   vids.forEach((v) => v.addEventListener('playing', () => { if (!off) v.classList.add('on'); }));
   const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); sync(); }, { threshold: .15 });
   vids.forEach((v) => io.observe(v));
-  const frame = d.querySelector('.frame');
-  if (frame) new MutationObserver((ms) => { if (ms.some((m) => m.target.classList.contains('fig'))) sync(); }).observe(frame, { attributes: true, attributeFilter: ['class'], subtree: true });
+  const frame = d.querySelector('.wall');
+  if (frame) new MutationObserver((ms) => { if (ms.some((m) => m.target.classList.contains('sp'))) sync(); }).observe(frame, { attributes: true, attributeFilter: ['class'], subtree: true });
   d.addEventListener('visibilitychange', sync);
   calm.addEventListener('change', sync);
 
-  // Остановить движение может каждый: кнопка в подвале, рядом со звуком
+  // Остановить движение может каждый: кнопка в подвале
   const legal = d.querySelector('.foot .legal');
   if (legal && !calm.matches) {
-    const b = Object.assign(d.createElement('button'), { type: 'button', className: 'al2-snd' });
+    const b = Object.assign(d.createElement('button'), { type: 'button', className: 'still' });
     const text = () => { b.textContent = off ? 'Экраны: стоят' : 'Экраны: движутся'; b.setAttribute('aria-pressed', String(!off)); };
     text();
     b.addEventListener('click', () => {
       off = !off;
       try { if (off) localStorage.setItem(KEY, 'off'); else localStorage.removeItem(KEY); } catch (e) { /* не запоминаем */ }
-      text(); sync();
+      text(); sync(); d.dispatchEvent(new CustomEvent('aivo-still', { detail: off }));
     });
     legal.insertBefore(b, legal.querySelector('a[href="#top"]'));
   }

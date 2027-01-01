@@ -1,10 +1,10 @@
-// Aivo Design: первый экран «Сделаю сайт или приложение под вашим именем».
+// Aivo Design: раздел «Примерьте на своё дело».
 // Человек выбирает, что сделать (приложение или сайт), дело и название, и в телефоне работает ЕГО пример: всё нажимается.
 // Пока его не тронули, телефон один раз показывает себя сам. Выбор хранится только в адресе после # (на сервер не уходит).
 (() => {
   const d = document, $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
   const el = (t, c, x) => { const e = d.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  const sec = $('#build'), src = $('#app-pro .phone-frame'); if (!sec || !src) return;
+  const sec = $('#build'), src = $('.card.k-pro .phone-frame'); if (!sec || !src) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, WA = 'https://wa.me/996990551884?text=';
   const P = { // значки: одна линия, одна толщина
     home: 'M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z', list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01', scan: 'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8',
@@ -174,6 +174,7 @@
     if (my) { my.hidden = !touched; if (touched) { const n = el('div', 'tx'), go = el('a', 'btn', 'Отправить Али'), back = el('a', 'link', 'Изменить'); go.href = send.href; back.href = '#build'; n.append(el('b', '', title()), el('span', '', want().map(secName).join(', ') || 'Разделы не выбраны')); const ac = el('div', 'acts'); ac.append(go, back); my.replaceChildren(ava('ap-ico'), n, ac); } }
   }, 120); }
 
+  if (shared) addEventListener('load', () => sec.scrollIntoView({ behavior: 'instant' }));
   const f0 = new Set(S.feats); setInd(S.ind, true); S.feats = f0; fillFeats(); open(-1); upd();
 
   sec.addEventListener('change', (e) => { touched = true; const t = e.target, v = t.value, sw = (set) => { t.checked ? set.add(v) : set.delete(v); };

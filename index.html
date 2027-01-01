@@ -16,345 +16,181 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aivodesign.site/#site","url":"https://aivodesign.site/","name":"Aivo Design","inLanguage":"ru","description":"Сайты, приложения и программы на заказ под именем заказчика.","publisher":{"@id":"https://aivodesign.site/#org"}},{"@type":"Person","@id":"https://aivodesign.site/#ali","name":"Али Тажибаев","alternateName":"Ali Tazhibaev","jobTitle":"Разработчик программного обеспечения","url":"https://aivodesign.site/","worksFor":{"@id":"https://aivodesign.site/#org"},"sameAs":["https://instagram.com/aivo.design"]},{"@type":"Organization","@id":"https://aivodesign.site/#org","name":"Aivo Design","url":"https://aivodesign.site/","founder":{"@id":"https://aivodesign.site/#ali"},"logo":"https://aivodesign.site/favicon.svg","sameAs":["https://instagram.com/aivo.design","https://aivoscan.work/"],"contactPoint":{"@type":"ContactPoint","telephone":"+996990551884","contactType":"customer support","availableLanguage":["ru","ky","tr"]},"hasOfferCatalog":{"@type":"OfferCatalog","name":"На заказ","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Сайт на заказ","description":"Сайт с названием, цветами и знаком заказчика: каталог, заявки, запись.","provider":{"@id":"https://aivodesign.site/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Приложение на заказ","description":"Приложение для iPhone, Android или браузера под именем заказчика.","provider":{"@id":"https://aivodesign.site/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Программа для бизнеса","description":"Заказы, склад, люди и деньги в одном месте, на телефоне и компьютере.","provider":{"@id":"https://aivodesign.site/#org"}}}]}},{"@type":"MobileApplication","@id":"https://aivoscan.work/#app","name":"Aivo Scan","url":"https://aivoscan.work/","description":"Мебель в 3D по QR-коду: шкаф целиком, по деталям и «взрывом».","operatingSystem":"iOS, Android, Web","applicationCategory":"BusinessApplication","installUrl":"https://apps.apple.com/kg/app/aivo-scan/id6831321228","author":{"@id":"https://aivodesign.site/#ali"},"publisher":{"@id":"https://aivodesign.site/#org"}},{"@type":"MobileApplication","name":"Aivo Diary","url":"https://aivodesign.site/","description":"Учёт своих денег голосом: сказал фразу, и появилась запись.","operatingSystem":"iOS, Android","installUrl":"https://apps.apple.com/app/id6836664495","applicationCategory":"FinanceApplication","inLanguage":["ru","ky","tr"],"author":{"@id":"https://aivodesign.site/#ali"},"publisher":{"@id":"https://aivodesign.site/#org"}},{"@type":"MobileApplication","@id":"https://aivodesign.site/quran/#app","name":"Aivo Quran","url":"https://aivodesign.site/quran/","description":"Коран, который легко читать где угодно: таджвид цветом, 12 чтецов, заучивание наизусть и хатм группой с близкими.","operatingSystem":"iOS, Android","installUrl":"https://apps.apple.com/app/id6837655402","applicationCategory":"LifestyleApplication","inLanguage":["ru","ky","tr"],"image":"https://aivodesign.site/img/aivo-quran-icon-512.png","author":{"@id":"https://aivodesign.site/#ali"},"publisher":{"@id":"https://aivodesign.site/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 <!--/seo-->
-<meta name="theme-color" content="#151517">
+<meta name="theme-color" content="#F2F2F0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/onest.css">
 <link rel="stylesheet" href="site.css?v=5">
 <link rel="stylesheet" href="phone.css?v=2">
-<link rel="stylesheet" href="js/stage.css?v=1">
-<link rel="stylesheet" href="motion.css?v=3">
-<link rel="stylesheet" href="alive.css?v=4">
-<link rel="stylesheet" href="alive2.css?v=4">
-<link rel="stylesheet" href="alive3.css?v=2">
-<link rel="stylesheet" href="mine.css?v=2">
+<link rel="stylesheet" href="mine.css?v=3">
+<link rel="stylesheet" href="home.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-/* Hallmark · custom: idea 1, роспись из экранов · signature: роспись владельца, сквозь неё пять настоящих экранов · hero: custom, mark right, words left · nav: тёмная полоса, знак слева, три ссылки, кнопка · footer: имя крупно, занавес */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, пять экранов внутри одного знака; экраны целиком видны приглушённо, роспись светит в полную силу, наведение на подпись открывает экран целиком */
-/* Hallmark · waive 47b · one phone frame on screen at a time, real App Store screenshots inside · each Aivo app screenshot reads as an iPhone screen only inside its frame */
-/* Hallmark · waive 24b · two optical nudges, 2.5px and 4.5px, in the phone frame metal · the iPhone bezel widths copy the real device and the aivoscan.work frame */
-:root{
-  --night:#151517; --night-2:#1E1E21; --on-night:#F1F0EC; --on-night-2:#CFCDC7; --night-muted:#A9A7A1;
-  --ghost:.94; --hdr:76px; --stage-top:var(--hdr);
-  --scan-lt:#00D4AA; --diary-lt:#7FB2EE; --cut-lt:#F0956A;
-  --diary-ink:#08172E; --quran-ink:#EBDDB0; --cut-ink:#1F0D04; --pro-ink:#F2F2F0; --on-dark:#FCFCFA;
-  --quran-pad:#071510; --show-bg:#0d0f12;
-}
-html{scroll-padding-top:var(--hdr)}
-html,body{overflow-x:clip}
-
-/* ── Шапка: тёмная полоса, держится сверху; знак в ней появляется, когда большая роспись уходит */
-.top{position:sticky;top:0;z-index:5;min-height:var(--hdr);background:var(--night);color:var(--on-night)}
-.top .btn{background:var(--on-night);color:var(--night)}
-.pm{display:none}
-@media (max-width:760px){
-  .top{gap:8px}.top .wm{white-space:nowrap}
-  .pm{display:block}
-  .pm summary{display:grid;place-items:center;width:46px;height:46px;margin-right:-8px;border-radius:50%;list-style:none;cursor:pointer}
-  .pm summary::-webkit-details-marker{display:none}
-  .pm i{position:relative;width:22px;height:10px}
-  .pm i::before,.pm i::after{content:"";position:absolute;left:0;right:0;height:2px;border-radius:1px;background:currentColor;transition:transform .25s var(--ease)}
-  .pm i::before{top:0}.pm i::after{bottom:0}
-  .pm[open] i::before{transform:translateY(4px) rotate(45deg)}.pm[open] i::after{transform:translateY(-4px) rotate(-45deg)}
-  .pm nav{position:absolute;left:0;right:0;top:100%;display:grid;padding:8px var(--m) 24px;background:var(--night);max-height:calc(100svh - var(--hdr));overflow-y:auto}
-  .pm nav a{display:flex;align-items:center;min-height:56px;font-size:24px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
-  /* внизу уже есть полоса «Написать»: вторая такая же кнопка сверху не нужна */
-  .top .btn{transition:opacity .25s ease,visibility 0s}
-  @media (max-width:350px){.top .btn{padding-inline:14px}}
-  html:has(.a3-bar.on) .top .btn{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
-}
-.top :focus-visible,.hero :focus-visible{outline-color:var(--on-night)}
-
-/* ── Первый экран: слева слова, справа роспись, сквозь неё экраны приложений */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,3vw,56px);align-items:center;min-height:calc(100svh - var(--hdr));padding:clamp(16px,2vw,32px) var(--m) clamp(40px,5vw,64px);background:var(--night);color:var(--on-night)}
-.htext{padding-bottom:8px}
-.hero h1{font-size:clamp(40px,4.4vw,68px);font-weight:600;letter-spacing:-.035em;line-height:1.02;max-width:9em;overflow-wrap:break-word;min-width:0}
-.hero .lead{font-size:20px;line-height:1.45;color:var(--on-night-2);max-width:24em;margin-top:24px}
-.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:40px}
-.hero .btn{background:var(--on-night);color:var(--night)}
-.hero .link{color:var(--on-night)}
-.hmark{align-self:center;display:grid;justify-items:end;padding:56px 0}
-.mbox{position:relative;width:min(100%,calc((100svh - var(--hdr) - 200px)*4/3));min-width:min(100%,520px);aspect-ratio:4/3}
-.mbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.mbox .p{transition:opacity .35s var(--ease)}
-.gh .p{opacity:var(--ghost)}
-/* роспись: линия пера по середине знака; под ней мягкая тень: темнит экраны только вдоль линии */
-.ink,.ink-sh{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.01}
-.ink{stroke:var(--on-night);stroke-width:140}
-.ink-sh{stroke:#08080A;stroke-width:250;opacity:.6;filter:blur(80px)}
-@media (max-width:899px){.ink{stroke-width:165}}
-.cutmap{fill:none;stroke:var(--cut-ink);stroke-width:14;opacity:.5}
-.lit{transition:opacity .35s var(--ease)}
-.mbox[data-on] .gh .p{opacity:.25}
-.mbox[data-on] .lit{opacity:.3}
-.mbox[data-on="scan"] .gh .p-scan,.mbox[data-on="diary"] .gh .p-diary,.mbox[data-on="quran"] .gh .p-quran,.mbox[data-on="pro"] .gh .p-pro,.mbox[data-on="cut"] .gh .p-cut{opacity:1}
-.lb{position:absolute;display:grid;gap:2px;padding:8px 0;font-size:15px;line-height:1.3;color:var(--on-night);text-decoration:none;white-space:nowrap;transition:opacity .3s var(--ease)}
-.lb b{font-size:16px;font-weight:600;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s var(--ease)}
-.lb span{color:var(--night-muted)}
-.lb:hover b,.lb:focus-visible b{text-decoration-color:currentColor}
-.lb:focus-visible{outline:2px solid var(--on-night);outline-offset:4px}
-.lb.up{bottom:100%}.lb.dn{top:100%}
-.lb-scan{left:1%}.lb-quran,.lb-pro{left:33.5%}.lb-diary,.lb-cut{left:67%}
-.mbox[data-on] .lb{opacity:.6}
-.mbox[data-on="scan"] .lb-scan,.mbox[data-on="diary"] .lb-diary,.mbox[data-on="quran"] .lb-quran,.mbox[data-on="pro"] .lb-pro,.mbox[data-on="cut"] .lb-cut{opacity:1}
-
-/* ── Что делаю на заказ: четыре строки, крупное имя, что это, куда нажать */
-.make{padding:clamp(80px,9vw,140px) var(--m) clamp(72px,8vw,120px);background:var(--bg)}
-.mk-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:24px;align-items:end}
-.mk-head h2{grid-column:1/8;font-size:var(--s-h2)}.mk-head p{grid-column:8/13;font-size:21px;line-height:1.45}
-.mk-list{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0}
-.mk-list li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:14px;align-items:start;padding:clamp(24px,2.6vw,40px) 0;border-top:2px solid var(--ink)}
-.mk-list h3{grid-column:1/6;font-size:clamp(34px,3.6vw,56px);line-height:1;letter-spacing:-.03em}
-.mk-list li>p{grid-column:6/10;font-size:19px;line-height:1.45}
-.mk-list li>div{grid-column:10/13;display:grid;gap:10px;justify-items:start}
-.mk-list small{font-size:16px;line-height:1.5;color:var(--muted)}
-@media (max-width:899px){.mk-head h2,.mk-head p,.mk-list h3,.mk-list li>p,.mk-list li>div{grid-column:1/-1}.mk-list .link{padding:8px 0}}
-
-/* ── Приложения: весь раздел перекрашивается в цвет приложения, телефон держится слева */
-.apps{--ab:var(--scan);--ai:var(--on-scan);--bb:var(--on-scan);--bi:var(--scan);background:var(--ab);color:var(--ai);padding:clamp(72px,8vw,128px) var(--m) clamp(72px,8vw,120px);transition:background-color .7s var(--ease),color .7s var(--ease)}
-html:not(.js) .apps{--ab:var(--bg);--ai:var(--ink);--bb:var(--ink);--bi:var(--bg)}
-.run{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px)}
-.frame{display:none}
-.steps{grid-column:1/-1;display:flex;flex-direction:column;gap:112px}
-.step h3{font-size:clamp(52px,6.4vw,112px);font-weight:600;letter-spacing:-.03em;line-height:.92;overflow-wrap:break-word;min-width:0}
-.step .what{font-size:21px;line-height:1.45;margin-top:24px;max-width:25em}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:12px clamp(16px,2vw,32px);margin:36px 0 0;font-size:var(--s-body)}
-.facts dt{opacity:.72}.facts dd{margin:0;font-weight:500}
-.step .go{margin-top:32px;display:inline-flex;align-self:flex-start}
-.step .btn{background:var(--bb);color:var(--bi)}
-.step .link{color:inherit}
-.step .more{margin-left:28px}
-.fig{--h:min(78svh,700px);height:var(--h);display:grid;place-items:center;margin:0 0 40px;position:relative}
-html:not(.js) .fig{background:var(--c);padding:24px 0}
-.soon{width:calc(var(--h)*.56);aspect-ratio:1;border-radius:22.5%;background:var(--cut-ink);color:var(--cut);display:grid;place-items:center}.soon .sig{width:100%;height:100%}
-@media (min-width:900px){
-  .js .frame{display:block;grid-column:1/7;grid-row:1;position:sticky;top:calc(50svh - min(78svh,700px)*0.5 + var(--hdr)*.5);height:min(78svh,700px);align-self:start}
-  .js .frame .fig{position:absolute;inset:0;margin:0;height:100%;opacity:0;transform:translateY(24px) scale(.97);transition:opacity .5s var(--ease),transform .6s var(--ease)}
-  .js .frame .fig:not(.on){visibility:hidden;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
-  .js .frame .fig.on{opacity:1;transform:none}
-  .js .steps{grid-column:8/13;grid-row:1;gap:0}
-  .js .step{min-height:74svh;display:flex;flex-direction:column;justify-content:center}
-  .js .step>.fig{display:none}
-}
-
-/* ── Aivo Scan крупно: снимок во весь экран, карточка в одну колонку */
-.show{background:var(--show-bg)}
-.show>.scene-stage{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden}
-.show .scene-stage>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-.show .card{position:relative;margin-left:var(--m);width:clamp(300px,26vw,400px);background:var(--ink);color:var(--bg);padding:36px;display:flex;flex-direction:column;gap:16px}
-.show .card h2{font-size:var(--s-h3)}
-.show .card .sub{color:var(--ink-5)}
-.show .card .btn{width:100%;margin-top:8px;background:var(--scan);color:var(--on-scan)}
-
-/* ── Обо мне */
-.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:48px;padding:clamp(120px,14vw,200px) var(--m) 0;align-items:start}
-.about h2{grid-column:1/-1;font-size:var(--s-h2)}
-.about .live{grid-column:8/13}
-.live h3{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.2}
-.live ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
-.live a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:4px 18px;padding:16px 20px 16px 16px;border-radius:24px;background:var(--surface);text-decoration:none;transition:background-color .18s ease}
-.live .ic{width:64px;height:64px;border-radius:22.5%;background:var(--c);color:var(--on-dark)}
-.live .ic .sig{width:100%;height:100%}
-.live b{display:block;font-size:20px;font-weight:600;line-height:1.25}
-.live small{display:block;margin-top:2px;font-size:16px;line-height:1.35;color:var(--muted)}
-.live em{font-style:normal;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
-@media (hover:hover) and (pointer:fine){.live a:hover{background:var(--paper)}}
-.about .txt{grid-column:1/7;display:grid;gap:28px;font-size:clamp(22px,2.1vw,30px);line-height:1.3;letter-spacing:0}
-
-/* ── Заказать: графитовое поле, слева заголовок, справа шаги крупно */
-.order{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:56px;padding:clamp(80px,9vw,140px) var(--m);background:var(--ink);color:var(--bg)}
-.order .ohead{grid-column:1/6;display:grid;gap:28px;align-content:start;position:sticky;top:calc(var(--hdr) + 48px);align-self:start}
-.order h2{font-size:var(--s-h2)}
-.order .ohead p{font-size:21px;line-height:1.45;color:var(--ink-5)}
-.osteps{grid-column:7/13;list-style:none;margin:0;padding:0;display:grid;gap:clamp(40px,5vw,72px)}
-.osteps h3{font-size:clamp(40px,4.6vw,72px);font-weight:600;letter-spacing:-.03em;line-height:.95}
-.osteps p{font-size:21px;line-height:1.45;margin-top:16px;color:var(--ink-5);max-width:26em}
-.osteps li:nth-child(1) h3{color:var(--scan-lt)}.osteps li:nth-child(2) h3{color:var(--diary-lt)}.osteps li:nth-child(3) h3{color:var(--gold)}.osteps li:nth-child(4) h3{color:var(--cut-lt)}
-
-/* ── Связаться */
-.foot .cols a{min-height:32px}
-.contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:48px;align-items:end;margin-top:clamp(120px,14vw,200px);padding:clamp(80px,9vw,140px) var(--m);background:var(--surface)}
-.contact .ctxt{grid-column:1/8;display:grid;gap:28px;align-content:end}
-.contact h2{font-size:var(--s-h2)}
-.contact .ctxt p{font-size:21px;line-height:1.45;max-width:28em}
-.contact .phone{font-size:clamp(36px,4.6vw,72px);font-weight:600;letter-spacing:-.025em;line-height:1;text-decoration:none;font-variant-numeric:tabular-nums}
-.contact .phone:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px}
-.contact .ctxt .btn{justify-self:start}
-/* письмо заканчивается подписью; если человек собрал приложение, на её месте его карточка */
-.csig{display:none}
-@media (min-width:900px){.csig{display:block;grid-column:8/13;grid-row:1;width:min(100%,460px);aspect-ratio:1;margin:-90px 0 -40px;justify-self:center}.contact .ctxt{grid-row:1/3}.contact .clinks{grid-row:2}.contact:has(.mycard:not([hidden])) .csig{display:none}}
-.clinks{grid-column:9/13;list-style:none;margin:0;padding:0;display:grid;gap:12px;align-self:end}
-.clinks a{display:grid;gap:4px;padding:20px 24px;border-radius:18px;background:var(--bg);text-decoration:none;transition:background-color .18s ease,transform .3s var(--ease)}
-.clinks span{font-size:var(--s-sm);color:var(--muted)}
-.clinks b{font-size:clamp(22px,1.9vw,28px);font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
-@media (hover:hover) and (pointer:fine){.clinks a:hover{background:var(--paper);transform:translateX(4px)}}
-
-/* ── Подвал: имя первым */
-.foot{background:var(--ink);color:var(--bg);padding:clamp(48px,6vw,96px) var(--m) 32px;overflow:hidden}
-.foot .name{font-size:clamp(56px,16.9vw,268px);font-weight:600;letter-spacing:-.035em;line-height:.9;padding-top:.18em;white-space:nowrap}
-.foot .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);margin-top:72px}
-.foot .places{grid-column:1/6;display:grid;gap:8px;align-content:start}
-.foot .places a{font-size:var(--s-h3);font-weight:500;letter-spacing:0;text-decoration:none;color:var(--bg)}
-.foot .places a:hover{text-decoration:underline;text-underline-offset:6px}
-.foot .cols{grid-column:7/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);font-size:var(--s-sm)}
-.foot .cols p{color:var(--ink-6);margin-bottom:8px}
-.foot .cols a{display:block;text-decoration:none;padding:4px 0;color:var(--bg)}
-.foot .cols a:hover{text-decoration:underline}
-.foot .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:96px;font-size:var(--s-sm);color:var(--ink-6)}
-.foot .legal a{color:var(--ink-5)}
-.foot .tm{margin-top:20px;font-size:var(--s-sm);color:var(--ink-6);max-width:72ch}
-.foot .cols .sp{margin-top:20px}
-
-/* ── Телефон и планшет: роспись над словами во всю ширину, без движения */
-@media (max-width:899px){
-  .hero{grid-template-columns:minmax(0,1fr);align-items:start;min-height:0;row-gap:8px}
-  .hmark{order:-1;justify-items:stretch;padding:48px 0 44px}
-  .mbox{width:100%;min-width:0}
-  .lb{font-size:14px;padding:4px 0}.lb b{font-size:15px}.lb span{display:none}
-  .about .txt,.about .live{grid-column:1/-1}
-  .steps{gap:88px}.step .fig{--h:min(66svh,580px);margin-bottom:32px}.step .soon{width:200px}.step .fig:has(.soon){--h:264px}
-  .show>.scene-stage{min-height:auto;display:block}
-  .show .scene-stage>img{position:relative;top:0;height:56svh;clip-path:inset(7% 0 7% 0);margin-top:-3.9svh;object-position:60% 50%}
-  .show .card{margin:0;width:auto;background:none;padding:8px var(--m) 56px}
-  .contact .ctxt,.clinks{grid-column:1/-1}
-  .order .ohead,.osteps{grid-column:1/-1;position:static}
-  .foot .row{grid-template-columns:1fr 1fr;row-gap:48px}
-  .foot .places,.foot .cols{grid-column:1/-1}
-  .foot .cols{grid-template-columns:1fr 1fr}
-  @media (max-width:350px){.foot .cols{grid-template-columns:minmax(0,1fr)}}
-}
-@media (max-width:420px){.about .txt{font-size:20px}.steps{gap:96px}.step .more{margin-left:0;margin-top:20px;display:block}}
-</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 8700 8700"><path d="M2339.9 5489.79c-333.52,-32.36 -450.83,-328.7 -451.41,-624.26 -0.57,-294.59 94.98,-628.82 199.79,-902.37 110.71,-288.96 262.98,-593.8 450.24,-840.36 152.12,-200.31 395.49,-446.38 674.04,-375.31 253.6,64.71 380.2,289.78 448.8,524.73 20.22,69.21 36.52,140.79 50.2,213.53 178.41,-276.93 347.43,-559.98 506.08,-841.45 58.7,-104.17 191.52,-141.24 295.69,-82.54 104.15,58.7 141.23,191.52 82.52,295.69 -243.58,432.18 -511.97,869.85 -800.72,1284.06 29.21,254.25 95.5,690.69 259.22,728.74 2.78,0.66 5.17,1.25 7.95,2.02 161.88,44.12 423.31,-45.81 571.63,-107.32 281.93,-116.9 559.63,-287.18 807.16,-464.88 15.48,-11.12 30.99,-22.36 46.49,-33.7 -63,-48.65 -125.6,-97.69 -185.87,-149.39 -135.52,-116.24 -272.88,-261.35 -272.85,-451.58 -11.01,-379.36 431.71,-628.72 744.51,-726.93 326.76,-102.6 838.43,-139.85 1006.31,237.3 151.79,323.84 -251.72,777.43 -609.06,1096.33 311.85,307.43 507.92,671.38 439.54,1142.57 -1.55,10.67 -3.5,19.66 -6.52,30 -268.69,914.98 -1598.05,751.73 -2304.44,617.67 -117.48,-22.29 -195.09,-136.28 -172.8,-253.74 22.31,-117.46 136.28,-195.07 253.74,-172.79 420.77,79.86 1612.55,279.84 1802.56,-299.33 42.04,-332.72 -125.11,-576.84 -349.3,-786.75 -15.24,11.64 -29.49,22.39 -42.63,32.24 -427.47,320.28 -1278.98,859.23 -1838.76,710.2 -301.94,-72.41 -442.03,-356.62 -515.96,-662.72 -162.76,208.89 -343.97,425.59 -540.96,601.8 -145.24,129.92 -348.41,282.24 -555.19,258.53zm3496.82 -1502.24c101.78,-89.15 199.2,-182.63 288.45,-279.48 55.85,-60.56 233.79,-268.04 252.65,-363.67 -22.01,-25.32 -84.75,-36 -110.1,-39.01 -116.08,-13.78 -253.74,12.58 -364.31,47.27 -118.61,37.25 -247.95,96.82 -344.49,175.92 -24.71,20.25 -97.61,88.19 -96.08,124.8 0.07,1.67 0.1,3.24 0.14,4.8 19.47,46.35 140.34,145.82 176.21,174.74 65.33,52.7 131.62,103.42 197.53,154.62zm-2490.85 36.95c-18.34,-175.36 -74.68,-795.87 -233.47,-854.14 -83.3,19.83 -241.72,230.74 -284.16,292.91 -149.63,219.28 -272.55,479.23 -362.05,729.42 -73.18,204.52 -150.1,477.25 -143.17,696 1.37,43.65 8.02,116.4 32.1,154.54 7.6,12.02 12.88,13.19 27.59,14.53 0.38,0.05 0.75,0.07 1.1,0.1 67.32,-10.94 222.09,-149.14 268.11,-192.92 178.35,-169.6 342.72,-372.23 492.03,-567.56 68.32,-89.39 135.66,-180.46 201.91,-272.88z"/></symbol><clipPath id="tc-scan"><rect x="1800" y="2450" width="1620" height="3800" rx="110"/></clipPath><clipPath id="tc-quran"><rect x="3480" y="2450" width="1680" height="1820" rx="110"/></clipPath><clipPath id="tc-diary"><rect x="5220" y="2450" width="1680" height="1820" rx="110"/></clipPath><clipPath id="tc-pro"><rect x="3480" y="4330" width="1680" height="1920" rx="110"/></clipPath><clipPath id="tc-cut"><rect x="5220" y="4330" width="1680" height="1920" rx="110"/></clipPath></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 8700 8700"><path d="M2339.9 5489.79c-333.52,-32.36 -450.83,-328.7 -451.41,-624.26 -0.57,-294.59 94.98,-628.82 199.79,-902.37 110.71,-288.96 262.98,-593.8 450.24,-840.36 152.12,-200.31 395.49,-446.38 674.04,-375.31 253.6,64.71 380.2,289.78 448.8,524.73 20.22,69.21 36.52,140.79 50.2,213.53 178.41,-276.93 347.43,-559.98 506.08,-841.45 58.7,-104.17 191.52,-141.24 295.69,-82.54 104.15,58.7 141.23,191.52 82.52,295.69 -243.58,432.18 -511.97,869.85 -800.72,1284.06 29.21,254.25 95.5,690.69 259.22,728.74 2.78,0.66 5.17,1.25 7.95,2.02 161.88,44.12 423.31,-45.81 571.63,-107.32 281.93,-116.9 559.63,-287.18 807.16,-464.88 15.48,-11.12 30.99,-22.36 46.49,-33.7 -63,-48.65 -125.6,-97.69 -185.87,-149.39 -135.52,-116.24 -272.88,-261.35 -272.85,-451.58 -11.01,-379.36 431.71,-628.72 744.51,-726.93 326.76,-102.6 838.43,-139.85 1006.31,237.3 151.79,323.84 -251.72,777.43 -609.06,1096.33 311.85,307.43 507.92,671.38 439.54,1142.57 -1.55,10.67 -3.5,19.66 -6.52,30 -268.69,914.98 -1598.05,751.73 -2304.44,617.67 -117.48,-22.29 -195.09,-136.28 -172.8,-253.74 22.31,-117.46 136.28,-195.07 253.74,-172.79 420.77,79.86 1612.55,279.84 1802.56,-299.33 42.04,-332.72 -125.11,-576.84 -349.3,-786.75 -15.24,11.64 -29.49,22.39 -42.63,32.24 -427.47,320.28 -1278.98,859.23 -1838.76,710.2 -301.94,-72.41 -442.03,-356.62 -515.96,-662.72 -162.76,208.89 -343.97,425.59 -540.96,601.8 -145.24,129.92 -348.41,282.24 -555.19,258.53zm3496.82 -1502.24c101.78,-89.15 199.2,-182.63 288.45,-279.48 55.85,-60.56 233.79,-268.04 252.65,-363.67 -22.01,-25.32 -84.75,-36 -110.1,-39.01 -116.08,-13.78 -253.74,12.58 -364.31,47.27 -118.61,37.25 -247.95,96.82 -344.49,175.92 -24.71,20.25 -97.61,88.19 -96.08,124.8 0.07,1.67 0.1,3.24 0.14,4.8 19.47,46.35 140.34,145.82 176.21,174.74 65.33,52.7 131.62,103.42 197.53,154.62zm-2490.85 36.95c-18.34,-175.36 -74.68,-795.87 -233.47,-854.14 -83.3,19.83 -241.72,230.74 -284.16,292.91 -149.63,219.28 -272.55,479.23 -362.05,729.42 -73.18,204.52 -150.1,477.25 -143.17,696 1.37,43.65 8.02,116.4 32.1,154.54 7.6,12.02 12.88,13.19 27.59,14.53 0.38,0.05 0.75,0.07 1.1,0.1 67.32,-10.94 222.09,-149.14 268.11,-192.92 178.35,-169.6 342.72,-372.23 492.03,-567.56 68.32,-89.39 135.66,-180.46 201.91,-272.88z"/></symbol></svg>
 <a class="skip" href="#make">К услугам и примерам</a>
 
 <header class="nav top">
   <a class="wm" href="#top" aria-label="Aivo Design, в начало"><svg class="sig" aria-hidden="true"><use href="#s"/></svg>Aivo Design</a>
+  <a class="nl" href="#build">Примерить</a>
   <a class="nl" href="#make">Что делаю</a>
-  <a class="nl" href="#sign">Примеры</a>
+  <a class="nl" href="#sign">Мои программы</a>
   <a class="nl" href="#order">Как работаю</a>
   <a class="nl" href="#about">Обо мне</a>
-  <a class="nl" href="#contact">Связаться</a>
   <a class="btn" href="https://wa.me/996990551884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%BF%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Aivo%20Design">Написать</a>
   <details class="pm"><summary><span class="sr-only">Меню</span><i aria-hidden="true"></i></summary>
-    <nav aria-label="Разделы"><a href="#build">Примерить своё</a><a href="#make">Что делаю</a><a href="#sign">Примеры работ</a><a href="#order">Как я работаю</a><a href="#about">Обо мне</a><a href="#contact">Связаться</a></nav>
+    <nav aria-label="Разделы"><a href="#build">Примерить своё</a><a href="#make">Что делаю</a><a href="#sign">Мои программы</a><a href="#order">Как я работаю</a><a href="#about">Обо мне</a><a href="#contact">Связаться</a></nav>
   </details>
 </header>
 
 <main id="top">
-<form class="mine" id="build" aria-labelledby="h1">
+<section class="open" aria-labelledby="h1">
+  <div class="oh">
+    <h1 id="h1">Сайты и&nbsp;приложения под&nbsp;вашим именем</h1>
+    <div><p>Делаю на заказ. Ниже мои программы, экраны настоящие.</p>
+    <a class="btn" href="#build">Примерить на своё дело</a></div>
+  </div>
+  <ul class="wall" aria-label="Мои программы">
+    <li class="sp k-scan on">
+      <button type="button" class="tab" aria-expanded="true" aria-controls="w-scan"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><span>Aivo Scan</span></button>
+      <div class="pane" id="w-scan"><div class="inn">
+        <div class="cap"><p class="nm">Aivo Scan</p><p class="sh">Мебель в 3D</p><p class="lg">Сборщик сканирует <span class="nw">QR-код</span> и видит, куда встаёт деталь.</p><a class="btn" href="#app-scan">Подробнее<span class="sr-only"> о Aivo Scan</span></a></div>
+        <div class="scr"><img src="img/scan-live.webp" width="540" height="1170" alt="Aivo Scan: шкаф в 3D, рентген, разбор «взрывом» и деталь, найденная по QR-коду" fetchpriority="high"><video data-live="img/scan-live.mp4" width="540" height="1170" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div>
+      </div></div>
+    </li>
+    <li class="sp k-diary">
+      <button type="button" class="tab" aria-expanded="false" aria-controls="w-diary"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><span>Aivo Diary</span></button>
+      <div class="pane" id="w-diary"><div class="inn">
+        <div class="cap"><p class="nm">Aivo Diary</p><p class="sh">Деньги голосом</p><p class="lg">Сказали «600 за еду», и расход уже записан.</p><a class="btn" href="#app-diary">Подробнее<span class="sr-only"> о Aivo Diary</span></a></div>
+        <div class="scr"><img src="img/v-diary.webp" width="540" height="1174" alt="Aivo Diary: сказали «600 за еду», расход записан, сумма за день выросла" loading="lazy"><video data-live="img/v-diary.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div>
+      </div></div>
+    </li>
+    <li class="sp k-quran">
+      <button type="button" class="tab" aria-expanded="false" aria-controls="w-quran"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><span>Aivo Quran</span></button>
+      <div class="pane" id="w-quran"><div class="inn">
+        <div class="cap"><p class="nm">Aivo Quran</p><p class="sh">Читать и хатм вместе</p><p class="lg">Коран с цветным таджвидом, 12 чтецов и хатм с близкими.</p><a class="btn" href="#app-quran">Подробнее<span class="sr-only"> о Aivo Quran</span></a></div>
+        <div class="scr"><img src="img/v-quran.webp" width="540" height="1174" alt="Aivo Quran: с главной открывается ваш джуз, текст с цветным таджвидом" loading="lazy"><video data-live="img/v-quran.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div>
+      </div></div>
+    </li>
+    <li class="sp k-cut">
+      <button type="button" class="tab" aria-expanded="false" aria-controls="w-cut"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><span>Aivo Cut</span></button>
+      <div class="pane" id="w-cut"><div class="inn">
+        <div class="cap"><p class="nm">Aivo Cut</p><p class="sh">Цех распила</p><p class="lg">Весь цех на одном экране: где листы и где проблема.</p><a class="btn" href="#app-cut">Подробнее<span class="sr-only"> о Aivo Cut</span></a></div>
+        <div class="scr"><img src="img/v-cut.webp" width="540" height="1174" alt="Aivo Cut, экран руководителя «Цех сейчас»: станки работают, листы едут с участка на участок, проблема на кромке видна красным" loading="lazy"><video data-live="img/v-cut.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div>
+      </div></div>
+    </li>
+    <li class="sp k-pro">
+      <button type="button" class="tab" aria-expanded="false" aria-controls="w-pro"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><span>Aivo Pro</span></button>
+      <div class="pane" id="w-pro"><div class="inn">
+        <div class="cap"><p class="nm">Aivo Pro</p><p class="sh">Мебельная студия</p><p class="lg">Заказ от замера до установки, цех и деньги в одном месте.</p><a class="btn" href="#app-pro">Подробнее<span class="sr-only"> о Aivo Pro</span></a></div>
+        <div class="scr"><img src="img/v-pro.webp" width="540" height="1174" alt="Aivo Pro: список проектов студии, карточка проекта с этапами и новые обращения" loading="lazy"><video data-live="img/v-pro.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div>
+      </div></div>
+    </li>
+    <li class="sp k-meter">
+      <button type="button" class="tab" aria-expanded="false" aria-controls="w-meter"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><span>Aivo Meter</span></button>
+      <div class="pane" id="w-meter"><div class="inn">
+        <div class="cap"><p class="nm">Aivo Meter</p><p class="sh">Скоро</p><p class="lg">Размеры прямо на фото и комната в 3D. Ещё делается.</p><a class="btn" href="#app-meter">Подробнее<span class="sr-only"> о Aivo Meter</span></a></div>
+        <div class="scr"><img src="img/v-meter.webp" width="560" height="560" alt="Рисунок комнаты из Aivo Meter: две стены с размерами, окно, дверь, трубы, батарея и розетки" loading="lazy"><video data-live="img/v-meter.mp4" width="560" height="560" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div>
+      </div></div>
+    </li>
+  </ul>
+</section>
+
+<section class="make" id="make" aria-labelledby="make-h">
+  <h2 id="make-h" class="rise">Что делаю на заказ</h2>
+  <p class="lead rise" style="--i:1">Всё выходит под вашим именем: ваше название, ваши цвета, ваш знак. Знак Aivo стоит только на моих собственных продуктах.</p>
+  <ul>
+    <li class="mk-site rise"><div><h3>Сайт</h3><p>Рассказать о деле, показать работы или товары, принять заявку или запись. Открывается на телефоне и компьютере.</p><p class="lk"><a class="link" href="#build" data-make="site">Примерить сайт</a><small>Мой пример: <a href="https://aivoscan.work">aivoscan.work</a></small></p></div><img src="img/site-scan.webp" width="1200" height="654" alt="Сайт aivoscan.work на компьютере: заголовок «Видно, куда ставить каждую деталь» и шкаф в 3D" loading="lazy"></li>
+    <li class="mk-app rise" style="--i:1"><div><h3>Приложение</h3><p>Для iPhone, Android или в браузере. Для ваших клиентов, для сотрудников или для себя.</p><p class="lk"><a class="link" href="#build" data-make="app">Примерить приложение</a><small>Мои примеры: <a href="#app-scan">Scan</a>, <a href="#app-diary">Diary</a>, <a href="#app-quran">Quran</a></small></p></div><img src="img/v-quran.webp" width="540" height="1174" alt="Экран Aivo Quran: ваш джуз, проверка себя и время намаза" loading="lazy"></li>
+    <li class="mk-biz rise"><div><h3>Программа для&nbsp;бизнеса</h3><p>Заказы, склад, люди и деньги в одном месте, на телефоне и компьютере.</p><p class="lk"><a class="link" href="#app-pro">Посмотреть пример</a><small>Мои примеры: <a href="#app-pro">Pro</a>, <a href="#app-cut">Cut</a></small></p></div><img src="img/v-cut.webp" width="540" height="1174" alt="Экран Aivo Cut: цех распила, на каждом участке видно, сколько листов" loading="lazy"></li>
+    <li class="mk-own rise" style="--i:1"><div><h3>Другое</h3><p>Задачи нет в этом списке? Опишите её своими словами, и я отвечу, смогу ли помочь.</p><p class="lk"><a class="btn" href="https://wa.me/996990551884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Aivo%20Design.%20%D0%9C%D0%BE%D1%8F%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20">Описать задачу</a><small>Откроется WhatsApp</small></p></div></li>
+  </ul>
+</section>
+
+<form class="mine" id="build" aria-labelledby="build-h">
   <div class="m-head">
-    <h1 id="h1">Сделаю сайт или приложение под вашим именем</h1>
-    <p>Ваше название, цвета и знак. Примерьте прямо здесь: выберите дело, напишите название и нажимайте на экран телефона.</p>
+    <h2 id="build-h">Примерьте на своё дело</h2>
+    <p>Выберите дело, напишите название и нажимайте на экран телефона: он откликается.</p>
   </div>
   <div class="m-a"></div>
   <figure class="m-phone"><figcaption>Это пример, данные в нём придуманы. Нажимайте.</figcaption></figure>
   <div class="m-b"><a class="btn" href="https://wa.me/996990551884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%BB%D1%8F%20">Описать задачу в WhatsApp</a></div>
 </form>
 
-<section class="make" id="make" aria-labelledby="make-h">
-  <div class="mk-head">
-    <h2 id="make-h" class="rise">Что делаю на заказ</h2>
-    <p class="rise" style="--i:1">Всё выходит под вашим именем: ваше название, ваши цвета, ваш знак. Знак Aivo стоит только на моих собственных продуктах.</p>
-  </div>
-  <ul class="mk-list">
-    <li class="rise"><h3>Сайт</h3><p>Рассказать о деле, показать работы или товары, принять заявку или запись. Открывается на телефоне и компьютере.</p><div><a class="link" href="#build" data-make="site">Примерить сайт</a><small>Мой пример: <a href="https://aivoscan.work">aivoscan.work</a></small></div></li>
-    <li class="rise"><h3>Приложение</h3><p>Для iPhone, Android или в браузере. Для ваших клиентов, для сотрудников или для себя.</p><div><a class="link" href="#build" data-make="app">Примерить приложение</a><small>Мои примеры: <a href="#app-scan">Scan</a>, <a href="#app-diary">Diary</a>, <a href="#app-quran">Quran</a></small></div></li>
-    <li class="rise"><h3>Программа для бизнеса</h3><p>Заказы, склад, люди и деньги в одном месте, на телефоне и компьютере.</p><div><a class="link" href="#app-pro">Посмотреть пример</a><small>Мои примеры: <a href="#app-pro">Pro</a>, <a href="#app-cut">Cut</a></small></div></li>
-    <li class="rise"><h3>Другое</h3><p>Задачи нет в этом списке? Опишите её своими словами, и я отвечу, смогу ли помочь.</p><div><a class="link" href="https://wa.me/996990551884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Aivo%20Design.%20%D0%9C%D0%BE%D1%8F%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20">Описать задачу</a><small>Откроется WhatsApp</small></div></li>
-  </ul>
-</section>
-
-<section class="hero" id="sign" aria-labelledby="sign-h">
-  <div class="htext">
-    <h2 id="sign-h" data-load style="--d:80ms">Это мои продукты. На вашем будет ваш знак</h2>
-    <p class="lead" data-load style="--d:220ms">Я Али Тажибаев. Всё, что с этой росписью, я придумал, нарисовал и собрал сам, три приложения уже в App Store. Это примеры: так же сделаю и для вас.</p>
-    <div class="acts" data-load style="--d:320ms">
-      <a class="btn" href="#apps">Посмотреть примеры</a>
-    </div>
-  </div>
-  <div class="hmark">
-    <div class="mbox">
-      <svg class="gh" viewBox="1750 2400 5200 3900" aria-hidden="true" focusable="false"><g class="p p-scan" clip-path="url(#tc-scan)"><rect class="tb" x="1800" y="2450" width="1620" height="3800" style="fill:#04203D"/><g class="dr" style="--at:.2s;opacity:1;mix-blend-mode:normal"><image href="img/scr-model.webp" x="1800" y="2160" width="1620" height="4420" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-quran" clip-path="url(#tc-quran)"><rect class="tb" x="3480" y="2450" width="1680" height="1820" style="fill:var(--quran)"/><g class="dr" style="--at:.6s;opacity:1;mix-blend-mode:normal"><image href="img/q-home.webp" x="3480" y="2450" width="1680" height="2120" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-diary" clip-path="url(#tc-diary)"><rect class="tb" x="5220" y="2450" width="1680" height="1820" style="fill:var(--diary)"/><g class="dr" style="--at:.95s;opacity:1;mix-blend-mode:multiply"><image href="img/d-money.webp" x="5220" y="2230" width="1680" height="2380" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-pro" clip-path="url(#tc-pro)"><rect class="tb" x="3480" y="4330" width="1680" height="1920" style="fill:#8A8A94"/><g class="dr" style="--at:.6s;opacity:1;mix-blend-mode:multiply"><image href="img/p-projects.webp" x="3480" y="4060" width="1680" height="2540" preserveAspectRatio="xMidYMin slice"/></g></g><g class="p p-cut" clip-path="url(#tc-cut)"><rect class="tb" x="5220" y="4330" width="1680" height="1920" style="fill:var(--cut)"/><g class="dr" style="--at:.95s;opacity:1;mix-blend-mode:normal"><image href="img/v-cut.webp" x="5220" y="4150" width="1680" height="3653" preserveAspectRatio="xMidYMin slice"/></g></g></svg>
-      <svg class="lit" viewBox="1750 2400 5200 3900" role="img" aria-label="Роспись Aivo поверх экранов Aivo Scan, Aivo Quran, Aivo Diary, Aivo Pro и Aivo Cut" focusable="false"><defs><path id="pen" d="M4407 2751C4365 2824 4324 2898 4281 2971 4226 3065 4171 3160 4114 3253 4057 3346 3999 3438 3941 3530 3882 3622 3823 3713 3763 3804 3723 3864 3682 3924 3641 3984 3597 4048 3552 4111 3506 4174 3462 4235 3417 4295 3372 4355 3327 4415 3281 4475 3235 4534 3188 4594 3140 4654 3091 4712 3041 4771 2990 4829 2937 4885 2882 4943 2827 5001 2767 5054 2702 5111 2637 5171 2561 5214 2504 5246 2439 5278 2373 5275 2310 5272 2243 5244 2200 5198 2152 5147 2130 5073 2117 5004 2100 4915 2105 4823 2112 4733 2120 4633 2141 4535 2164 4438 2188 4337 2220 4239 2254 4141 2289 4042 2327 3945 2370 3849 2412 3754 2458 3660 2509 3569 2559 3480 2611 3392 2671 3309 2727 3231 2789 3156 2857 3088 2896 3049 2941 3015 2989 2989 3025 2969 3064 2954 3105 2952 3143 2950 3181 2961 3215 2978 3254 2997 3289 3025 3318 3058 3353 3098 3379 3145 3402 3193 3428 3249 3448 3307 3463 3367 3486 3458 3503 3550 3518 3642 3536 3755 3546 3869 3560 3982 3575 4105 3586 4229 3604 4352 3616 4431 3629 4511 3650 4588 3674 4674 3697 4762 3738 4841 3771 4905 3816 4964 3868 5014 3900 5044 3943 5063 3985 5076 4037 5092 4092 5100 4146 5101 4206 5103 4266 5095 4325 5085 4389 5074 4451 5059 4513 5040 4577 5021 4640 4998 4702 4972 4798 4931 4892 4888 4984 4840 5077 4791 5168 4738 5258 4683 5347 4628 5435 4569 5521 4509 5596 4456 5669 4401 5741 4344 5828 4276 5914 4208 5997 4136 6070 4072 6142 4007 6209 3937 6280 3864 6350 3789 6412 3708 6466 3636 6515 3560 6555 3480 6577 3436 6592 3386 6595 3337 6597 3304 6586 3270 6570 3241 6550 3207 6523 3176 6490 3154 6451 3128 6406 3112 6361 3102 6306 3089 6249 3086 6192 3086 6130 3086 6068 3093 6007 3104 5945 3115 5883 3130 5823 3150 5762 3170 5703 3194 5645 3222 5589 3249 5533 3280 5482 3316 5435 3349 5389 3386 5350 3428 5317 3464 5287 3503 5268 3548 5252 3586 5244 3629 5246 3671 5248 3707 5261 3744 5280 3775 5308 3821 5346 3861 5384 3899 5432 3946 5485 3988 5537 4030 5586 4070 5637 4107 5687 4146 5752 4197 5818 4246 5880 4300 5942 4354 6003 4410 6060 4469 6105 4516 6148 4565 6187 4617 6225 4667 6259 4720 6289 4775 6318 4828 6342 4884 6361 4942 6379 4999 6393 5057 6400 5116 6407 5176 6410 5236 6405 5296 6401 5347 6392 5399 6374 5447 6355 5499 6327 5548 6295 5593 6263 5637 6224 5677 6182 5712 6138 5749 6088 5780 6037 5806 5983 5834 5925 5856 5867 5874 5805 5893 5742 5907 5678 5918 5613 5930 5546 5937 5480 5942 5412 5947 5343 5950 5275 5950 5206 5950 5136 5948 5067 5944 4997 5940 4927 5934 4857 5927 4787 5920 4716 5912 4646 5901 4544 5886 4442 5866 4340 5849" pathLength="1"/></defs><use href="#pen" class="ink-sh"/><use href="#pen" class="ink"/></svg>
-      <a class="lb lb-scan up" data-k="scan" href="#app-scan" style="--at:.2s"><b>Aivo Scan</b><span>Мебель в 3D</span></a>
-      <a class="lb lb-quran up" data-k="quran" href="#app-quran" style="--at:.6s"><b>Aivo Quran</b><span>Читать и хатм вместе</span></a>
-      <a class="lb lb-diary up" data-k="diary" href="#app-diary" style="--at:.95s"><b>Aivo Diary</b><span>Деньги голосом</span></a>
-      <a class="lb lb-pro dn" data-k="pro" href="#app-pro" style="--at:.6s"><b>Aivo Pro</b><span>Мебельная студия</span></a>
-      <a class="lb lb-cut dn" data-k="cut" href="#app-cut" style="--at:.95s"><b>Aivo Cut</b><span>Цех распила</span></a>
-    </div>
+<section class="sign" id="sign" aria-labelledby="sign-h">
+  <svg class="pen" viewBox="1950 2600 4750 3900" aria-hidden="true" focusable="false"><path d="M4407 2751C4365 2824 4324 2898 4281 2971 4226 3065 4171 3160 4114 3253 4057 3346 3999 3438 3941 3530 3882 3622 3823 3713 3763 3804 3723 3864 3682 3924 3641 3984 3597 4048 3552 4111 3506 4174 3462 4235 3417 4295 3372 4355 3327 4415 3281 4475 3235 4534 3188 4594 3140 4654 3091 4712 3041 4771 2990 4829 2937 4885 2882 4943 2827 5001 2767 5054 2702 5111 2637 5171 2561 5214 2504 5246 2439 5278 2373 5275 2310 5272 2243 5244 2200 5198 2152 5147 2130 5073 2117 5004 2100 4915 2105 4823 2112 4733 2120 4633 2141 4535 2164 4438 2188 4337 2220 4239 2254 4141 2289 4042 2327 3945 2370 3849 2412 3754 2458 3660 2509 3569 2559 3480 2611 3392 2671 3309 2727 3231 2789 3156 2857 3088 2896 3049 2941 3015 2989 2989 3025 2969 3064 2954 3105 2952 3143 2950 3181 2961 3215 2978 3254 2997 3289 3025 3318 3058 3353 3098 3379 3145 3402 3193 3428 3249 3448 3307 3463 3367 3486 3458 3503 3550 3518 3642 3536 3755 3546 3869 3560 3982 3575 4105 3586 4229 3604 4352 3616 4431 3629 4511 3650 4588 3674 4674 3697 4762 3738 4841 3771 4905 3816 4964 3868 5014 3900 5044 3943 5063 3985 5076 4037 5092 4092 5100 4146 5101 4206 5103 4266 5095 4325 5085 4389 5074 4451 5059 4513 5040 4577 5021 4640 4998 4702 4972 4798 4931 4892 4888 4984 4840 5077 4791 5168 4738 5258 4683 5347 4628 5435 4569 5521 4509 5596 4456 5669 4401 5741 4344 5828 4276 5914 4208 5997 4136 6070 4072 6142 4007 6209 3937 6280 3864 6350 3789 6412 3708 6466 3636 6515 3560 6555 3480 6577 3436 6592 3386 6595 3337 6597 3304 6586 3270 6570 3241 6550 3207 6523 3176 6490 3154 6451 3128 6406 3112 6361 3102 6306 3089 6249 3086 6192 3086 6130 3086 6068 3093 6007 3104 5945 3115 5883 3130 5823 3150 5762 3170 5703 3194 5645 3222 5589 3249 5533 3280 5482 3316 5435 3349 5389 3386 5350 3428 5317 3464 5287 3503 5268 3548 5252 3586 5244 3629 5246 3671 5248 3707 5261 3744 5280 3775 5308 3821 5346 3861 5384 3899 5432 3946 5485 3988 5537 4030 5586 4070 5637 4107 5687 4146 5752 4197 5818 4246 5880 4300 5942 4354 6003 4410 6060 4469 6105 4516 6148 4565 6187 4617 6225 4667 6259 4720 6289 4775 6318 4828 6342 4884 6361 4942 6379 4999 6393 5057 6400 5116 6407 5176 6410 5236 6405 5296 6401 5347 6392 5399 6374 5447 6355 5499 6327 5548 6295 5593 6263 5637 6224 5677 6182 5712 6138 5749 6088 5780 6037 5806 5983 5834 5925 5856 5867 5874 5805 5893 5742 5907 5678 5918 5613 5930 5546 5937 5480 5942 5412 5947 5343 5950 5275 5950 5206 5950 5136 5948 5067 5944 4997 5940 4927 5934 4857 5927 4787 5920 4716 5912 4646 5901 4544 5886 4442 5866 4340 5849" pathLength="1"/></svg>
+  <div>
+    <h2 id="sign-h"><span>Это мои продукты.</span> <span>На&nbsp;вашем будет ваш&nbsp;знак</span></h2>
+    <p class="rise">Я Али Тажибаев. Всё, что с этой росписью, я придумал, нарисовал и собрал сам, три приложения уже в App Store. Это примеры: так же сделаю и для вас.</p>
   </div>
 </section>
-<section class="apps" id="apps" aria-labelledby="apps-h">
-  <h2 id="apps-h" class="sr-only">Примеры: мои приложения</h2>
-  <div class="run">
-    <div class="frame" aria-hidden="true"></div>
-    <div class="steps">
-
-      <article class="step" id="app-scan" data-ab="var(--scan)" data-ai="var(--on-scan)" data-bb="var(--on-scan)" data-bi="var(--scan)">
-        <figure class="fig" style="--c:var(--scan)"><div class="phone-frame" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots under" style="--pad:#0E1420"><img src="img/v-scan.webp" width="540" height="1170" alt="Aivo Scan: шкаф в 3D разбирается на детали и собирается обратно, найденная деталь подсвечена" loading="lazy"><video data-live="img/v-scan.mp4" width="540" height="1170" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></div></div></div></figure>
-        <h3 class="rise">Aivo Scan</h3>
-        <p class="what rise" style="--i:1">Сборщик наводит телефон на QR-код детали и видит шкаф целиком: где эта деталь стоит и как её собрать.</p>
-        <dl class="facts rise" style="--i:2"><dt>Для кого</dt><dd>мебельные цеха и сборщики</dd><dt>Где</dt><dd>iPhone, Android, браузер</dd><dt>Сейчас</dt><dd>работает, есть в App Store</dd><dt>Для вас</dt><dd>Aivo Scan уже готов: подключайтесь и работайте</dd></dl>
-        <a class="btn go rise" style="--i:3" href="https://aivoscan.work">Открыть aivoscan.work</a>
-      </article>
-
-      <article class="step" id="app-diary" data-ab="var(--diary)" data-ai="var(--diary-ink)" data-bb="var(--diary-ink)" data-bi="var(--on-dark)">
-        <figure class="fig" style="--c:var(--diary)"><div class="phone-frame lt" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots"><img src="img/v-diary.webp" width="540" height="1174" alt="Aivo Diary: сказали «600 за еду», расход записан, сумма за день выросла" loading="lazy"><video data-live="img/v-diary.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></div></div></div></figure>
-        <h3 class="rise">Aivo Diary</h3>
-        <p class="what rise" style="--i:1">Личный блокнот денег и дел. Говорите «600 за еду», и запись готова. Потом спросите, сколько ушло за неделю.</p>
-        <dl class="facts rise" style="--i:2"><dt>Для кого</dt><dd>для себя и семьи</dd><dt>Языки</dt><dd>русский, кыргызский, турецкий</dd><dt>Сейчас</dt><dd>есть в App Store, Android на проверке в Google Play</dd><dt>Для вас</dt><dd>могу сделать своё приложение с записью голосом и учётом</dd></dl>
-        <a class="btn go rise" style="--i:3" href="https://apps.apple.com/app/id6836664495">Открыть в App Store</a>
-      </article>
-
-      <article class="step" id="app-quran" data-ab="var(--quran)" data-ai="var(--quran-ink)" data-bb="var(--gold)" data-bi="var(--quran)">
-        <figure class="fig" style="--c:var(--quran)"><div class="phone-frame" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots"><img src="img/v-quran.webp" width="540" height="1174" alt="Aivo Quran: с главной открывается ваш джуз, текст с цветным таджвидом" loading="lazy"><video data-live="img/v-quran.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></div></div></div></figure>
-        <h3 class="rise">Aivo Quran</h3>
-        <p class="what rise" style="--i:1">Коран, который легко читать где угодно: мусхаф с таджвидом цветом, 12 чтецов, чтобы проверить себя, и заучивание наизусть с повторами. А с близкими можно читать хатм группой: каждый берёт джуз или половину.</p>
-        <dl class="facts rise" style="--i:2"><dt>Для кого</dt><dd>для себя, семьи, друзей и джамаата</dd><dt>Языки</dt><dd>русский, кыргызский, турецкий</dd><dt>Сейчас</dt><dd>есть в App Store, Android скоро</dd><dt>Для вас</dt><dd>могу сделать своё приложение для чтения, учёбы или группы</dd></dl>
-        <div class="rise" style="--i:3"><a class="btn go" href="https://apps.apple.com/app/id6837655402">Открыть в App Store</a><a class="link more" href="quran/">Страница Aivo Quran</a></div>
-      </article>
-
-      <article class="step" id="app-pro" data-ab="var(--pro)" data-ai="var(--pro-ink)" data-bb="var(--pro-ink)" data-bi="var(--pro)">
-        <figure class="fig" style="--c:var(--pro)"><div class="phone-frame lt" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots"><img src="img/v-pro.webp" width="540" height="1174" alt="Aivo Pro: список проектов студии, карточка проекта с этапами и новые обращения" loading="lazy"><video data-live="img/v-pro.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></div></div></div></figure>
-        <h3 class="rise">Aivo Pro</h3>
-        <p class="what rise" style="--i:1">Для мебельных студий: заказ от замера до установки, цех, конструкторы и деньги в одном месте.</p>
-        <dl class="facts rise" style="--i:2"><dt>Для кого</dt><dd>мебельные студии</dd><dt>Где</dt><dd>телефон и компьютер</dd><dt>Для вас</dt><dd>могу сделать программу под ваше дело, не только мебель</dd></dl>
-        <a class="btn go rise" style="--i:3" href="#contact">Хочу для своего дела</a>
-      </article>
-
-      <article class="step" id="app-cut" data-ab="var(--cut)" data-ai="var(--cut-ink)" data-bb="var(--cut-ink)" data-bi="var(--on-dark)">
-        <figure class="fig" style="--c:var(--cut)"><div class="phone-frame" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots"><img src="img/v-cut.webp" width="540" height="1174" alt="Aivo Cut, экран руководителя «Цех сейчас»: станки работают, листы едут с участка на участок, проблема на кромке видна красным" loading="lazy"><video data-live="img/v-cut.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></div></div></div></figure>
-        <h3 class="rise">Aivo Cut</h3>
-        <p class="what rise" style="--i:1">Руководитель видит весь цех на одном экране: где стоят листы, кто работает и где проблема. У пильщика, кромщика и присадчика своя очередь и кнопки «Начал» и «Готово», водитель видит, куда ехать. Мебельщик смотрит срок по ссылке.</p>
-        <dl class="facts rise" style="--i:2"><dt>Для кого</dt><dd>цеха распила ЛДСП</dd><dt>Сейчас</dt><dd>идёт проверка в цехах, в магазинах приложений пока нет</dd></dl>
-        <a class="btn go rise" style="--i:3" href="#contact">Попробовать в своём цеху</a>
-      </article>
-
-      <article class="step" id="app-meter" data-ab="#FFC714" data-ai="#181817" data-bb="#181817" data-bi="#FFC714">
-        <figure class="fig" style="--c:#FFC714"><div class="soon room" style="background:#181817"><img src="img/v-meter.webp" width="560" height="560" alt="Рисунок комнаты из Aivo Meter: две стены с размерами, окно, дверь, трубы, батарея и розетки" loading="lazy"><video data-live="img/v-meter.mp4" width="560" height="560" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></figure>
-        <h3 class="rise">Aivo Meter</h3>
-        <p class="what rise" style="--i:1">Для замерщиков мебели: размеры прямо на фото и комната в 3D с трубами, батареей и розетками. Отчёт с подписью клиента.</p>
-        <dl class="facts rise" style="--i:2"><dt>Для кого</dt><dd>замерщики и мебельные студии</dd><dt>Сейчас</dt><dd>ещё делается, скоро</dd></dl>
-      </article>
-
+<section class="deck" id="apps" aria-label="Мои программы подробно">
+  <span class="anc" id="app-scan" style="--i:0"></span>
+  <article class="card k-scan" style="--i:0" aria-labelledby="h-scan">
+    <div class="ear" aria-hidden="true"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><b>Aivo Scan</b><span>В App Store</span></div>
+    <div class="txt">
+      <h3 id="h-scan">Aivo Scan</h3>
+      <p class="what">Сборщик наводит телефон на <span class="nw">QR-код</span> детали и видит шкаф целиком: где эта деталь стоит и как её собрать.</p>
+      <dl><dt>Для кого</dt><dd>мебельные цеха и сборщики</dd><dt>Где</dt><dd>iPhone, Android, браузер</dd><dt>Сейчас</dt><dd>работает, есть в App Store</dd><dt>Для вас</dt><dd>Aivo Scan уже готов: подключайтесь и работайте</dd></dl>
+      <div class="acts-row"><a class="btn" href="https://aivoscan.work">Открыть aivoscan.work</a></div>
     </div>
-  </div>
-</section>
-
-<section class="show scene" data-scene="window" aria-labelledby="show-h">
-  <div class="scene-stage">
-  <img src="img/scan-explode.webp" width="1600" height="1000" alt="Aivo Scan: шкаф из 134 деталей разобран «взрывом»" loading="lazy">
-  <div class="card">
-    <h2 id="show-h">Aivo Scan в деле</h2>
-    <p class="sub">Шкаф из 134 деталей разобран «взрывом»: видно каждую.</p>
-    <p>Код детали, размер, кромка: по одному касанию.</p>
-    <a class="btn" href="https://aivoscan.work">Попробовать</a>
-  </div>
-  </div>
+    <div class="pic-side"><div class="trio"><figure><div class="phone-frame" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots under" style=--pad:#0B6B50><img src="img/scan-1.webp" width="540" height="1170" alt="Aivo Scan: шкаф собран целиком, осталось 134 детали" loading="lazy"></div></div></div></div><figcaption>Шкаф целиком</figcaption></figure><figure><div class="phone-frame" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots under" style=--pad:#0B6B50><img src="img/scan-2.webp" width="540" height="1170" alt="Aivo Scan, рентген: сквозь стенки видно, что внутри шкафа" loading="lazy"></div></div></div></div><figcaption>Рентген</figcaption></figure><figure><div class="phone-frame" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots under" style=--pad:#0B6B50><img src="img/scan-3.webp" width="540" height="1170" alt="Aivo Scan, взрыв: шкаф из 134 деталей разобран, видно каждую" loading="lazy"></div></div></div></div><figcaption>Взрыв</figcaption></figure></div></div>
+  </article>
+  <span class="anc" id="app-diary" style="--i:1"></span>
+  <article class="card k-diary" style="--i:1" aria-labelledby="h-diary">
+    <div class="ear" aria-hidden="true"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><b>Aivo Diary</b><span>В App Store</span></div>
+    <div class="txt">
+      <h3 id="h-diary">Aivo Diary</h3>
+      <p class="what">Личный блокнот денег и дел. Говорите «600 за еду», и запись готова. Потом спросите, сколько ушло за неделю.</p>
+      <dl><dt>Для кого</dt><dd>для себя и семьи</dd><dt>Языки</dt><dd>русский, кыргызский, турецкий</dd><dt>Сейчас</dt><dd>есть в App Store, Android на проверке в Google Play</dd><dt>Для вас</dt><dd>могу сделать своё приложение с записью голосом и учётом</dd></dl>
+      <div class="acts-row"><a class="btn" href="https://apps.apple.com/app/id6836664495">Открыть в App Store</a></div>
+    </div>
+    <div class="pic-side"><div class="phone-frame lt" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots"><img src="img/v-diary.webp" width="540" height="1174" alt="Aivo Diary: сказали «600 за еду», расход записан, сумма за день выросла" loading="lazy"><video data-live="img/v-diary.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></div></div></div></div>
+  </article>
+  <span class="anc" id="app-quran" style="--i:2"></span>
+  <article class="card k-quran" style="--i:2" aria-labelledby="h-quran">
+    <div class="ear" aria-hidden="true"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><b>Aivo Quran</b><span>В App Store</span></div>
+    <div class="txt">
+      <h3 id="h-quran">Aivo Quran</h3>
+      <p class="what">Коран, который легко читать где угодно: мусхаф с таджвидом цветом, 12 чтецов, чтобы проверить себя, и заучивание наизусть с повторами. А с близкими можно читать хатм группой: каждый берёт джуз или половину.</p>
+      <dl><dt>Для кого</dt><dd>для себя, семьи, друзей и джамаата</dd><dt>Языки</dt><dd>русский, кыргызский, турецкий</dd><dt>Сейчас</dt><dd>есть в App Store, Android скоро</dd><dt>Для вас</dt><dd>могу сделать своё приложение для чтения, учёбы или группы</dd></dl>
+      <div class="acts-row"><a class="btn" href="https://apps.apple.com/app/id6837655402">Открыть в App Store</a><a class="link" href="quran/">Страница Aivo Quran</a></div>
+    </div>
+    <div class="pic-side"><div class="phone-frame" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots"><img src="img/v-quran.webp" width="540" height="1174" alt="Aivo Quran: с главной открывается ваш джуз, текст с цветным таджвидом" loading="lazy"><video data-live="img/v-quran.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></div></div></div></div>
+  </article>
+  <span class="anc" id="app-cut" style="--i:3"></span>
+  <article class="card k-cut" style="--i:3" aria-labelledby="h-cut">
+    <div class="ear" aria-hidden="true"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><b>Aivo Cut</b><span>Проверка в цехах</span></div>
+    <div class="txt">
+      <h3 id="h-cut">Aivo Cut</h3>
+      <p class="what">Руководитель видит весь цех на одном экране: где стоят листы, кто работает и где проблема. У пильщика, кромщика и присадчика своя очередь и кнопки «Начал» и «Готово», водитель видит, куда ехать. Мебельщик смотрит срок по ссылке.</p>
+      <dl><dt>Для кого</dt><dd>цеха распила ЛДСП</dd><dt>Сейчас</dt><dd>идёт проверка в цехах, в магазинах приложений пока нет</dd></dl>
+      <div class="acts-row"><a class="btn" href="#contact">Попробовать в своём цеху</a></div>
+    </div>
+    <div class="pic-side"><div class="phone-frame" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots"><img src="img/v-cut.webp" width="540" height="1174" alt="Aivo Cut, экран руководителя «Цех сейчас»: станки работают, листы едут с участка на участок, проблема на кромке видна красным" loading="lazy"><video data-live="img/v-cut.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></div></div></div></div>
+  </article>
+  <span class="anc" id="app-pro" style="--i:4"></span>
+  <article class="card k-pro" style="--i:4" aria-labelledby="h-pro">
+    <div class="ear" aria-hidden="true"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><b>Aivo Pro</b><span>Телефон и компьютер</span></div>
+    <div class="txt">
+      <h3 id="h-pro">Aivo Pro</h3>
+      <p class="what">Для мебельных студий: заказ от замера до установки, цех, конструкторы и деньги в одном месте.</p>
+      <dl><dt>Для кого</dt><dd>мебельные студии</dd><dt>Где</dt><dd>телефон и компьютер</dd><dt>Для вас</dt><dd>могу сделать программу под ваше дело, не только мебель</dd></dl>
+      <div class="acts-row"><a class="btn" href="#contact">Хочу для своего дела</a></div>
+    </div>
+    <div class="pic-side"><div class="phone-frame lt" data-ui><span class="pf-btn l pf-action"></span><span class="pf-btn l pf-vol1"></span><span class="pf-btn l pf-vol2"></span><span class="pf-btn r pf-side"></span><span class="pf-btn r pf-cam"></span><div class="pf-bezel"><div class="pf-screen"><span class="phone-island"></span><div class="pf-status" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.9-2a2.8 2.8 0 0 0-3.8 0z"/></svg><svg class="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" fill-opacity=".45"/></svg></i></div><span class="pf-home"></span><div class="shots"><img src="img/v-pro.webp" width="540" height="1174" alt="Aivo Pro: список проектов студии, карточка проекта с этапами и новые обращения" loading="lazy"><video data-live="img/v-pro.mp4" width="540" height="1174" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></div></div></div></div>
+  </article>
+  <span class="anc" id="app-meter" style="--i:5"></span>
+  <article class="card k-meter" style="--i:5" aria-labelledby="h-meter">
+    <div class="ear" aria-hidden="true"><svg class="sig" aria-hidden="true"><use href="#s"/></svg><b>Aivo Meter</b><span>Скоро</span></div>
+    <div class="txt">
+      <h3 id="h-meter">Aivo Meter</h3>
+      <p class="what">Для замерщиков мебели: размеры прямо на фото и комната в 3D с трубами, батареей и розетками. Отчёт с подписью клиента.</p>
+      <dl><dt>Для кого</dt><dd>замерщики и мебельные студии</dd><dt>Сейчас</dt><dd>ещё делается, скоро</dd></dl>
+      
+    </div>
+    <div class="pic-side"><div class="room"><img src="img/v-meter.webp" width="560" height="560" alt="Рисунок комнаты из Aivo Meter: две стены с размерами, окно, дверь, трубы, батарея и розетки" loading="lazy"><video data-live="img/v-meter.mp4" width="560" height="560" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div></div>
+  </article>
 </section>
 
 <section class="order" id="order" aria-labelledby="order-h">
@@ -372,18 +208,18 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
 </section>
 
 <section class="about" id="about" aria-labelledby="about-h">
-  <h2 id="about-h">Обо мне</h2>
+  <h2 id="about-h" class="rise">Обо мне</h2>
   <div class="txt">
-    <p data-fill>Я разработчик программного обеспечения. Делаю сайты, приложения и программы под настоящие задачи людей и бизнеса.</p>
-    <p>Сам придумываю, рисую и собираю каждую работу. Проверяю с теми, кто будет им пользоваться, и только потом выпускаю.</p>
-    <p>Делаю для iPhone, Android и браузера, на русском, кыргызском и турецком.</p>
+    <p class="rise">Я разработчик программного обеспечения. Делаю сайты, приложения и программы под настоящие задачи людей и бизнеса.</p>
+    <p class="rise">Сам придумываю, рисую и собираю каждую работу. Проверяю с теми, кто будет им пользоваться, и только потом выпускаю.</p>
+    <p class="rise">Делаю для iPhone, Android и браузера, на русском, кыргызском и турецком.</p>
   </div>
   <div class="live">
     <h3 class="rise">Мои продукты в App Store</h3>
     <ul class="rise" style="--i:1">
-      <li><a href="https://apps.apple.com/kg/app/aivo-scan/id6831321228" aria-label="Aivo Scan в App Store"><span class="ic" style="--c:var(--scan)"><svg class="sig" aria-hidden="true"><use href="#s"/></svg></span><span><b>Aivo Scan</b><small>Мебель в 3D</small></span><em>Открыть</em></a></li>
-      <li><a href="https://apps.apple.com/app/id6836664495" aria-label="Aivo Diary в App Store"><span class="ic" style="--c:var(--diary)"><svg class="sig" aria-hidden="true"><use href="#s"/></svg></span><span><b>Aivo Diary</b><small>Деньги голосом</small></span><em>Открыть</em></a></li>
-      <li><a href="https://apps.apple.com/app/id6837655402" aria-label="Aivo Quran в App Store"><span class="ic" style="--c:var(--quran)"><svg class="sig" aria-hidden="true"><use href="#s"/></svg></span><span><b>Aivo Quran</b><small>Читать и хатм вместе</small></span><em>Открыть</em></a></li>
+      <li><a href="https://apps.apple.com/kg/app/aivo-scan/id6831321228" aria-label="Aivo Scan в App Store"><span class="ic k-scan"><svg class="sig" aria-hidden="true"><use href="#s"/></svg></span><span><b>Aivo Scan</b><small>Мебель в 3D</small></span><em>Открыть</em></a></li>
+      <li><a href="https://apps.apple.com/app/id6836664495" aria-label="Aivo Diary в App Store"><span class="ic k-diary"><svg class="sig" aria-hidden="true"><use href="#s"/></svg></span><span><b>Aivo Diary</b><small>Деньги голосом</small></span><em>Открыть</em></a></li>
+      <li><a href="https://apps.apple.com/app/id6837655402" aria-label="Aivo Quran в App Store"><span class="ic k-quran"><svg class="sig" aria-hidden="true"><use href="#s"/></svg></span><span><b>Aivo Quran</b><small>Читать и хатм вместе</small></span><em>Открыть</em></a></li>
     </ul>
   </div>
 </section>
@@ -392,78 +228,29 @@ html:not(.js) .fig{background:var(--c);padding:24px 0}
   <div class="ctxt">
     <h2 id="contact-h">Связаться</h2>
     <p>Нужен сайт, приложение или программа? Опишите задачу своими словами. Отвечаю сам, по-русски и по-кыргызски. С вопросами по Aivo Scan, Aivo Pro и Aivo Cut тоже сюда.</p>
-    <a class="phone in" href="tel:+996990551884">+996 990 551 884</a>
-    <a class="btn" href="https://wa.me/996990551884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%BF%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Aivo%20Design">Написать в WhatsApp</a>
+    <a class="phone" href="tel:+996990551884">+996 990 551 884</a>
+    <div class="cgo"><a class="btn" href="https://wa.me/996990551884?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%BF%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Aivo%20Design">Написать в WhatsApp</a><a class="link" href="https://instagram.com/aivo.design">Instagram @aivo.design</a></div>
   </div>
   <svg class="sig csig" aria-hidden="true"><use href="#s"/></svg>
   <div class="mycard" hidden></div>
-  <ul class="clinks">
-    <li><a href="https://instagram.com/aivo.design"><span>Instagram</span><b>@aivo.design</b></a></li>
-  </ul>
 </section>
 </main>
 
 <footer class="foot">
+  <nav class="strip" aria-label="Программы"><a class="k-scan" href="#app-scan">Scan</a><a class="k-diary" href="#app-diary">Diary</a><a class="k-quran" href="#app-quran">Quran</a><a class="k-cut" href="#app-cut">Cut</a><a class="k-pro" href="#app-pro">Pro</a><a class="k-meter" href="#app-meter">Meter</a></nav>
   <p class="name" aria-hidden="true">Aivo Design</p>
   <div class="row">
-    <nav class="places" aria-label="Приложения">
-      <a href="https://aivoscan.work">aivoscan.work</a>
-      <a href="quran/">Aivo Quran</a>
-      <a href="https://instagram.com/aivo.design">@aivo.design</a>
-    </nav>
     <div class="cols">
-      <div><p>Сайт</p><a href="#build">Примерить своё</a><a href="#make">Что делаю</a><a href="#sign">Примеры работ</a><a href="#order">Как я работаю</a><a href="#about">Обо мне</a><a href="#contact">Связаться</a></div>
+      <div><p>На этой странице</p><a href="#build">Примерить своё</a><a href="#make">Что делаю</a><a href="#sign">Мои программы</a><a href="#order">Как я работаю</a><a href="#about">Обо мне</a><a href="#contact">Связаться</a><a href="https://instagram.com/aivo.design">@aivo.design</a></div>
       <div><p>Aivo Scan</p><a href="https://aivoscan.work">Сайт</a><a href="https://apps.apple.com/kg/app/aivo-scan/id6831321228">App Store</a><a href="https://aivoscan.work/privacy.html">Конфиденциальность</a></div>
       <div><p>Aivo Diary</p><a href="https://apps.apple.com/app/id6836664495">App Store</a><a href="diary/privacy.html">Конфиденциальность</a><p class="sp">Aivo Quran</p><a href="quran/">О приложении</a><a href="https://apps.apple.com/app/id6837655402">App Store</a><a href="quran/privacy.html">Конфиденциальность</a><a href="quran/terms.html">Условия</a></div>
     </div>
   </div>
-  <div class="legal"><span>© 2026 Aivo Design, Али Тажибаев</span><span>Сайт не использует cookies и не собирает данные посетителей</span><a href="#top">Наверх</a></div>
+  <div class="legal"><span>© 2026–2027 Aivo Design, Али Тажибаев</span><span>Сайт не использует cookies и не собирает данные посетителей</span><a href="#top">Наверх</a></div>
   <p class="tm">Экраны приложений на сайте показаны с примерными данными. iPhone и App Store являются товарными знаками Apple Inc., Android и Google Play являются товарными знаками Google LLC. Шрифт Onest распространяется по лицензии SIL Open Font License 1.1.</p>
 </footer>
-
-<script>
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Первый экран: наведение или фокус на подпись приглушает остальные части росписи, экран приложения виден целиком
-  var mb=document.querySelector('.mbox');
-  if(mb){[].forEach.call(mb.querySelectorAll('.lb'),function(a){
-    function on(){mb.dataset.on=a.dataset.k}
-    function off(){if(mb.dataset.on===a.dataset.k)delete mb.dataset.on}
-    a.addEventListener('mouseenter',on);a.addEventListener('focus',on);
-    a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
-  })}
-  // Меню на телефоне закрывается после выбора, по Esc и касанию мимо
-  var pm=document.querySelector('.pm');
-  if(pm){pm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){pm.open=false})});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pm.open){pm.open=false;pm.querySelector('summary').focus()}});
-    document.addEventListener('click',function(e){if(pm.open&&!pm.contains(e.target))pm.open=false})}
-  // Раздел «Приложения»: телефон в рамке, цвет раздела: цвет текущего приложения
-  var apps=document.querySelector('.apps'),frame=document.querySelector('.frame'),steps=[].slice.call(document.querySelectorAll('.step'));
-  steps.forEach(function(s,i){var f=s.querySelector('.fig').cloneNode(true);f.querySelectorAll('[loading]').forEach(function(im){im.removeAttribute('loading')});if(i===0)f.classList.add('on');frame.appendChild(f)});
-  var figs=frame.children;
-  function paint(s){['ab','ai','bb','bi'].forEach(function(k){apps.style.setProperty('--'+k,s.dataset[k])})}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=steps.indexOf(e.target);for(var k=0;k<figs.length;k++)figs[k].classList.toggle('on',k===i);paint(e.target)}})},{rootMargin:'-45% 0px -45% 0px'});
-    steps.forEach(function(s){io.observe(s)});
-  }
-  // Появление частей разделов
-  var els=document.querySelectorAll('.rise');
-  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(e){io2.observe(e)});
-  // если страницу пролистали рывком (ссылка в меню), всё, что уже выше низа экрана, показываем сразу
-  var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;els.forEach(function(e){if(!e.classList.contains('in')&&e.getBoundingClientRect().top<innerHeight){e.classList.add('in');io2.unobserve(e)}})})},{passive:true});
-})();
-</script>
-<script src="js/gsap.min.js"></script>
-<script src="js/ScrollTrigger.min.js"></script>
-<script src="js/lenis.min.js"></script>
-<script src="js/stage.js?v=1"></script>
-<script src="js/motion.js?v=5"></script>
-<script src="js/alive.js?v=5"></script>
-<script src="js/alive2.js?v=3"></script>
-<script src="js/alive3.js?v=4"></script>
-<script src="js/mine.js?v=2"></script>
-<script src="js/live.js?v=1"></script>
+<script src="js/mine.js?v=3"></script>
+<script src="js/live.js?v=2"></script>
+<script src="js/home.js?v=1"></script>
 </body>
 </html>
