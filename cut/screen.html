@@ -1,0 +1,605 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aivo Cut: живой экран</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../fonts/onest.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#120a07;display:flex;gap:44px;align-items:center;justify-content:center;overflow:hidden;font:500 16px/1.25 Onest,system-ui,sans-serif;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
+.ph{width:390px;height:844px;border-radius:52px;overflow:hidden;position:relative;color:#fff6ee;background:#c94a17;isolation:isolate}
+@media(min-width:500px){.ph{box-shadow:0 0 0 10px #060302,0 0 0 11px #4a2f22}}
+@media(max-width:499px){.ph{border-radius:0;width:100vw;height:100dvh}}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl{touch-action:pan-y;cursor:grab}#fx{pointer-events:none}
+.shade{position:absolute;inset:auto 0 0;height:400px;pointer-events:none;background:linear-gradient(transparent,#7c2407b0 52%,#5f1903e6);transition:opacity .8s}
+.shade.n{background:linear-gradient(transparent,#140805cc 50%,#0d0503);opacity:0}.run .shade.n{opacity:1}.run .shade.d,.end .shade.d{opacity:0}
+.shade.e{background:linear-gradient(transparent,#a84708c0 55%,#8c3603f0);opacity:0}.end .shade.e{opacity:1}
+header{position:absolute;inset:28px 24px auto;pointer-events:none}
+.who{display:flex;justify-content:space-between;font-size:16px;color:#fff6eedd}
+h1{font-size:46px;font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:16px;white-space:nowrap}
+.due{margin-top:10px;font-size:18px}
+.info{position:absolute;left:24px;right:24px;bottom:204px;pointer-events:none}
+.l1{display:flex;justify-content:space-between;align-items:baseline;font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1.05;white-space:nowrap}
+.mat{font-size:20px;margin-top:8px;white-space:nowrap}
+.row{position:absolute;left:16px;right:16px;bottom:84px;display:flex;gap:10px}
+button{border:0;font:700 17px/1.1 Onest,system-ui,sans-serif;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bad{width:104px;height:104px;border-radius:30px;background:#33120699;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+.run .bad{background:#3a2018}.bad:active{transform:scale(.95)}
+.go{flex:1;height:104px;border-radius:30px;font-size:31px;letter-spacing:-.035em;color:#3a1203;background:linear-gradient(#fffaf4,#ffe3cd);box-shadow:inset 0 2px 0 #fff,0 7px 0 #d99b78,0 20px 34px #3a100066;transform:translateY(-7px);transition:transform .09s,box-shadow .09s,background .4s,color .3s;display:flex;align-items:center;justify-content:center;gap:14px}
+.run .go{background:linear-gradient(#ff9a4d,#f0641a);color:#260b00;box-shadow:inset 0 2px 0 #ffc899,0 7px 0 #8f3204,0 14px 60px #ff6a1f66}
+.go:active{transform:translateY(0);box-shadow:inset 0 2px 0 #fff8,0 0 0 #0000,0 6px 12px #3a100066}
+.go svg{width:34px;height:34px;flex:none}
+.end .go{font-size:24px}.go[disabled]{opacity:.75}
+.map{position:absolute;left:16px;right:16px;bottom:16px;height:56px;background:none;font-weight:500;font-size:17px;border-radius:20px}
+.map.half{right:auto;width:104px;background:#3a2018}.map.one{left:130px;background:#3a2018}.map[hidden]{display:none}
+.go span{text-align:left;line-height:1.04}.run .go{font-size:29px}
+.map:active{background:#0003}
+.undo{position:absolute;left:16px;right:16px;top:153px;height:60px;border-radius:20px;background:#fff1e4;color:#3a1203;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 20px;font-size:17px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s}
+.undo.on{transform:none;opacity:1;visibility:visible}.undo button{height:48px;padding:0 18px;border-radius:14px;background:#3a1203;color:#fff1e4}
+.ov{position:absolute;inset:0;background:#0d0402b8;opacity:0;visibility:hidden;transition:.25s}
+.ov.on{opacity:1;visibility:visible}
+.sh{position:absolute;left:0;right:0;bottom:0;background:#fff1e4;color:#3a1203;border-radius:36px 36px 0 0;padding:28px 16px 20px;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1)}
+.ov.on .sh{transform:none}.sh h2{font-size:28px;letter-spacing:-.035em;padding:0 8px 6px}.sh p{padding:0 8px 18px;font-size:17px;color:#6d3a22}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gr button{height:96px;border-radius:24px;background:#ffdcc2;font-size:20px;letter-spacing:-.02em}.gr button:active{background:#ffc49a}
+.cl{width:100%;height:72px;border-radius:24px;background:#3a1203;color:#fff1e4;font-size:20px;margin-top:12px}
+@media(max-width:379px){.go{font-size:25px;gap:8px}.end .go{font-size:21px}.l1{font-size:34px}h1{font-size:40px}.bad{width:92px}}
+.plan{width:100%;display:block;margin-bottom:4px}
+
+.sw{display:flex;flex-direction:column;gap:8px;width:210px}
+.sw button{height:56px;border-radius:18px;background:#24130c;color:#f3d9c8;font-size:18px;text-align:left;padding:0 20px;font-weight:500}
+.sw button.on{background:#e2703a;color:#1d0800;font-weight:700}
+.ph{flex:none}
+@media(max-width:699px){body{flex-direction:column;gap:0;justify-content:flex-start}.sw{flex-direction:row;width:100vw;overflow-x:auto;padding:6px 8px;gap:6px;flex:none}.sw button{height:44px;flex:none;padding:0 16px;font-size:16px}}
+@media(max-width:499px){.ph{height:calc(100dvh - 56px)}}
+.mat+.mat{margin-top:3px;font-size:17px;color:#fff6eed9}
+.map.wide{left:130px;background:#3312064d}.map.half2{right:auto;width:104px;background:#3312064d}.run .map.wide,.run .map.half2{background:#3a2018}
+.of{position:absolute;inset:0;display:none;background:radial-gradient(130% 60% at 25% 0,#e2622a,#b8410f 45%,#7d2706);z-index:3}
+.office .of{display:block}
+.scr{position:absolute;inset:0 0 92px;overflow-y:auto;padding:26px 16px 28px;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 8px 16px}.top h1{margin:0;font-size:40px}
+.top .ib{width:56px;height:56px;border-radius:18px;background:#3312064d;display:grid;place-items:center}.top .bs{display:flex;gap:8px}
+.ib svg,.nav svg{width:26px;height:26px}
+.srch{height:56px;border-radius:18px;background:#33120659;display:flex;align-items:center;gap:12px;padding:0 18px;font-size:17px;color:#ffe9da;margin-bottom:14px}.srch svg{width:22px;height:22px}
+.tabs{display:flex;gap:6px;margin:0 -16px 14px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{height:62px;padding:0;border-radius:18px;background:#3312064d;font-weight:500;font-size:15px;white-space:nowrap;flex:1}.tabs b{display:block;font-size:22px;line-height:1}.tabs button.on{background:#fff1e4;color:#3a1203;font-weight:700}
+.card{background:#fff1e4;color:#3a1203;border-radius:28px;padding:6px 16px;margin-bottom:12px}
+.card.k{background:#200e08;color:#fff1e4;padding:18px 16px 16px}
+.card h2{font-size:23px;letter-spacing:-.03em;line-height:1.12}.card.k h2{color:#ff9355}
+.card p{font-size:16px;color:#7a4128;margin-top:3px}.card.k p{color:#e6c9b8}
+.cap{font-size:16px;color:#fff1e4;padding:10px 8px 8px;font-weight:700}
+.rw{display:flex;align-items:center;gap:12px;padding:14px 0;transition:opacity .25s,transform .3s}.rw+.rw,.xp+.xp{border-top:1px solid #ecd2bf}.rw .tx{flex:1;min-width:0}
+.rw b{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.15}.rw small{display:block;font-size:15px;color:#7a4128;margin-top:3px;line-height:1.25}.red{color:#b3200f!important}.org{color:#b8410f!important}
+.bt{height:54px;padding:0 16px;border-radius:17px;background:#ffd5b6;font-size:16px;color:#3a1203;box-shadow:0 4px 0 #e2ab84;transform:translateY(-2px);transition:.08s}.bt:active{transform:translateY(2px);box-shadow:none}
+.bt.m{background:linear-gradient(#ff9a4d,#f0641a);color:#260b00;box-shadow:inset 0 1px 0 #ffc899,0 4px 0 #a34310}.k .bt:not(.m){background:#402016;color:#fff1e4;box-shadow:0 4px 0 #120603}
+.bb{display:flex;gap:8px;margin-top:16px}.bb .bt.w{flex:1.7}.bb .bt{flex:1;height:60px;font-size:17px;padding:0 8px}
+.pl{flex:none;width:50px;height:50px;position:relative}.pl svg{width:50px;height:50px;display:block;overflow:visible}.pl i{position:absolute;inset:0;top:3px;text-align:center;font:700 16px/20px Onest;color:#3a1203}
+.nav{position:absolute;inset:auto 0 0;height:92px;background:#200e08;display:flex;align-items:center;padding:0 12px 8px;gap:4px}
+.nav button{flex:1;height:68px;background:none;color:#d9b7a4;font-weight:500;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.nav button.on{color:#ff9355;font-weight:700}
+.nav .add{flex:none;width:64px;height:62px;border-radius:20px;background:linear-gradient(#ff9a4d,#f0641a);color:#260b00;box-shadow:inset 0 1px 0 #ffc899,0 5px 0 #8f3204;margin:-4px 4px 0 6px}
+.tk{display:flex;flex-wrap:wrap;width:132px;flex:none;align-items:center}.tk em{flex:0 0 100%;font-style:normal;font-size:15px;font-weight:700;text-align:right;margin-top:5px}.rw b em{display:block;font-style:normal;font-size:15px;color:#b8410f;letter-spacing:0;margin-bottom:3px}.grp+.grp{border-top:1px solid #ecd2bf}.tk i{width:14px;height:14px;border-radius:50%;background:#ecd2bf;flex:none}.tk u{flex:1 1 0;min-width:0;height:4px;background:#ecd2bf}.tk .d{background:#c94a17}.tk i.n{background:#fff1e4;box-shadow:inset 0 0 0 4px #c94a17;width:20px;height:20px}.tk i.b{background:#b3200f;box-shadow:0 0 0 4px #b3200f33;width:16px;height:16px;margin:0 2px}
+.hd{display:flex;width:138px;margin-left:auto;font-size:13px;color:#7a4128;justify-content:space-between}
+.xp .rw{cursor:pointer}.ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s}.ex>div{overflow:hidden}.xp.o .ex{grid-template-rows:1fr}.ex .bb{margin:4px 0 10px}.ex .bt{height:54px;font-size:16px}.ex .ln{width:100%;height:48px;background:none;color:#a53a0c;font-size:16px;margin-bottom:8px}
+.plan3{position:relative;margin:-8px -16px 4px;height:456px}.plan3 canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+.plan3 canvas{cursor:pointer}.plan3 button{position:absolute;background:none;text-align:left;padding:4px 6px;font-size:14px;font-weight:500;line-height:1.2;color:#fff6ee;white-space:nowrap;text-shadow:0 1px 6px #7a2204,0 0 2px #7a2204}.plan3 button span{font-size:16px;font-weight:700}.plan3 button b{font-size:27px;letter-spacing:-.03em;line-height:1;margin-right:5px}.plan3 button.b{background:#a51208;border-radius:14px;padding:6px 11px;text-shadow:none}.nowr{background:#ffdcc2;border-radius:20px;padding:14px 16px;margin:0 0 6px}.nowr b{font-size:20px;letter-spacing:-.02em;display:block}.nowr span{font-size:16px;color:#7a4128}
+.goal{display:flex;align-items:baseline;gap:10px;padding:12px 0 10px}.goal b{font-size:56px;letter-spacing:-.05em;line-height:.9}.goal span{font-size:17px;color:#7a4128}
+.pg{height:14px;border-radius:8px;background:#f3d3bd;overflow:hidden}.pg i{display:block;height:100%;background:linear-gradient(90deg,#c94a17,#ff8a3c);border-radius:8px}
+.two{display:flex;gap:24px;padding:14px 0 12px;font-size:16px;color:#7a4128}.two b{color:#3a1203;font-size:24px;letter-spacing:-.03em}
+.office .undo{z-index:4;top:auto;bottom:104px}.office .ov{z-index:5}.gone{opacity:0;transform:translateX(60px)}
+.part{display:flex;justify-content:space-between;font-size:18px;padding:12px 8px;border-top:1px solid #ecd2bf}.part b{letter-spacing:-.02em}
+/* вид выложенного приложения: «Графит и терракота» */
+.sw{display:none}.ph,body .ph{width:100vw;height:100vh;border-radius:0;box-shadow:none}
+header{top:50px}.who{align-items:flex-start;line-height:1.3}.hi{display:flex;gap:8px}.hi i{width:46px;height:46px;border-radius:15px;background:#0003;display:grid;place-items:center}.hi svg{width:22px;height:22px}
+h1{margin-top:6px;font-size:42px}.due{margin-top:8px}.undo{top:196px}
+.map{background:#33120666;font-weight:700}.run .map{background:#2b2320}.run .bad{background:#2b2320}
+.of{background:#17100d}.scr{padding-top:0}.top{margin:0 -16px 14px;padding:56px 24px 16px;background:linear-gradient(#cf6a3b,#c24c1c);border-radius:0 0 28px 28px}
+.srch{background:#241a16;box-shadow:inset 0 0 0 1px #6b5a50}.tabs button{background:#2b2320}.tabs button.on{background:#e2703a;color:#1d0800}
+.card{background:#f4ebe3}.card.k{background:#1c1411;box-shadow:inset 0 0 0 2px #d9552b}.bt{background:#e3d6ca;box-shadow:0 4px 0 #c4b4a5}.nav{background:#1c1512}.nav button{color:#c9bbb1}.nav button.on{color:#ff9355}
+.sh{background:#f4ebe3}.gr button,.nowr{background:#e3d6ca}.g1{grid-template-columns:1fr}.g1 button{height:72px}
+.rs{display:grid;gap:8px;margin-bottom:10px}.rs button{height:58px;border-radius:18px;background:none;box-shadow:inset 0 0 0 1px #8d7a6d;text-align:left;padding:0 20px;font-weight:500;font-size:18px}.rs button.on{background:#ffd9c2;box-shadow:inset 0 0 0 2px #c94a17;font-weight:700}.ph2 button{height:60px;font-size:16px}.cl[disabled]{opacity:.5}
+</style></head><body>
+<div class="sw" id="sw"></div>
+<div class="ph" id="ph"><canvas id="gl"></canvas><canvas id="fx"></canvas>
+<div class="shade d"></div><div class="shade n"></div><div class="shade e"></div>
+<header><div class="who"><div><span id="who"></span><br><span id="day"></span></div><div class="hi"><i id="hs"></i><i id="hu"></i></div></div><h1 id="cl"></h1><div class="due" id="due"></div></header>
+<div class="info"><div class="l1"><span id="t"></span><span id="r"></span></div><div class="mat" id="m"></div><div class="mat" id="m2"></div></div>
+<div class="row"><button class="bad" id="bad"></button><button class="go" id="go"></button></div>
+<button class="map" id="map"></button><button class="map one" id="one" hidden></button>
+<div class="of"><div class="scr" id="scr"></div><div class="nav" id="nav"></div></div>
+<div class="undo" id="un"><span id="ut"></span><button id="ub">Отменить</button></div>
+<div class="ov" id="ov"><div class="sh" id="sh"></div></div></div>
+<script id="fs" type="x">precision highp float;
+uniform vec2 R;uniform float T,run,fin,yaw,tgt,N,pitch,th,bl,stackCut,ink,flash,foc,br,sHot,ay,hp,sh,multi,bob,rd,cen;
+uniform vec4 A,B,A2,B2;uniform vec3 TP,BP,BP2,GA,GB;uniform sampler2D tex;uniform float PN[5],PR[5];
+#if K_==3
+const vec3 H=vec3(.80,.0,.47);const vec3 SO=vec3(-.46,.47,0.);
+#elif K_==4
+const vec3 H=vec3(.36,.0,.25);const vec3 SO=vec3(0.);
+#else
+const vec3 H=vec3(1.25,.0,.82);const vec3 SO=vec3(0.);
+#endif
+const float CX=.56;
+float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+vec3 loc(vec3 p,vec4 a){p-=a.xyz;float c=cos(a.w),s=sin(a.w);p.xy=vec2(c*p.x+s*p.y,-s*p.x+c*p.y);return p;}
+
+vec3 locA(vec3 p){p=loc(p,A);float c=cos(ay),s=sin(ay);p.xz=vec2(c*p.x+s*p.z,-s*p.x+c*p.z);return p;}
+vec3 hole(vec3 p){float c=p.x<.89?0.:1.;float j=clamp(floor(p.z/.3+2.5),0.,4.);return vec3(length(p.xz-vec2(.72+c*.34,(j-2.)*.3)),c*5.+j,0.);}
+#if K_==0
+float sheet(vec3 p,float gap,float cz){
+ float h=th*.5;
+ if(gap>.002){float lh=(CX+H.x)*.5,rh=(H.x-CX)*.5;
+  float a=box(p-vec3(CX-lh-gap*.3,0,0),vec3(lh,h,H.z),.012),b=box(p-vec3(CX+rh+gap,0,0),vec3(rh,h,H.z),.012);return min(a,b);}
+ float d=box(p,vec3(H.x,h,H.z),.012);
+ if(cz<H.z){vec3 q=p-vec3(CX,0,(cz+H.z)*.5+.1);d=max(d,-box(q,vec3(.013,1.,(H.z-cz)*.5+.1),0.));}
+ return d;}
+
+#elif K_==2
+float sheet(vec3 p,float gap,float n){float d=box(p,vec3(H.x,th*.5,H.z),.012);vec3 h=hole(p);if(h.y<n-.01)d=max(d,.062-h.x);return d;}
+#else
+float sheet(vec3 p,float gap,float cz){return box(p,vec3(H.x,th*.5,H.z),.012);}
+#endif
+float sid(float y){return clamp(floor((y-th*.5)/pitch+.5),0.,N-1.);}
+float stack(vec3 p){if(N<.5)return 1e3;p-=SO;p.y-=sid(p.y)*pitch+th*.5;return sheet(p,0.,stackCut);}
+float cyl(vec3 p,float r,float h){vec2 q=vec2(length(p.xz)-r,abs(p.y)-h)+.015;return min(max(q.x,q.y),0.)+length(max(q,0.))-.015;}
+#if K_==0
+float blade(vec3 p){if(bl<.01)return 1e3;p-=TP;p/=br;float r=length(p.yz),a=atan(p.y,p.z);
+ float t=abs(fract((a+T*3.)*36./6.2832)-.5);float d=max(r-.58-.04*t,abs(p.x)-.008);
+ return min(d,max(r-.13,abs(p.x)-.04))*br;}
+#elif K_==1
+float blade(vec3 p){if(bl<.01)return 1e3;p-=TP;float h=th*.5*br;
+ float d=cyl(p-vec3(0,0,.20),.185,h+.09);d=min(d,cyl(p-vec3(0,0,.20),.05,h+.26));
+ d=min(d,max(cyl(p-vec3(.66,0,.66),.44,h),.11-length(p.xz-.66)));
+ vec2 a=vec2(0,.008),b=vec2(.66,.225),q=p.xz-a,e=b-a;float s=length(q-e*clamp(dot(q,e)/dot(e,e),0.,1.))-.009;
+ return min(d,max(s,abs(p.y)-h));}
+#elif K_==2
+float blade(vec3 p){if(bl<.01)return 1e3;p-=TP;if(multi>.5){p.x-=clamp(floor(p.x/.34+.5),0.,1.)*.34;p.z-=clamp(floor(p.z/.3+.5),-2.,2.)*.3;}
+ float r=length(p.xz),a=atan(p.z,p.x),L=multi>.5?1.5:.62;float tw=.012*sin(2.*a+p.y*34.-T*40.);
+ float d=max(max(r-.055-tw,-p.y+r*.5),p.y-L)*.75;float c=cyl(p-vec3(0,L+.12,0),.125,.13);c=min(c,cyl(p-vec3(0,L+.62,0),.085,.42));return min(d,c);}
+#else
+float blade(vec3 p){return 1e3;}
+#endif
+#if K_==3
+float tm;
+float truck(vec3 w){vec3 p=w-vec3(0,bob,0);
+ float cab=box(p-vec3(.93,.80,0),vec3(.40,.50,.56),.09);cab=max(cab,dot(p-vec3(1.33,.84,0),vec3(.9035,.4286,0)));
+ float ch=box(p-vec3(-.05,.33,0),vec3(1.33,.07,.42),.03),bed=min(box(p-vec3(-.46,.43,0),vec3(.94,.036,.57),.015),box(p-vec3(.47,.74,0),vec3(.028,.32,.55),.02));
+ float bum=box(p-vec3(1.31,.35,0),vec3(.075,.085,.57),.035);
+ float x=w.x-(w.x<0.?-.88:.90);vec2 q=vec2(length(vec2(x,w.y-.205))-.205,abs(abs(w.z)-.47)-.09)+.03;float wh=min(max(q.x,q.y),0.)+length(max(q,0.))-.03;
+ float d=min(min(cab,ch),min(min(bed,bum),wh));tm=d==cab?1.:d==wh?2.:d==bed?3.:4.;return d;}
+#endif
+#if K_==4
+float pid,mt,wh;
+void u(inout float d,float e,float m){if(e<d){d=e;mt=m;}}
+vec2 pp(int i){return i==0?vec2(-2.2,-2.3):i==1?vec2(-1.2,-2.3):i==2?vec2(1.62,0.):i==3?vec2(-1.2,2.3):vec2(1.72,2.3);}
+float piles(vec3 p){float d=1e3;for(int i=0;i<5;i++){vec2 c=pp(i);float n=min(PN[i],28.);if(n<.5)continue;vec3 q=p-vec3(c.x,0,c.y);q.y-=clamp(floor((q.y-.016)/.040+.5),0.,n-1.)*.040+.016;float e=box(q,vec3(.37,.015,.27),.005);if(e<d){d=e;pid=float(i);}}return d;}
+float cylz(vec3 p,float r,float h){return max(length(p.xy)-r,abs(p.z)-h);}
+float saw(vec3 p){float b=box(p-vec3(0,.55,0),vec3(1.05,.68,.75),0.);if(b>.3)return b;float d=1e3,w=A.x;
+ u(d,box(p-vec3(.05,.24,-.10),vec3(.45,.19,.29),.03),1.);u(d,box(p-vec3(.05,.04,-.10),vec3(.41,.04,.26),.01),3.);
+ u(d,box(p-vec3(.05,.445,-.12),vec3(.62,.02,.42),.008),2.);
+ u(d,box(p-vec3(-.02,.36,.46),vec3(.92,.055,.05),.012),4.);vec3 l=vec3(abs(p.x+.02)-.78,p.y-.15,p.z-.46);u(d,box(l,vec3(.035,.16,.04),.008),3.);
+ u(d,box(p-vec3(-.02,.445,.46),vec3(.86,.018,.13),.006),2.);
+ u(d,box(p-vec3(-.12+.26*sin(T*1.1)*w,.482,.20),vec3(.56,.017,.36),.004),5.);
+ float an=atan(p.y-.47,p.x-.12);u(d,cylz(p-vec3(.12,.47,.20),.235-.018*fract(an*4.4563+T*3.*w),.008)*.8,7.);
+ u(d,box(p-vec3(.66,.70,-.46),vec3(.032,.30,.032),.01),2.);u(d,box(p-vec3(.66,.99,-.13),vec3(.03,.03,.36),.01),2.);u(d,box(p-vec3(.39,.99,.20),vec3(.29,.03,.03),.01),2.);
+ u(d,box(p-vec3(.12,.90,.20),vec3(.03,.10,.02),.005),2.);u(d,box(p-vec3(.12,.80,.20),vec3(.25,.06,.05),.03),4.);
+ u(d,cyl(p-vec3(.66,1.09,-.46),.055,.08),6.);return d;}
+float edger(vec3 p){float b=box(p-vec3(.05,.55,0),vec3(1.2,.68,.55),0.);if(b>.3)return b;float d=1e3;
+ u(d,box(p-vec3(-.02,.24,-.10),vec3(.92,.19,.27),.03),1.);u(d,box(p-vec3(-.02,.04,-.10),vec3(.88,.04,.24),.01),3.);
+ u(d,box(p-vec3(-.06,.71,-.16),vec3(.80,.21,.22),.07),8.);
+ u(d,box(p-vec3(0,.435,.22),vec3(1.0,.025,.16),.008),3.);u(d,box(p-vec3(-.06,.56,.09),vec3(.84,.035,.045),.012),2.);
+ float x=A.y>.5?.95-mod(T*.42,1.9):.12;u(d,box(p-vec3(x,.480,.25),vec3(.27,.018,.15),.004),5.);
+ u(d,box(p-vec3(1.0,.33,-.14),vec3(.03,.33,.03),.008),2.);u(d,max(cyl(p-vec3(1.0,.70,-.14),.22,.045),.05-length(p.xz-vec2(1.,-.14))),9.);
+ u(d,cyl(p-vec3(-.70,1.0,-.18),.055,.08),6.);return d;}
+float hy(){return -.105*pow(.5+.5*sin(T*2.6),1.5)*A.z;}
+float drill(vec3 p){float b=box(p-vec3(0,.6,0),vec3(.72,.75,.5),0.);if(b>.3)return b;float d=1e3,y=hy();
+ u(d,box(p-vec3(0,.24,0),vec3(.52,.18,.33),.03),1.);u(d,box(p-vec3(0,.04,0),vec3(.47,.04,.29),.01),3.);u(d,box(p-vec3(0,.42,.02),vec3(.62,.02,.42),.008),2.);
+ u(d,box(vec3(abs(p.x)-.54,p.y-.74,p.z+.17),vec3(.05,.32,.075),.015),1.);u(d,box(p-vec3(0,1.04,-.17),vec3(.60,.085,.12),.035),4.);
+ u(d,box(p-vec3(0,.85+y,-.04),vec3(.33,.09,.13),.03),2.);u(d,box(p-vec3(0,.96+y*.5,-.06),vec3(.05,.12,.05),.01),3.);
+ vec3 s=p-vec3(clamp(floor(p.x/.13+.5),-2.,2.)*.13,.69+y,.02);u(d,(max(length(s.xz)-.024-.005*sin(2.*atan(s.z,s.x)+s.y*60.-T*30.*A.z),max(s.y-.1,-s.y-.12+length(s.xz)*.6)))*.8,7.);
+ u(d,box(p-vec3(0,.458,.05),vec3(.44,.018,.27),.004),5.);
+ u(d,cyl(p-vec3(.54,1.20,-.17),.055,.08),6.);return d;}
+const vec3 C1=vec3(.32,0,-2.3),C2=vec3(.10,0,0),C3=vec3(.17,0,2.3);
+float map(vec3 p){return min(min(piles(p),saw(p-C1)),min(edger(p-C2),drill(p-C3)));}
+#else
+float map(vec3 p){float d=stack(p);if(A2.z>.5)d=min(d,sheet(locA(p),A2.x,A2.y));if(B2.z>.5)d=min(d,sheet(loc(p,B),B2.x,B2.y));
+#if K_==3
+ d=min(d,truck(p));
+#endif
+ return min(d,blade(p));}
+#endif
+float hash(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+vec3 nrm(vec3 p){vec2 e=vec2(.0015,-.0015);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+float march(vec3 o,vec3 d,float t,float far){for(int i=0;i<90;i++){float h=map(o+d*t);if(h<.0012*t*.25)return t;t+=h*.92;if(t>far)break;}return -1.;}
+float shadow(vec3 o,vec3 d,float k){float r=1.,t=.03;for(int i=0;i<26;i++){float h=map(o+d*t);r=min(r,.5+.5*h*k/t);if(r<0.)break;t+=clamp(h,.03,.25);if(t>4.)break;}r=max(r,0.);return r*r*(3.-2.*r);}
+float ao(vec3 p,vec3 n){float o=0.,s=1.;for(int i=1;i<5;i++){float h=.06*float(i);o+=(h-map(p+n*h))*s;s*=.75;}return clamp(1.-1.9*o,0.,1.);}
+vec3 K,KC,AMB,HOT;float topY;
+vec3 room(){
+#if K_==4
+return vec3(.66,.098,.013);
+#endif
+return mix(mix(vec3(.66,.098,.013),vec3(.030,.0095,.0055),run),vec3(.98,.235,.030),fin);}
+vec3 light(vec3 p,vec3 n,vec3 v,vec3 alb,float gl){
+ float sh=shadow(p+n*.01,K,9.);float a=ao(p,n);
+ vec3 c=alb*KC*max(dot(n,K),0.)*sh;
+ c+=alb*AMB*(.55+.45*n.y)*a;
+ vec3 F=normalize(vec3(sin(yaw+.7),.35,cos(yaw+.7)));c+=alb*AMB*1.1*max(dot(n,F),0.)*a;
+ vec3 h=normalize(K+v);c+=KC*gl*.35*pow(max(dot(n,h),0.),60.)*sh;
+ // широкий софтбокс в отражении
+ vec3 r=reflect(-v,n);vec3 S=normalize(vec3(sin(yaw+2.75),.62,cos(yaw+2.75)));c+=KC*gl*.26*smoothstep(.80,.97,dot(r,S))*a;
+ if(run>.01){vec3 L=BP+vec3(0,.26,0)-p;float q=dot(L,L);c+=alb*HOT*max(dot(n,normalize(L)),0.)*.30/(q+.05)*bl;
+  L=BP2-p;q=dot(L,L);c+=alb*HOT*max(dot(n,normalize(L)),0.)*.10/(q+.03)*bl;}
+ return c;}
+
+vec3 shadeSheet(vec3 p,vec3 n,vec3 v,vec3 lp,float number,float hoty,float kf){
+ vec3 cream=vec3(.90,.70,.52);
+ float e=abs(lp.y)/(th*.5);vec3 alb=cream;float gl=.5;
+ float side=1.-smoothstep(.55,.8,abs(n.y));
+ vec3 core=vec3(.44,.215,.095);float s=noise(lp*vec3(62,120,62)),s2=noise(lp*vec3(21,55,21)+7.);core*=.55+.7*s+.35*s2;
+ float lam=K_==4?.0:.70;
+ float in_=side*(1.-smoothstep(lam,lam+.06,e));alb=mix(alb,core,in_);gl*=1.-in_;vec3 em=vec3(0);
+#if K_==1
+ float fr=side*(step(H.z-.02,lp.z)*step(lp.x,hoty)+step(4.,hoty));fr=clamp(fr,0.,1.);
+ alb=mix(alb,vec3(.86,.135,.014),fr);gl=mix(gl,.55,fr);em+=fr*HOT*.42*(kf*run*exp(-max(hoty-lp.x,0.)*2.6)*step(hoty,3.)+sHot*.33*(1.-kf));
+#endif
+#if K_==2
+ vec3 ho=hole(lp);float inh=(1.-smoothstep(.060,.074,ho.x))*step(ho.y,hoty-.02);alb=mix(alb,core*.5,inh);
+ em+=inh*HOT*(kf*run*(.10+.75*exp(-(hoty-1.-ho.y)*.7))+sHot*.6*(1.-kf));
+#endif
+ float I=0.;
+ if(number>.5&&n.y>.7){vec2 u=vec2((lp.x+1.25)/1.81,(lp.z+.82)/1.64);float q=texture2D(tex,u).r;if(u.x>0.&&u.x<1.)I=q*ink;gl*=1.-I;}
+ alb=mix(alb,mix(vec3(.42,.032,.003),vec3(.10,.02,.005),run),I*(1.-fin));alb=mix(alb,vec3(.42,.032,.003),I*fin);
+ vec3 c=light(p,n,v,alb,gl)+em;
+ c+=I*run*(1.-fin)*vec3(1.9,.42,.045)*(.9+.1*sin(T*2.4));
+#if K_==0
+ float k=exp(-abs(lp.x-CX)*46.)*step(hoty,lp.z)*(number>.5?run:sHot);c+=k*HOT*.55;
+#endif
+ return c;}
+vec3 floorC(vec3 p,vec3 v){
+ vec3 b=room();float r=length(p.xz*vec2(.8,1.));
+ vec3 cr=vec3(cos(yaw),0,-sin(yaw)),cf=vec3(sin(yaw),0,cos(yaw));float X=dot(p,cr),Z=dot(p,cf);
+ float pool=exp(-dot(vec2(X+.5,Z+.9),vec2(X+.5,Z+.9))*(K_==4?.022:.075));
+ float sh=shadow(p+vec3(0,.006,0),K,6.);float a=ao(p,vec3(0,1,0));
+ float gob=smoothstep(.0,.16,abs(fract((X*.8+Z*.55)*.42+.13)-.5)-.09);gob=mix(1.,mix(.66,1.,gob),(1.-run)*(1.-fin)*.9);
+ vec3 c=b*(.36+1.25*pool*sh*gob)*(.45+.55*a);
+ if(run>.01){vec3 L=BP-vec3(0,.1,0)-p;float q=dot(L,L);float s=shadow(p+vec3(0,.006,0),normalize(L),7.);c+=vec3(.34,.12,.07)*HOT*L.y/sqrt(q)*.55/(q+.3)*bl*(.35+.65*s);}
+
+#if K_==3
+ float rv=smoothstep(1.62,1.60,abs(p.z));c*=mix(1.,.62,rv);float da=step(fract((p.x+rd)/1.3),.55)*smoothstep(.05,.035,abs(abs(p.z)-1.28));c+=da*vec3(.55,.33,.20)*(.35+.65*(1.-run))*(.4+pool);
+ float hx=p.x-1.3,cw=.30+hx*.34;c+=step(0.,hx)*run*bl*vec3(1.5,.85,.42)*exp(-hx*.75)*(exp(-pow((p.z-.36)/cw,2.)*2.)+exp(-pow((p.z+.36)/cw,2.)*2.))*.42*smoothstep(0.,.35,hx);
+#endif
+#if K_==4
+ {vec2 P[6];P[0]=vec2(-2.2,-2.3);P[1]=vec2(1.62,-2.3);P[2]=vec2(1.62,0.);P[3]=vec2(-1.2,0.);P[4]=vec2(-1.2,2.3);P[5]=vec2(1.72,2.3);
+ float best=1e3,al=0.,L0=0.;for(int i=0;i<5;i++){vec2 a=P[i],e=P[i+1]-a;float l=length(e),k=clamp(dot(p.xz-a,e)/(l*l),0.,1.),dd=length(p.xz-a-e*k);if(dd<best){best=dd;al=L0+k*l;}L0+=l;}
+ float st=smoothstep(.060,.045,best);c=mix(c,c*1.55+vec3(.10,.045,.02),st*.75);float ds=smoothstep(.030,.018,best)*smoothstep(.30,.24,abs(fract(al*2.2-T*.55)-.5));c=mix(c,vec3(1.25,.78,.48)*(.45+.55*sh),ds);
+ float pu=.6+.4*sin(T*5.);c+=vec3(1.1,.02,.01)*PR[2]*pu*.16/(.35+dot(p.xz-C2.xz,p.xz-C2.xz));}
+#endif
+ return c;}
+#if K_==0
+vec3 bladeC(vec3 p,vec3 n,vec3 v){vec3 q=(p-TP)/br;float r=length(q.yz),a=atan(q.y,q.z);
+ float an=pow(.5+.5*cos(a*2.-1.1+yaw*2.),7.)+.55*pow(.5+.5*cos(a*2.+1.4),16.);
+ vec3 c=vec3(.10,.085,.08)+an*vec3(1.05,.9,.8)*(.9+.1*sin(r*260.));
+ c*=1.-.55*smoothstep(.53,.58,r)*(1.-an);
+ c=mix(c,vec3(.95,.20,.03)*(.45+an),step(r,.20)*step(.13,r));if(r<.13)c=vec3(.05)+.5*an;
+ float d=length(vec2(q.y+TP.y-topY,q.z));c+=HOT*.5*exp(-max(p.y-topY,0.)*9.);
+ return c;}
+#else
+float ani(float a){return pow(.5+.5*cos(a*2.-1.1),7.)+.6*pow(.5+.5*cos(a*3.+1.4+yaw),18.);}
+vec3 bladeC(vec3 p,vec3 n,vec3 v){vec3 q=p-TP;vec3 c;
+#if K_==1
+ float r2=length(q.xz-.66),r1=length(q.xz-vec2(0,.20));
+ if(r1<.24){float a=atan(n.z,n.x)-yaw;c=vec3(.10,.085,.08)+ani(a)*vec3(1.05,.9,.8)*(.8+.2*step(abs(n.y),.5));if(n.y>.6)c=vec3(.20,.17,.155)+.55*pow(.5+.5*cos(atan(q.z-.2,q.x)*2.+T*7.),8.);c*=1.+flash;}
+ else{vec3 al=vec3(.86,.135,.014);if(n.y>.6&&r2<.5)al*=.62+.38*smoothstep(-.4,.5,sin(r2*210.));if(r2<.125)al=vec3(.05);al*=1.35;c=light(p,n,v,al,.6)+al*.16*run;}
+ c+=HOT*.45*exp(-length(q.xz)*7.);
+#else
+ float a=atan(n.z,n.x)-yaw;float L=multi>.5?1.5:.62;c=vec3(.10,.085,.08)+ani(a)*vec3(1.05,.9,.8);if(q.y<L)c*=.75+.45*sin(2.*atan(q.z,q.x)+q.y*34.-T*40.);
+ if(q.y>L+.0&&q.y<L+.26)c=mix(c,vec3(.95,.20,.03)*(.4+ani(a)),.85);if(n.y>.7)c=vec3(.2);c+=HOT*.6*exp(-max(p.y-topY,0.)*9.);
+#endif
+ return c;}
+#endif
+#if K_==3
+vec3 truckC(vec3 p,vec3 n,vec3 v){float d=truck(p),m=tm;vec3 q=p-vec3(0,bob,0);vec3 al=vec3(.80,.125,.014);float gl=.8;vec3 em=vec3(0);
+ if(m==1.){bool gs=abs(n.z)>.7&&q.x>.70&&q.y>.86&&q.y<1.17&&q.x<1.27-(q.y-.80)*.47,gf=n.x>.6&&n.y>.2&&abs(q.z)<.46&&q.y>.90&&q.y<1.20;
+  if(gs||gf){al=vec3(.03,.018,.014);gl=1.3;em=vec3(.10,.05,.03)*(gf?1.6:.8)*(1.-run*.6);}
+  else if(abs(n.z)>.7&&(abs(q.x-.66)<.006||abs(q.y-.80)<.005))al*=.25;
+  float hl=length(vec2(q.y-.58,abs(q.z)-.37));if(n.x>.6&&hl<.095){al=vec3(.9);em=vec3(3.4,2.5,1.5)*(.35+.65*run)*smoothstep(.095,.07,hl);}
+  if(n.x>.6&&abs(q.z)<.22&&abs(q.y-.58)<.075)al=vec3(.06,.03,.02)+.25*step(.5,fract(q.y*26.));}
+ else if(m==2.){float x=p.x-(p.x<0.?-.88:.90),r=length(vec2(x,p.y-.205));al=vec3(.022,.016,.014);gl=.15;if(abs(n.z)>.6&&r<.125){float a=atan(p.y-.205,x)+rd*4.;al=vec3(.75,.62,.52)*(.35+.65*step(.0,cos(a*5.)+.35))*step(.04,r);gl=.5;}}
+ else if(m==3.){al=vec3(.34,.16,.075);gl=.1;if(p.x>.4)al=vec3(.12,.05,.03);}
+ else{al=vec3(.06,.032,.022);gl=.4;}
+ return light(p,n,v,al,gl)+em;}
+#endif
+void main(){
+ vec2 f=gl_FragCoord.xy/R;f.y=1.-f.y;vec2 s=(f*vec2(390.,390.*R.y/R.x)-vec2(195.,390.*R.y/R.x*cen))/foc;s.y=-s.y;
+ float pt=.70;vec3 fw=vec3(-sin(yaw)*cos(pt),-sin(pt),-cos(yaw)*cos(pt)),rt=vec3(cos(yaw),0,-sin(yaw)),up=cross(rt,fw);
+ vec3 o=vec3(0,tgt,0)-fw*(K_==4?14.:7.),d=normalize(fw+rt*s.x+up*s.y);
+ K=normalize(rt*-.62+vec3(0,1.05,0)-vec3(sin(yaw),0,cos(yaw))*.42);
+ KC=mix(mix(vec3(1.32,1.06,.84),vec3(.10,.075,.07),run),vec3(1.42,1.08,.78),fin)*(1.+flash*.8);
+ AMB=mix(mix(vec3(.52,.23,.13),vec3(.060,.030,.024),run),vec3(.62,.30,.14),fin);HOT=vec3(3.2,.82,.12);
+ topY=BP.y;
+ vec3 c;float tf=-o.y/d.y;
+ float bt=dot(vec3(0,tgt,0)-o,d);vec3 near=o+d*bt-vec3(0,tgt,0);
+ float t=length(near)<(K_==4?9.:2.9)+B2.z*4.+multi*4.?march(o,d,K_==4?9.:3.6-multi*2.,min(tf,K_==4?22.:13.)):-1.;
+ vec3 v=-d;
+ if(t>0.){vec3 p=o+d*t,n=nrm(p);
+#if K_==4
+  float e0=piles(p),e1=saw(p-C1),m1=mt,e2=edger(p-C2),m2=mt,e3=drill(p-C3),m3=mt;float em=min(min(e0,e1),min(e2,e3));
+  if(em==e0){float i=pid;c=shadeSheet(p,n,v,vec3(p.x,abs(fract((p.y-.016)/.040+.5)-.5)*th*1.02,p.z),0.,2.,0.);float rr=0.;for(int k=0;k<5;k++)if(float(k)==i)rr=PR[k];c=mix(c,vec3(1.35,.05,.02)*(.22+dot(c,vec3(.33))),rr*.9);}
+  else{float m=em==e1?m1:em==e2?m2:m3,bad=em==e1?PR[1]:em==e2?PR[2]:PR[3],w=em==e1?A.x:em==e2?A.y:A.z;vec3 q=p-(em==e1?C1:em==e2?C2:C3);
+   vec3 al=vec3(.80,.62,.47),em3=vec3(0);float gl=.5;
+   if(m==1.){if(abs(q.y-.35)<.022)al=vec3(.80,.125,.014);if(n.z>.7&&em!=e2&&abs(abs(q.x-.02)-.16)<.006)al*=.35;if(n.z>.7&&em==e2&&abs(fract(q.x*2.2)-.5)<.012)al*=.35;}
+   else if(m==2.){al=vec3(.46,.40,.36);gl=1.1;}
+   else if(m==3.){al=vec3(.075,.036,.024);gl=.25;}
+   else if(m==4.||m==9.){al=vec3(.84,.13,.014);gl=.7;if(m==9.&&n.y>.6)al*=.6+.4*smoothstep(-.4,.5,sin(length(q.xz-vec2(1.,-.14))*260.));}
+   else if(m==5.){al=vec3(.95,.76,.57);if(em==e3&&n.y>.7){float x=q.x-clamp(floor(q.x/.13+.5),-2.,2.)*.13;float r=min(length(vec2(x,q.z-.02)),length(vec2(x,q.z-.20)));al*=smoothstep(.022,.030,r)*.92+.08;}
+     if(em==e1&&abs(q.z-.20)<.012&&q.x<.12&&n.y>.7){al=vec3(.10,.03,.01);em3=vec3(1.6,.35,.05)*w*exp((q.x-.12)*7.);}
+     if(em==e2&&n.z>.6)al=vec3(.84,.13,.014);}
+   else if(m==7.){al=vec3(.62,.55,.50);gl=1.6;if(em==e1){float r=length(q.xy-vec2(.12,.47)),a=atan(q.y-.47,q.x-.12);al*=.55+.6*pow(.5+.5*cos(a*2.-1.),4.);em3=vec3(1.5,.45,.08)*w*smoothstep(.20,.24,r)*.35;}}
+   else if(m==8.){if(n.z>.55&&abs(q.x+.06)<.64&&abs(q.y-.72)<.095&&abs(fract((q.x+.06)/.43+.5)-.5)>.02){al=vec3(.035,.018,.012);gl=1.5;em3=vec3(1.3,.45,.09)*w*(.35+.65*exp(-abs(fract(q.x*1.4+T*.6)-.5)*5.));}}
+   else if(m==6.){float pu=.5+.5*sin(T*5.);em3=bad>.5?vec3(3.6,.10,.04)*(.45+.75*pu):w>.5?vec3(2.6,1.25,.22):vec3(.05);al=vec3(.3,.1,.05);}
+   c=light(p,n,v,al,gl);if(bad>.5&&m!=6.)c=mix(c,vec3(1.45,.045,.02)*(.12+dot(c,vec3(.36))),.88);c+=em3*(bad>.5&&m!=6.?0.:1.);}
+#else
+  float ds=stack(p),da=A2.z>.5?sheet(locA(p),A2.x,A2.y):1e3,db=B2.z>.5?sheet(loc(p,B),B2.x,B2.y):1e3,dl=blade(p);
+#if K_==3
+  float dt=truck(p);
+#else
+  float dt=1e3;
+#endif
+  float m=min(min(min(ds,da),min(db,dl)),dt);
+  if(m==dl)c=bladeC(p,n,v);
+#if K_==3
+  else if(m==dt)c=truckC(p,n,v);
+#endif
+  else if(m==da)c=shadeSheet(p,n,v,locA(p),K_==3?0.:1.,A2.x>.002?-2.:A2.y,1.);
+  else if(m==db)c=shadeSheet(p,n,v,loc(p,B),0.,2.,0.);
+  else{vec3 l=p-SO;l.y-=sid(l.y)*pitch+th*.5;c=shadeSheet(p,n,v,l,0.,stackCut,0.);}
+#endif
+ }else{t=tf;vec3 p=o+d*tf;c=floorC(p,v);
+  // лаковый пол: отражение стопки
+  if(length(p.xz)<(K_==4?4.2:3.2)){vec3 r=vec3(d.x,-d.y,d.z);float tr=march(p,r,.02,3.2);float fr=.10+.5*pow(1.-max(-d.y,0.),3.);
+   if(tr>0.){vec3 q=p+r*tr,n=nrm(q);vec3 a=K_==3?vec3(.6,.14,.04):vec3(.8,.55,.38);vec3 e=a*(KC*max(dot(n,K),0.)*.6+AMB);vec3 L=BP-q;e+=a*HOT*.12*bl*run/(dot(L,L)+.1);c=mix(c,e,fr*exp(-tr*1.1));}}}
+ // свечение пропила, видимое сквозь воздух
+#if K_<3
+ if(run>.01&&bl>.01){float g=1e3;for(int i=0;i<10;i++){vec3 w=mix(GA,GB,float(i)/9.)-o;g=min(g,length(w-d*dot(w,d)));}
+  vec3 w=BP-o;float bt=dot(w,d);float g2=length(w-d*bt);float vis=t>bt-.12?1.:.25;
+  c+=HOT*run*bl*(vis*(.0022/(g2*g2+.0025)+.05*exp(-g2*3.2))+.035*exp(-g*26.));}
+#elif K_==3
+ if(run>.01)for(int i=0;i<2;i++){vec3 w=vec3(1.36,.58+bob,i==0?.37:-.37)-o;float bt=dot(w,d),g2=length(w-d*bt);float vis=t>bt-.1?1.:0.;c+=vec3(2.6,1.5,.75)*run*bl*vis*(.0016/(g2*g2+.004)+.05*exp(-g2*4.));}
+#endif
+#if K_==4
+ for(int i=0;i<4;i++){vec3 g0=i==0?C1+vec3(.12,.50,.21):i==1?C1+vec3(.66,1.09,-.46):i==2?C2+vec3(-.70,1.0,-.18):C3+vec3(.54,1.20,-.17);float bad=i<2?PR[1]:i==2?PR[2]:PR[3],w=i<2?A.x:i==2?A.y:A.z;
+  vec3 wv=g0-o;float b0=dot(wv,d),g2=length(wv-d*b0);float vis=t>b0-.15?1.:.0;float pu=.55+.45*sin(T*5.);vec3 gc=bad>.5?vec3(3.2,.10,.04)*pu:vec3(2.6,.9,.15)*w*(i==0?1.:.45);if(i==0&&bad>.5)gc*=0.;c+=gc*vis*(.0010/(g2*g2+.004)+.035*exp(-g2*6.));}
+#endif
+ float vg=length((f-vec2(.5,.44))*vec2(.85,1.));
+#if K_!=4
+ c*=1.-.42*smoothstep(.35,.95,vg);
+#endif
+ 
+ c=1.-exp(-c*1.45);c=pow(c,vec3(.4545));c+=(hash(vec3(gl_FragCoord.xy,1.))-.5)*.014;
+ gl_FragColor=vec4(c,1);}
+</script>
+<script>
+const $=i=>document.getElementById(i),ph=$('ph'),gc=$('gl'),fx=$('fx'),X=fx.getContext('2d');
+const rn=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const pl=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c,LS=n=>`${n} ${pl(n,'лист','листа','листов')}`;
+const num=x=>String(Math.round(x*10)/10).replace('.',',');
+/* ---- люди ---- */
+const ROLES={
+ saw:{t:'Пильщик',k:0,who:'Нурлан, распил',day:12,u:'',ord:[
+  {c:'Кухни Арча',d:'Заказ 118, срок сегодня',n:4,v:4,q:4,m:'ЛДСП Дуб Вотан, 18 мм'},{c:'Шкафы Тест',d:'Заказ 119, срок завтра',n:9,v:9,q:9,m:'МДФ Белый глянец, 16 мм'},{c:'Студия Образец',d:'Заказ 117, срок завтра',n:2,v:2,q:2,m:'ЛДСП Графит, 18 мм'}],
+  title:o=>LS(o.n),face:o=>String(o.n),go:o=>o.n>1?'Готовы<br>все листы':'Лист готов',ok:o=>o.n>1?`Все ${LS(o.n)} готовы`:'Лист готов',end:'Заказ распилен',res:o=>LS(o.n),map:'Крой',list:'cut'},
+ edge:{t:'Кромщик',k:1,who:'Эрлан, кромка',day:124,u:' м',ord:[
+  {c:'Кухни Арча',d:'Заказ 118, срок сегодня',n:4,v:3,q:96.2,m:'ЛДСП Дуб Вотан, 4 листа',m2:'2 мм: 61,4 м, 0,4 мм: 34,8 м'},{c:'Мирлан',d:'Заказ 107, срок завтра',n:4,v:4,q:58,m:'МДФ Капучино, 4 листа',m2:'1 мм: 58 м'}],
+  title:o=>num(o.q)+(mode=='idle'?' м кромки':' м'),face:o=>String(Math.round(o.q)),go:()=>'Готова<br>вся кромка',ok:o=>`Готово ${num(o.q)} м`,end:'Кромка готова',res:o=>num(o.q)+' м',map:'Детали',list:'edge'},
+ drill:{t:'Присадка',k:2,who:'Тимур, присадка',day:18,u:'',ord:[
+  {c:'Студия Образец',d:'Заказ 117, срок завтра',n:5,v:5,q:5,m:'ЛДСП Графит, 18 мм'},{c:'Кухни Арча',d:'Заказ 118, срок сегодня',n:4,v:4,q:4,m:'ЛДСП Дуб Вотан, 18 мм'}],
+  title:o=>LS(o.n),face:o=>String(o.n),go:()=>'Готова вся<br>присадка',ok:o=>LS(o.n)+' готово',end:'Присадка готова',res:o=>LS(o.n),map:'Детали',list:'drill'},
+ drive:{t:'Водитель',k:3,who:'Бакыт, водитель',day:0},
+ man:{t:'Менеджер',office:1},tech:{t:'Технолог',office:1},dir:{t:'Руководитель',office:1}};
+let role='saw',RR=ROLES.saw,O=RR.ord[0],oi=0,done=0,day=12,mode='idle',jobT0=0,last=null;
+/* ---- сцена ---- */
+const g=gc.getContext('webgl',{antialias:false,powerPreference:'high-performance'});let U={},tc,tx,kind=-1;const PR={};
+const S={run:0,fin:0,yaw:.47,tgt:.55,N:3,pitch:.22,th:.158,bz:1.6,bl:0,cut:2,br:1,hot:0,by:0,ink:1,flash:0,foc:790,A:[0,1,0,0],A2:[0,2,1],B:[0,0,0,0],B2:[0,2,0],ay:0,multi:0,bob:0,rd:0,sp:0,bx:-1.5,hx:.72,hz:0,dn:0,cen:.441,TP:[0,0,0],BP:[0,0,0],BP2:[0,0,0],GA:[0,0,0],GB:[0,0,0],PN:[0,0,0,0,0],PR:[0,0,0,0,0]};
+const UN='R T run fin yaw tgt N pitch th bl stackCut ink flash foc br sHot ay hp sh multi bob rd cen A B A2 B2 TP BP BP2 GA GB PN PR'.split(' ');
+function use(k){if(!g||kind===k)return;kind=k;
+ if(!PR[k]){const mk=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error('GLSL '+k+' '+g.getShaderInfoLog(o));return o};
+  const P=g.createProgram();g.attachShader(P,mk(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(P,mk(g.FRAGMENT_SHADER,'#define K_ '+k+'\n'+$('fs').textContent));g.bindAttribLocation(P,0,'a');g.linkProgram(P);
+  const u={};UN.forEach(n=>u[n]=g.getUniformLocation(P,n));PR[k]={P,u}}
+ g.useProgram(PR[k].P);U=PR[k].u}
+if(g){g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);tx=g.createTexture();tc=document.createElement('canvas');tc.width=tc.height=1024}
+let inkTxt='';
+function face(s){if(s===inkTxt||!g)return;inkTxt=s;const c=tc.getContext('2d');c.fillStyle='#000';c.setTransform(1,0,0,1,0,0);c.fillRect(0,0,1024,1024);c.setTransform(1,0,0,1024/928,0,0);c.fillStyle=c.strokeStyle='#fff';
+ if(s=='ok'){c.lineWidth=120;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(250,480);c.lineTo(440,670);c.lineTo(790,280);c.stroke()}
+ else{c.textAlign='center';c.textBaseline='alphabetic';let z=s.length<2?920:620;c.font=`700 ${z}px Onest`;while(c.measureText(s).width>800){z-=10;c.font=`700 ${z}px Onest`}const b=c.measureText(s);c.fillText(s,s.length>1?470:500,464+(b.actualBoundingBoxAscent-b.actualBoundingBoxDescent)/2)}
+ g.bindTexture(g.TEXTURE_2D,tx);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,tc);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)}
+let scale=Math.min(2,devicePixelRatio||1),W=0,Hh=0,VH=844;
+function size(){const z=innerWidth<500?1:Math.min(1,(innerHeight-(innerWidth<700?80:26))/844);ph.style.zoom=z;W=ph.clientWidth;Hh=ph.clientHeight;gc.width=W*scale;gc.height=Hh*scale;fx.width=W*2;fx.height=Hh*2;VH=390*Hh/W;S.foc=790*clamp(VH/844,.74,1);X.setTransform(2*W/390,0,0,2*W/390,0,0)}
+function proj(p,V=VH){const y=S.yaw,sy=Math.sin(y),cy=Math.cos(y),sp=Math.sin(.70),cp=Math.cos(.70),q=[p[0],p[1]-S.tgt,p[2]];
+ const rx=q[0]*cy-q[2]*sy,f=-sy*cp*q[0]-sp*q[1]-cy*cp*q[2]+(S.dist||7),u=-sy*sp*q[0]+cp*q[1]-cy*sp*q[2];return[195+rx/f*S.foc,V*S.cen-u/f*S.foc]}
+/* ---- движение ---- */
+const tw=[];const E={io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out:t=>1-Math.pow(1-t,4),in:t=>t*t*t,back:t=>1+2.4*Math.pow(t-1,3)+1.4*Math.pow(t-1,2),lin:t=>t};
+function to(o,k,v,ms,e='io',dl=0,cb){for(let i=tw.length;i--;)if(tw[i].o===o&&tw[i].k===k)tw.splice(i,1);tw.push({o,k,v,ms,e:E[e],t:-dl,cb,s:null})}
+let gen=0;const wait=ms=>new Promise(r=>setTimeout(r,ms)),vib=v=>navigator.vibrate&&navigator.vibrate(v);
+const HOVER=.36,topOf=n=>n*S.pitch;let sway=0,drag=0,dv=0,cutting=false,cutT=0,sweep=false,baseA=1;
+const K=()=>RR.k;
+function setup(){gen++;sweep=cutting=false;tw.length=0;dust=[];Object.assign(S,{run:0,fin:0,bl:0,cut:K()==1?-2:K()==2?0:2,br:1,hot:0,by:0,ink:1,flash:0,ay:0,multi:0,bob:0,sp:0,cen:.441,B:[0,0,0,0]});S.B2[2]=0;
+ if(K()==3)return;
+ const n=O.v;S.pitch=Math.min(K()==1?.35:.27,1.25/n);S.th=S.pitch*(K()==1?.80:.74);S.N=n-done-1;baseA=topOf(S.N)+HOVER;S.A=[0,baseA,0,0];S.A2=[0,S.cut,1];face(RR==ROLES.saw?String(O.n-done):RR.face(O));cam()}
+function cam(ms=0){const y=Math.max(.42,(topOf(S.N)+HOVER)*.62);ms?to(S,'tgt',y,ms):S.tgt=y}
+function tool(){cutting=true;cutT=0;S.bz=1.75;if(K()==0){S.A2[1]=2;to(S,'bl',1,350,'out')}}
+const HX=i=>.72+(i/5|0)*.34,HZ=i=>(i%5-2)*.3;
+function toolStep(dt){cutT+=dt;const t=cutT;
+ if(K()==0){const z=t<4.2?1.45-2.25*E.io(t/4.2):-.8+.8*(1-Math.cos((t-4.2)*.75));S.bz=z;S.A2[1]=Math.min(S.A2[1],Math.max(-.95,z-.02));return}
+ const spinAt=(a,b,x)=>clamp((x-a)/(b-a),0,1),h0=S.A[1];
+ if(K()==1){const p=t%6.4;S.bx=-1.5+2.78*spinAt(.35,4.5,p);S.bl=p<4.5?E.out(spinAt(0,.35,p)):1-E.in(spinAt(4.5,4.85,p));const e=E.io(spinAt(4.85,6.3,p));S.ay=e*6.2832;S.A2[1]=e>=.5?-2:p<4.5?S.bx:2;S.A[1]=baseA+Math.sin(e*3.1416)*.16}
+ else{const st=.62,p=t%(10*st+2.1),i=Math.min(9,p/st|0),q=p<10*st?p/st-i:1,dn=E.io(spinAt(.26,.52,q))-E.io(spinAt(.68,.98,q)),e=E.io(spinAt(10*st+.35,10*st+1.7,p));
+  const j=Math.max(0,i-1),m=E.io(spinAt(0,.26,q));S.hx=HX(j)+(HX(i)-HX(j))*m;S.hz=HZ(j)+(HZ(i)-HZ(j))*m;S.dn=dn;S.bl=p<10*st?Math.min(1,t/.3):1-E.in(spinAt(10*st,10*st+.3,p));
+  S.A2[1]=e>=.5?0:p>=10*st?10:i+(q>.5?1:0);S.A[3]=-e*6.2832;S.A[1]=baseA+Math.sin(e*3.1416)*1.0}}
+function place(){ // где инструмент и где горит
+ const top=S.A[1]+S.th/2,k=K();
+ if(k==0){S.TP=[.56,top+.33+S.by+(1-S.bl)*1.3,S.bz];S.BP=[.56,top,S.bz];S.BP2=[.56,top-S.th*1.6,S.bz];S.GA=[.56,top+.01,.82];S.GB=[.56,top+.01,S.A2[1]]}
+ else if(k==1){const y=S.A[1]+S.by;S.TP=[S.bx,y+(1-S.bl)*1.5,.82];S.BP=[S.bx,y,.86];S.BP2=[S.bx,y-S.th,1.0];S.GA=[S.bx,y,.84];S.GB=[Math.max(-1.25,S.bx-.35),y,.84]}
+ else if(k==2){const y=top+(S.multi?S.by:.16-.34*(S.dn||0));S.TP=[S.hx,y+(1-S.bl)*1.3,S.hz];S.BP=[S.hx,S.multi?top:top+.01,S.hz];S.BP2=[S.hx,top-S.th*1.5,S.hz];S.GA=S.GB=S.BP}
+ else{S.BP=[1.75,.45,0];S.BP2=[1.7,.3,0];S.TP=[0,0,0]}}
+async function begin(){const me=++gen;mode='run';jobT0=performance.now();ui();to(S,'run',1,900);to(S,'ink',0,260,'lin',0,()=>to(S,'ink',1,700,'out'));vib(30);await wait(450);if(me==gen)tool()}
+async function one(){ // только пильщик: один лист
+ const me=++gen,n=O.n;last={done,day};done++;day++;vib([40,40,60]);cutting=false;S.A2[1]=-1;to(S,'bl',0,260,'in');S.flash=1;to(S,'flash',0,700,'out');burst(26);
+ S.B=[...S.A];S.B2=[.004,-1,1];S.A2[2]=0;to(S.B2,'0',.17,380,'back');to(S.B,'1',S.A[1]+.35,520,'out');to(S.B,'0',5.4,760,'in',300);to(S.B,'3',-.38,760,'in',300,()=>S.B2[2]=0);
+ ui();undo(`${done} ${pl(done,'лист готов','листа готово','листов готово')}`);const y=topOf(S.N);S.N--;S.A=[0,y-S.pitch+S.th/2,0,0];S.A2=[0,2,1];S.ink=0;face(String(n-done));to(S.A,'1',topOf(S.N)+HOVER,650,'back',380);to(S,'ink',1,600,'out',700);cam(900);await wait(1050);if(me==gen)tool()}
+async function all(){ // вся работа одним нажатием
+ const me=++gen,kd=K(),n=O.v,k=n-done,P0=S.pitch,ok=()=>me==gen,FULL=kd==0?-1:kd==1?5:10;last={done,day};day+=RR==ROLES.saw?O.n-done:O.q;done=n;mode='end';ui();undo(RR.ok(O),8000);vib([30,30,30,30,200]);
+ cutting=false;tw.length=0;S.run=1;S.flash=0;S.B2[2]=0;S.A[3]=S.A[0]=S.ay=0;S.N=k-1;to(S,'ink',0,150,'lin');to(S,'bl',0,170,'in');to(S.A,'1',topOf(k-1)+S.th/2,240,'in');
+ await wait(250);if(!ok())return;
+ S.N=k;S.A2[2]=0;S.cut=S.A2[1]=kd==0?2:kd==1?-2:0;S.flash=.4;to(S,'flash',0,200,'out');ring(topOf(k-1));
+ const h=k*P0;S.hot=1.5;to(S,'bl',1,120,'out');sweep=true;
+ if(kd==0){S.bz=2.3;S.br=Math.max(1,(h*.5+.62)/.62);S.by=-h*.5+.02;to(S,'bz',-2.1,720,'io',60)}
+ if(kd==1){S.bx=-1.9;S.br=h/S.th*1.02;S.by=h/2-S.A[1];S.by=h/2-(topOf(k-1)+S.th/2);to(S,'bx',3.2,900,'io',60)}
+ if(kd==2){S.multi=1;S.hx=.72;S.hz=0;S.by=.35;to(S,'by',-h-.02,420,'in',120);0}
+ await wait(kd==2?560:800);if(!ok())return;
+ if(kd==2){S.cut=10;S.flash=1;to(S,'by',1.2,420,'out');burst(60,h);await wait(260);if(!ok())return}
+ sweep=false;S.cut=S.A2[1]=FULL;to(S,'bl',0,kd==0?1:240,'in');if(kd==0){S.bl=0;S.br=1;S.by=0}S.flash=1.3;to(S,'flash',0,800,'out');to(S,'run',0,650,'out');to(S,'fin',1,650,'out');
+ const wide=P0+Math.min(.28,.95/k);to(S,'pitch',wide,520,'back');to(S,'tgt',Math.max(.42,k*wide*.5),520,'out');for(let i=0;i<k;i++)burst(60/k|0,i*wide+.1);
+ await wait(760);if(!ok())return;
+ S.multi=0;S.br=1;S.by=0;S.bl=0;to(S,'pitch',P0,260,'in');to(S,'tgt',Math.max(.42,(n*P0+.1)*.55),420);await wait(270);if(!ok())return;
+ S.pitch=P0;S.flash=.7;to(S,'flash',0,500,'out');ring(.02);ring(topOf(k)-.1);to(S,'hot',0,700,'lin');
+ for(let i=k;i<n;i++){S.A=[0,topOf(i)+2.4,0,.1];S.A2=[0,FULL,1];S.ink=0;to(S.A,'1',topOf(i)+S.th/2,170,'in');to(S.A,'3',0,170,'in');await wait(180);if(!ok())return;S.N=i+1;S.A2[2]=0;S.flash=.4;to(S,'flash',0,240,'out');ring(topOf(i))}
+ S.N=n-1;S.A=[0,topOf(n-1)+S.th/2,0,0];S.A2=[0,FULL,1];S.ink=0;face('ok');to(S,'ink',1,450,'out');confetti(190)}
+function goTo(){oi=(oi+1)%RR.ord.length;O=RR.ord[oi];done=0;mode='idle';last=null;hideUndo();setup();S.fin=1;to(S,'fin',0,700);S.A[1]=baseA+2.4;to(S.A,'1',baseA,750,'back');ui()}
+function revert(){if(!last)return;if(K()==3)return D.revert();({done,day}=last);last=null;mode='run';hideUndo();const y=S.yaw;setup();S.run=1;S.yaw=y;ui();tool()}
+/* ---- водитель ---- */
+const D={stops:[{k:'Забрать',b:'Забрал',h:'Ряд 5, «Плиты»',a:'Рынок, ряд 5',n:14,v:4,m:'Кухни Арча, Дуб Вотан, 4 листа',m2:'Шкафы Тест, Белый глянец, 10 листов',ok:'Материал в машине'},
+ {k:'Забрать',b:'Забрал',h:'Склад ДСП',a:'ул. Складская, 3',n:8,v:3,m:'Студия Образец, Графит, 8 листов',ok:'Материал в машине'},
+ {k:'Отвезти клиенту',b:'Доставлено',h:'Образцовая, 12',a:'Руслан, заказ 109',n:0,v:0,t:'Заказ 109',m:'Отдайте обрезки: 2 куска белого',ok:'Заказ 109 доставлен',cl:1}],
+ i:0,van:0,vv:0,prev:null,
+ start(){this.i=0;this.van=this.vv=0;S.pitch=.085;S.th=.07;S.N=0;S.A2=[0,2,0];S.tgt=.62;S.run=.7;S.bl=1;S.sp=3.2;mode='run'},
+ save(){last=1;this.prev={i:this.i,van:this.van,vv:this.vv}},
+ revert(){gen++;tw.length=0;Object.assign(this,this.prev);last=null;S.N=this.vv;S.A2[2]=0;S.fin=0;S.run=.7;S.bl=1;S.sp=3.2;S.flash=0;mode='run';hideUndo();ui()},
+ async act(){const s=this.stops[this.i];if(!s)return this.van?this.bring():0;const me=++gen;this.save();vib([40,40,60]);
+  to(S,'sp',0,500,'out');to(S,'run',0,600);to(S,'bl',0,300,'in');this.i++;this.van+=s.n;const v0=this.vv;this.vv+=s.v;undo(s.ok,8000);await wait(480);if(me!=gen)return;
+  if(s.v)for(let i=0;i<s.v;i++){await this.drop(v0+i);if(me!=gen)return}else{S.flash=.8;to(S,'flash',0,600,'out');confetti(90,.8);await wait(700);if(me!=gen)return}
+  await wait(250);if(me!=gen)return;this.stops[this.i]||this.van?this.roll():this.finish();ui()},
+ roll(){to(S,'run',.7,800);to(S,'bl',1,500,'out',200);to(S,'sp',3.2,1400,'in')},
+ async drop(i){const y=.47+i*S.pitch+S.th/2;S.A=[-.46,y+2.2,0,.12];S.A2=[0,2,1];to(S.A,'1',y,230,'in');to(S.A,'3',0,230,'in');await wait(235);S.N=i+1;S.A2[2]=0;S.flash=.35;to(S,'flash',0,220,'out');S.bob=-.035;to(S,'bob',0,260,'back');for(let k=0;k<8;k++)chip([-.46+rn(-.8,.8),y,.5],[rn(-.6,.6),rn(.3,1.2),rn(.3,1.2)],.5,0,1);vib(18)},
+ async bring(){const me=++gen;this.save();vib([40,40,60]);to(S,'sp',0,500,'out');to(S,'run',0,600);to(S,'bl',0,300,'in');undo('Материал в цехе',8000);this.van=0;const v=this.vv;this.vv=0;await wait(480);
+  for(let i=v-1;i>=0;i--){if(me!=gen)return;S.N=i;const y=.47+i*S.pitch+S.th/2;S.A=[-.46,y,0,0];S.A2=[0,2,1];to(S.A,'1',y+3.2,300,'in');to(S.A,'3',-.3,300,'in');S.bob=.02;to(S,'bob',0,200,'back');await wait(190)}
+  await wait(140);if(me!=gen)return;S.A2[2]=0;this.stops[this.i]?this.roll():this.finish();ui()},
+ finish(){mode='end';to(S,'fin',1,800,'out');confetti(180,1);ui()},
+ ui(){const s=this.stops[this.i],end=mode=='end',rest=this.stops.length-this.i;$('day').textContent=rest>1?`Ещё ${rest-1} ${pl(rest-1,'адрес','адреса','адресов')}`:'';
+  $('cl').textContent=end?'На сегодня всё':s?s.h:'В цех';$('due').textContent=end?'Новая задача сама появится здесь':s?`${s.k}: ${s.a}`:'Отвезти материал';
+  $('t').textContent=end?'Все адреса закрыты':s?s.t||LS(s.n):LS(this.van);$('r').textContent='';$('m').textContent=end?'':s?s.m:'Всё в машине';$('m2').textContent=s&&s.m2&&!end?s.m2:'';
+  $('go').innerHTML=end?'Показать сначала':CK+(s?s.b:'Привёз<br>в цех').replace(/^(.*)$/,'<span>$1</span>');
+  $('bad').innerHTML=IC.pin+'Карта';$('bad').style.display=end||!s?'none':'';const w=!end&&s;
+  $('map').textContent=w?'Звонок':'';$('map').className='map'+(w?(this.van||s.cl?' half2':''):' none');$('map').hidden=!w;
+  const o=w&&(this.van||s.cl);$('one').hidden=!o;$('one').textContent=s&&s.cl?'Написать «Уже еду»':'Привёз в цех '+LS(this.van)}};
+/* ---- опилки ---- */
+let dust=[];
+function chip(p,v,l,big,col){dust.push({p,v,l,L:l,b:big,c:col,r:Math.random()*6,w:(Math.random()-.5)*14})}
+function burst(n,y=S.A[1]+.1){for(let i=0;i<n;i++){const p=K()==1?[rn(-1.2,1.2),y,.86]:K()==2?[HX(i%10),y,HZ(i%10)]:[.56,y,rn(-.8,.8)];chip(p,[rn(-1.6,1.6),rn(.8,3),rn(-.6,.6)],rn(.5,1),0,0)}}
+function ring(y){for(let i=0;i<14;i++){const a=Math.random()*6.28;chip([Math.cos(a)*1.3,y+.05,Math.sin(a)*.9],[Math.cos(a)*1.4,rn(.2,.9),Math.sin(a)*1.4],.55,0,1)}}
+function confetti(n,y=topOf(O.v)+.1){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=rn(.4,2.3);chip([rn(-.9,.9),y,rn(-.6,.6)],[Math.cos(a)*s,rn(2.6,6),Math.sin(a)*s],rn(1.8,3),1,i%4)}}
+const PAL=['#fff3e6','#ffc896','#7a2504','#ff8a3c'];
+function particles(dt){X.clearRect(0,0,390,VH);const k=K(),b=S.BP;
+ if(cutting&&S.bl>.5){if(k==0&&S.bz<.85&&S.bz>-.9)for(let i=0;i<4;i++)chip([.56+rn(-.02,.02),b[1]+.02,b[2]+.12],[rn(-.55,.55),rn(.7,2.7),rn(.5,2.6)],rn(.35,.95),0,0);
+  if(k==1&&S.bx>-1.2&&S.bx<1.25)for(let i=0;i<2;i++)chip([b[0],b[1]+rn(-.14,.14),b[2]+.02],[rn(-1.9,-.2),rn(-.2,1.7),rn(.2,1.3)],rn(.25,.6),0,0);
+  if(k==2&&S.dn>.45)for(let i=0;i<5;i++){const a=rn(0,6.28),v=rn(.4,1.5);chip([b[0],b[1]+.03,b[2]],[Math.cos(a)*v,rn(.9,2.8),Math.sin(a)*v],rn(.35,.85),0,0)}}
+ if(sweep){if(k==0){S.cut=S.A2[1]=Math.min(S.cut,Math.max(-.95,S.bz-.05));if(S.bz<1.2&&S.bz>-1)for(let i=0;i<16;i++)chip([.56,rn(0,topOf(S.N)),S.bz+.3],[rn(-1.4,1.4),rn(.6,3.4),rn(1,4)],rn(.4,1),0,0)}
+  if(k==1){S.cut=S.A2[1]=S.bx;if(S.bx>-1.25&&S.bx<1.25)for(let i=0;i<12;i++)chip([S.bx,rn(0,topOf(S.N)),.86],[rn(-3,-.4),rn(.2,2.6),rn(.4,2.6)],rn(.3,.8),0,0)}
+  if(k==2&&S.by<0)for(let i=0;i<20;i++){const j=i%10;chip([HX(j),topOf(S.N)+.03,HZ(j)],[rn(-1.5,1.5),rn(1,3.6),rn(-1.5,1.5)],rn(.4,1),0,0)}}
+ X.lineCap='round';
+ for(const d of dust){d.l-=dt;d.v[1]-=(d.b?5.2:6.5)*dt;if(d.b){const k=Math.exp(-dt*1.1);d.v[0]*=k;d.v[2]*=k;if(d.v[1]<-1.5)d.v[1]=-1.5}
+  for(let i=0;i<3;i++)d.p[i]+=d.v[i]*dt;if(d.p[1]<.01){d.p[1]=.01;d.v[1]*=-.28;d.v[0]*=.6;d.v[2]*=.6}
+  const q=clamp(d.l/d.L*1.6,0,1),b=proj([d.p[0]-d.v[0]*.022,d.p[1]-d.v[1]*.022,d.p[2]-d.v[2]*.022]),e=proj(d.p);
+  if(d.b){d.r+=d.w*dt;X.save();X.globalAlpha=q*clamp((e[1]-118)/50,0,1);X.translate(e[0],e[1]);X.rotate(d.r);X.scale(1,Math.abs(Math.cos(d.r*1.3))*.9+.1);X.fillStyle=PAL[d.c];X.fillRect(-5,-3.5,10,7);X.restore()}
+  else{X.globalAlpha=q;X.strokeStyle=d.c?'#ffd9b5':q>.7?'#fff0cf':q>.35?'#ffb057':'#e0601c';X.lineWidth=q*2.1+.5;X.beginPath();X.moveTo(b[0],b[1]);X.lineTo(e[0]+.1,e[1]+.1);X.stroke()}}
+ X.globalAlpha=1;dust=dust.filter(d=>d.l>0)}
+/* ---- кадр ---- */
+let pt=0,slow=.016,cnt=0;
+function frame(now){requestAnimationFrame(frame);const raw=(now-pt)/1000||.016,dt=Math.min(.05,raw);pt=now;if(RR.office){SHOP.frame(now);return}
+ for(let i=tw.length;i--;){const a=tw[i];if(!a)continue;a.t+=dt*1000;if(a.t<0)continue;if(a.s===null)a.s=+a.o[a.k]||0;const q=Math.min(1,a.t/a.ms);a.o[a.k]=a.s+(a.v-a.s)*a.e(q);if(q>=1){const j=tw.indexOf(a);if(j>=0)tw.splice(j,1);a.cb&&a.cb()}}
+ if(cutting)toolStep(dt);
+ if(!held){drag*=Math.exp(-dt*1.6);drag+=dv*dt;dv*=Math.exp(-dt*3)}
+ sway+=dt;S.yaw=.47+drag+Math.sin(sway*.45)*.07;S.rd+=S.sp*dt;if(K()==3&&S.sp>.5)S.bob=Math.sin(now*.011)*.008+Math.sin(now*.0043)*.008;
+ if(mode=='idle'&&!tw.some(a=>a.o===S.A))S.A[1]=baseA+Math.sin(sway*1.5)*.028;
+ place();draw(now/1000);particles(dt);clock();
+ if(cnt++>20){slow=slow*.93+Math.min(raw,.05)*.07;if(slow>.024&&scale>.8){scale*=.82;slow=.012;cnt=0;size()}}}
+function draw(t){if(!g)return;use(K());paint(t)}
+function paint(t){g.viewport(0,0,gc.width,gc.height);const f=(n,v)=>U[n]&&g.uniform1f(U[n],v),v=(n,a)=>U[n]&&g.uniform3fv(U[n],a);g.uniform2f(U.R,gc.width,gc.height);
+ f('T',t%1000);for(const n of'run fin yaw tgt N pitch th bl ink flash foc br ay multi bob rd cen'.split(' '))f(n,S[n]);f('stackCut',S.cut);f('sHot',S.hot);
+ for(const n of['TP','BP','BP2','GA','GB'])v(n,S[n]);for(const n of['A','B'])U[n]&&g.uniform4fv(U[n],S[n]);for(const n of['A2','B2'])U[n]&&g.uniform4f(U[n],...S[n],0);for(const n of['PN','PR'])U[n]&&g.uniform1fv(U[n],S[n]);g.drawArrays(g.TRIANGLES,0,3)}
+let held=false,px=0;gc.onpointerdown=e=>{held=true;px=e.clientX;dv=0;gc.setPointerCapture(e.pointerId)};gc.onpointermove=e=>{if(!held)return;const d=(e.clientX-px)*-.008;px=e.clientX;drag+=d;dv=d*30};gc.onpointerup=gc.onpointercancel=()=>held=false;
+/* ---- интерфейс ---- */
+const sv=(d,w=2.6)=>`<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC={user:sv('<circle cx="17" cy="11" r="6"/><path d="M6 29c1-7 5-10 11-10s10 3 11 10"/>'),warn:sv('<path d="M17 5 31 29H3Z"/><path d="M17 14v7M17 25.2v.1"/>',3),pin:sv('<path d="M17 31C10 23 7 18.500 7 14a10 10 0 0 1 20 0c0 4.500-3 9-10 17Z"/><circle cx="17" cy="14" r="3.500"/>',3),find:sv('<circle cx="15" cy="15" r="9"/><path d="m22 22 8 8"/>'),scan:sv('<path d="M5 12V5h7M22 5h7v7M29 22v7h-7M12 29H5v-7M9 17h16"/>'),list:sv('<path d="M5 9h24M5 17h24M5 25h15"/>'),cut:sv('<circle cx="17" cy="17" r="11"/><circle cx="17" cy="17" r="3"/><path d="M17 6v4M28 17h-4M17 28v-4M6 17h4"/>'),more:sv('<path d="M8 17h.1M17 17h.1M26 17h.1"/>',5),board:sv('<path d="M5 28V17h7v11M13.500 28V6h7v22M22 28V13h7v15"/>'),flow:sv('<circle cx="7" cy="17" r="3"/><circle cx="27" cy="17" r="3"/><path d="M10 17h14M19 12l5 5-5 5"/>'),truck:sv('<path d="M3 8h17v16H3zM20 14h6l5 5v5H20"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/>'),plus:sv('<path d="M17 6v22M6 17h22"/>',4)};
+const CK='<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l8 8L29 9"/></svg>';
+const fmt=ms=>{const s=Math.max(0,ms/1000|0);return(s/60|0)+':'+String(s%60).padStart(2,'0')};
+function clock(){if(K()==3)return;const s=mode=='run'?fmt(performance.now()-jobT0):'';if(s!=$('r').textContent)$('r').textContent=s}
+function fit(e,z){e.style.fontSize='';let f=z;while(e.scrollWidth>e.clientWidth&&f>20)e.style.fontSize=--f+'px'}
+function ui(){ph.className='ph '+(RR.office?'office':mode);if(RR.office)return;$('who').textContent=RR.who;$('hs').innerHTML=IC.scan;$('hs').style.display=K()==3?'none':'';$('hu').innerHTML=IC.user;$('one').className='map one';
+ if(K()==3){D.ui();$('one').className='map wide'}
+ else{$('cl').textContent=O.c;$('due').textContent=O.d;$('day').innerHTML='За день <b>'+num(day)+RR.u+'</b>';const saw=RR==ROLES.saw,left=O.n-done;
+  $('t').textContent=mode=='end'?RR.end:saw&&done?`Осталось ${left}`:RR.title(O);$('m').textContent=mode=='end'?`${RR.res(O)} за ${Math.max(1,Math.round((performance.now()-jobT0)/60000))} мин`:O.m;$('m2').textContent=mode!='end'&&O.m2||'';
+  $('go').innerHTML=mode=='idle'?'Начал':mode=='run'?CK+`<span>${RR.go(O)}</span>`:'Следующий заказ';$('bad').innerHTML=IC.warn+'Проблема';$('bad').style.display='';
+  const o=saw&&mode=='run'&&left>1;$('one').hidden=!o;$('one').textContent='Готов только 1 лист';$('map').hidden=false;$('map').textContent=o?RR.map:RR.map+', если есть вопрос';$('map').className='map'+(o?' half':'')}
+ fit($('cl'),46);const l=$('t').parentElement;l.style.fontSize='';let z=40;while(l.scrollWidth>l.clientWidth&&z>24)l.style.fontSize=--z+'px'}
+let ut;function hideUndo(){$('un').classList.remove('on')}
+function undo(s,ms=5000,can=true){$('ut').textContent=s;$('ub').style.display=can?'':'none';$('un').classList.add('on');clearTimeout(ut);ut=setTimeout(hideUndo,ms)}
+const note=s=>{last=null;undo(s,3200,false)};
+let lock=0;$('go').onclick=()=>{const n=performance.now();if(n<lock)return;if(K()==3){lock=n+2200;if(mode=='end'){setup();D.start();ui()}else{const z=D.stops[D.i];if(z&&z.cl){lock=0;sheet('<h2>Заказ 109 у клиента?</h2><p>Можно записать, кто забрал, и снять фото. Это по желанию.</p><button class="cl" id="dl">Доставлено</button>');$('dl').onclick=()=>{$('ov').classList.remove('on');lock=performance.now()+2200;D.act()}}else D.act()}return}lock=n+(mode=='run'?2500:1200);mode=='idle'?begin():mode=='run'?all():goTo()};
+$('one').onclick=()=>{const n=performance.now();if(n<lock)return;if(K()==3){const s=D.stops[D.i];if(s&&s.cl)return note('Откроется WhatsApp клиента');lock=n+2200;return D.bring()}if(mode!='run')return;lock=n+1300;one()};
+$('ub').onclick=()=>{lock=performance.now()+800;revert()};
+function sheet(h){$('sh').innerHTML=h;$('ov').classList.add('on');$('sh').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ov').classList.remove('on');b.dataset.p&&note(b.dataset.p)})}
+$('ov').onclick=e=>{if(e.target===$('ov'))$('ov').classList.remove('on')};const CL='<button class="cl">Закрыть</button>';
+$('bad').onclick=()=>K()==3?note('Откроется карта телефона'):trouble();
+function trouble(){sheet('<h2>Что случилось?</h2><p>'+O.m+', '+O.c+'</p><div class="rs">'+['Брак','Не хватает материала','Другое'].map(t=>'<button data-k>'+t+'</button>').join('')+'</div><div class="gr ph2"><button data-k>Снять</button><button data-k>Из галереи</button></div><button class="cl" id="snd" disabled data-p="Проблему и фото сразу увидят в офисе.">Выберите причину</button>');
+ $('sh').querySelectorAll('.rs button').forEach(b=>b.onclick=()=>{$('sh').querySelectorAll('.rs button').forEach(x=>x.classList.toggle('on',x===b));$('snd').disabled=false;$('snd').textContent='Сообщить о проблеме'});$('sh').querySelectorAll('.ph2 button').forEach(b=>b.onclick=()=>{b.textContent='Откроется на телефоне'})}
+const PARTS=[['Боковина','720×560','2 длинные','6 отв.'],['Полка','564×540','1 длинная','4 отв.'],['Фасад','716×396','вся','2 чашки'],['Крышка','600×560','1 длинная','8 отв.']];
+$('map').onclick=()=>{if(K()==3)return note('Откроется звонок');
+ if(RR.list!='cut')return sheet(`<h2>Детали, ${O.c}</h2><p>${O.m}</p>${PARTS.map(p=>`<div class="part"><b>${p[0]}</b><span>${p[1]}</span><span>${'кромка: '+p[2]}</span></div>`).join('')}${CL}`);
+ const R=[[0,0,120,72,'720×560'],[120,0,120,72,'720×560'],[240,0,100,72,'600×560'],[0,72,150,60,'900×450'],[150,72,150,60,'900×450'],[0,132,100,82,'600×640'],[100,132,100,82,'600×640'],[200,132,100,82,'600×640']];
+ sheet(`<h2>Крой, лист 1 из ${O.n}</h2><p>${O.m}</p><svg class="plan" viewBox="0 0 358 226"><rect x="1" y="1" width="356" height="222" rx="8" fill="#e9b691"/><g transform="translate(5 5)">${R.map(d=>`<rect x="${d[0]+1.5}" y="${d[1]+1.5}" width="${d[2]-3}" height="${d[3]-3}" rx="4" fill="#fffaf4"/><text x="${d[0]+d[2]/2}" y="${d[1]+d[3]/2+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#3a1203">${d[4]}</text>`).join('')}</g></svg>${CL}`)};
+/* ---- офис ---- */
+const pile=(n,bad)=>{const k=clamp(Math.ceil(n/2),2,5),c=bad?['#ff8a70','#a51d0c','#c93a22']:['#fffaf4','#b8572a','#e0905f'];let s='';for(let i=0;i<k;i++){const y=39-i*5;s+=`<path d="M3 ${y-8}v3.600l22 11 22-11v-3.600l-22 11z" fill="${c[1]}"/><path d="M25 ${y+3}v3.600l22-11v-3.600z" fill="${c[2]}"/>`;if(i==k-1)s+=`<path d="M25 ${y-19} 47 ${y-8} 25 ${y+3} 3 ${y-8}z" fill="${c[0]}" stroke="${c[2]}" stroke-width=".8"/>`}return`<div class="pl"><svg viewBox="0 0 50 50">${s}</svg><i style="top:${39-(k-1)*5-18}px">${n}</i></div>`};
+const rowH=(n,c,sm,btn='',bad)=>`<div class="rw">${pile(n,bad)}<div class="tx"><b>${c}</b><small>${sm}</small></div>${btn}</div>`;
+const bt=(t,msg,cls='')=>`<button class="bt ${cls}" data-do="${msg||''}">${t}</button>`;
+const problem=()=>`<div class="card k" data-pr><h2>Кромка: брак</h2><p>Айбек, прихожая, 115. МДФ Акрил белый, 3 листа</p><p>«Скол на фасаде, нужен новый лист»</p><div class="bb">${bt('Фото','@Откроется фото из цеха')}${bt('Решено','Проблема закрыта','m')}</div></div>`;
+const nav=(t,on,add)=>{$('nav').innerHTML=t.map((x,i)=>`<button class="${i==on?'on':''}">${IC[x[1]]}${x[0]}</button>`).join('')+(add?`<button class="add" aria-label="Новый заказ">${IC.plus}</button>`:'');$('nav').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>i==on?$('scr').scrollTo({top:0,behavior:'smooth'}):b.className=='add'?sheet('<h2>Новый заказ</h2><div class="gr g1">'+[['Накладная 1С','Дальше выберете файл .xls или .xlsx'],['Раскрой из Базиса','Дальше выберете файлы .xml и .xbir'],['Заполнить вручную','Дальше откроется форма заказа']].map(x=>`<button data-p="${x[1]}">${x[0]}</button>`).join('')+'</div>'+CL):note('Здесь показан только главный экран'))};
+const head=(t,bs)=>`<div class="top"><h1>${t}</h1><div class="bs">${bs.map(b=>`<button class="ib" data-do="@${b[1]}" aria-label="${b[1]}">${IC[b[0]]}</button>`).join('')}</div></div>`;
+const track=(s,bad)=>'<div class="tk">'+[0,1,2,3,4].map(i=>(i?`<u class="${i<=s?'d':''}"></u>`:'')+`<i class="${i==s?(bad?'b':'n'):i<s?'d':''}"></i>`).join('')+`<em class="${bad?'red':''}">${['ждёт лист','распил','кромка','присадка','готов'][s]}</em></div>`;
+let mtab=0;const OUT=new Set(),PB=()=>OUT.has('pr')?'':problem();
+const OFF={
+ man(){
+  const TD=[['Привезли материал','Мебель «Пример»',10,'121, срок завтра','Принять','@Откроется приёмка'],['Готов, клиент не знает','Гульнара',5,'112, срок сегодня','Написать','@Откроется WhatsApp с готовым текстом'],['Ждёт выдачи','Данияр',7,'113, срок вчера','Выдать','Заказ 113 выдан'],['Закупка ждёт оплаты в 1С','Студия Лофт',6,'122, срок завтра','Оплачено','Водитель увидит задачу «Закупить»']].filter(r=>!OUT.has(r[1])),li=[()=>(PB()+(TD.length?'<div class="card">'+TD.map(r=>`<div class="grp" data-c="${r[1]}">${rowH(r[2],`<em>${r[0]}</em>${r[1]}`,r[3],bt(r[4],r[5]))}</div>`).join('')+'</div>':''))||'<div class="card" style="padding:28px 20px"><h2>Всё сделано</h2><p>Когда по заказу понадобитесь вы, он появится здесь.</p></div>',
+   ()=>`<div class="card">${rowH(10,'Мебель «Пример»','121, привезли, надо принять')+rowH(6,'Студия Лофт','122, ждёт оплаты')}</div>`,
+   ()=>`<div class="card">${rowH(3,'Айбек, прихожая','<span class="red">115, проблема на кромке</span>','',1)+rowH(6,'Дом и Шкаф','116, распил, 3-й в очереди')+rowH(4,'Кухни Арча','118, распил, работает Нурлан')+rowH(9,'Шкафы Тест','119, распил, 2-й в очереди')+rowH(5,'Студия Образец','117, присадка, работает Тимур')}</div>`,
+   ()=>`<div class="card">${rowH(5,'Гульнара','112, клиент не знает')+(OUT.has('Данияр')?'':rowH(7,'Данияр','113, ждёт выдачи'))}</div>`];
+  const T=[['Сейчас',TD.length+(OUT.has('pr')?0:1)],['Ждут лист',2],['В цеху',5],['Готовы',OUT.has('Данияр')?1:2]];$('scr').innerHTML=head('Заказы',[['scan','Откроется камера: найти по листу заказа']])+`<div class="srch">${IC.find}Клиент, телефон, номер</div><div class="tabs">${T.map((t,i)=>`<button class="${i==mtab?'on':''}" data-t="${i}"><b>${t[1]}</b>${t[0]}</button>`).join('')}</div>`+li[mtab]();
+  $('scr').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{mtab=+b.dataset.t;OFF.man();wire()});nav([['Заказы','list'],['Цех','cut'],['Ещё','more']],0,1)},
+ tech(){const R=[[3,'Айбек, прихожая','115, проблема, просрочен на 1 день',2,1],[6,'Дом и Шкаф','116, стоит 2 дня',1,1],[4,'Кухни Арча','118, срочно, срок сегодня',1],[9,'Шкафы Тест','119, срок завтра',1],[5,'Студия Образец','117, срок завтра',3],[10,'Мебель «Пример»','121, привезли листы',0],[6,'Студия Лофт','122, срок завтра',0]];
+  $('scr').innerHTML=head('Процесс',[['cut','Откроются очереди участков'],['scan','Откроется камера: найти по листу заказа']])+
+  `<div class="card" data-pr style="padding:16px"><div style="display:flex;gap:16px;align-items:center"><b style="font-size:72px;letter-spacing:-.06em;line-height:.9">10</b><div><h2>Привезли листы</h2><p>Мебель «Пример», 121<br>ЛДСП Дуб Вотан, 18 мм</p></div></div><div class="bb">${bt('Не хватает','@Откроется приёмка: сколько не хватает')}${bt('Принять 10 листов','Мебель «Пример»: 10 листов на месте, заказ в очереди распила','m w')}</div></div>`+PB()+
+  `<div class="card"><div class="rw" style="padding-bottom:4px"><h2 style="flex:1"><span class="red">Стоят 2</span> из 7</h2></div>${R.map((r,i)=>`<div class="xp${i?'':' o'}"><div class="rw"><div class="tx"><b>${r[1]}</b><small class="${r[4]?'red':/срочно/.test(r[2])?'org':''}">${r[2]}</small></div>${track(r[3],r[4])}</div><div class="ex"><div><div class="bb">${bt('Первым',r[1]+' теперь первый')}${bt('Срочно',r[1]+': срочный везде')}${bt('Срок','@Откроется календарь')}</div><button class="ln" data-do="@Откроется заказ">Открыть заказ</button></div></div></div>`).join('')}</div>`;
+  $('scr').querySelectorAll('.xp>.rw').forEach(r=>r.onclick=()=>{const p=r.parentElement,o=p.classList.contains('o');$('scr').querySelectorAll('.xp').forEach(x=>x.classList.remove('o'));p.classList.toggle('o',!o)});nav([['Процесс','flow'],['Приёмка','truck'],['Заказы','list'],['Ещё','more']],0)},
+ dir(){const L=[[[10,'Мебель «Пример»','121, привезли листы'],[6,'Студия Лофт','122, ждёт оплаты']],[[4,'Кухни Арча','118, срочно, срок сегодня'],[9,'Шкафы Тест','119, срок завтра'],[6,'Дом и Шкаф','116, стоит 2 дня']],[[3,'Айбек, прихожая','115, просрочен на 1 день',1]],[[5,'Студия Образец','117, срок завтра']],[[5,'Гульнара','112, клиент не знает'],[7,'Данияр','113, ждёт выдачи']]],P=[['ждут лист',16,0,''],['распил',19,0,'Нурлан, 24 мин',['Нурлан: Кухни Арча','Идёт 24 минуты']],['кромка',3,1,'115 стоит',['Эрлан: Айбек, прихожая','Стоит: брак, скол на фасаде']],['присадка',5,0,'Тимур, 1 час',['Тимур: Студия Образец','Идёт 1 час']],['готовы',12,0,'']];if(OUT.has('pr')){P[2][2]=0;P[2][3]='Эрлан';P[2][4]=['Эрлан: Айбек, прихожая','Идёт работа']}
+  $('scr').innerHTML=head('Цех сейчас',[])+`<div class="plan3"><canvas id="pc" width="780" height="912"></canvas>${P.map((p,i)=>`<button data-i="${i}" class="${p[2]?'b':''}"><b>${p[1]}</b><span>${p[0]}</span>${p[3]?'<br>'+p[3]:''}</button>`).join('')}</div>`+PB()+
+  `<div class="card">${[['Распил','Нурлан: Кухни Арча','идёт 24 мин'],['Кромка','Эрлан: Айбек, прихожая',OUT.has('pr')?'идёт':'брак',!OUT.has('pr')],['Присадка','Тимур: Студия Образец','идёт 1 ч']].map(r=>`<div class="rw"><div class="tx"><b>${r[0]}</b><small>${r[1]}</small></div><small class="${r[3]?'red':''}" style="font-weight:700">${r[2]}</small></div>`).join('')}</div>
+  <div class="cap">Сегодня</div><div class="card"><div class="goal"><b>26</b><span>из 40 листов по плану</span></div><div class="pg"><i style="width:65%"></i></div><div class="two"><span><b>124</b> м кромки</span><span><b>3</b> заказа принято</span></div>${bt('Аналитика','@Откроется аналитика').replace('class="bt','style="width:100%;margin-bottom:12px" class="bt')}</div>
+  <div class="cap">Опаздывают, 1</div><div class="card">${rowH(3,'Айбек, прихожая','<span class="red">115, просрочен на 1 день</span>','',1)}</div>`;
+  nav([['Доска','board'],['Заказы','list'],['Цех','cut'],['Ещё','more']],0,1);
+  SHOP.open(P,L)}};
+/* ---- живой цех руководителя ---- */
+const SHOP={v:{yaw:.25,tgt:.30,dist:14,foc:1090,cen:.475,run:0,fin:0,flash:0,th:.034,bl:0},on:false,last:0,
+ at:[[-2.55,-2.5,.72,-46,-46],[-1.35,-2.5,.85,38,-50],[-2.05,0,.75,-22,-22],[-1.0,2.9,0,4,0],[1.35,2.75,0,0,-2]],spots:[[-2.2,-2.3],[-.1,-2.3],[.5,0],[-.2,2.3],[1.72,2.3]],
+ open(P,L){this.keep=this.keep||{dist:7,yaw:S.yaw,tgt:S.tgt,foc:S.foc,cen:S.cen,run:S.run,fin:S.fin,flash:S.flash,th:S.th,bl:S.bl};Object.assign(S,this.v,{PN:P.map(p=>p[1]),PR:P.map(p=>p[2]||0),A:[P[1][2]?0:1,P[2][2]?0:1,P[3][2]?0:1,0]});this.on=true;this.last=0;
+  const show=i=>{const p=P[i];sheet(`<h2>${p[0][0].toUpperCase()+p[0].slice(1)}: ${LS(p[1])}</h2>${p[4]?`<div class="nowr"><b class="${p[2]?'red':''}">${p[4][0]}</b><span>${p[4][1]}</span></div>`:''}<div style="padding:0 8px">${L[i].map(o=>rowH(o[0],o[1],o[2],'',o[3])).join('')}</div>${CL}`)};
+  const w=390,pt=(q,y=0)=>proj([q[0],y,q[1]],456);
+  $('scr').querySelectorAll('.plan3 button').forEach((b,i)=>{const q=this.at[i],a=pt(q,q[2]);b.style.left=Math.max(4,a[0]+q[3])/3.9+'%';b.style.top=a[1]+q[4]+'px';b.onclick=()=>show(i)});
+  $('pc').onclick=e=>{const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*390,y=(e.clientY-r.top)/r.height*456;let m=1e9,k=0;this.spots.forEach((s,i)=>{const a=pt(s,.4),d=Math.hypot((a[0]-x)*.7,a[1]-y);if(d<m){m=d;k=i}});show(k)};this.frame(performance.now())},
+ frame(now){if(!this.on||!g||now-this.last<30||$('scr').scrollTop>440||$('ov').classList.contains('on')&&this.last)return;this.last=now;const c=$('pc');if(!c)return;if(gc.width!=780||gc.height!=912){gc.width=780;gc.height=912}use(4);paint(now/1000);c.getContext('2d').drawImage(gc,0,0)},
+ close(){if(!this.on)return;this.on=false;Object.assign(S,this.keep);this.keep=null}};
+function wire(){$('scr').querySelectorAll('[data-do]').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.dataset.do;if(b.textContent=='Выдать'&&!b.dataset.ok){sheet('<h2>Как отдаём заказ 113?</h2><div class="gr g1"><button data-g>Клиент забрал сам</button><button data-g>Передать водителю</button><button data-g>Отправили на такси</button></div>'+CL);$('sh').querySelectorAll('[data-g]').forEach((x,i)=>x.onclick=()=>{$('ov').classList.remove('on');b.dataset.ok=1;b.dataset.do=['Заказ выдан и перенесён в архив.','Водитель увидит доставку у себя.','Отмечено: такси отправлено.'][i];b.click()});return}if(m[0]=='@')return note(m.slice(1));note(m);const box=b.closest('[data-pr],.grp');if(box&&b.closest('.bb,.grp')){box.style.transition='.28s';box.classList.add('gone');if(box.dataset.c)OUT.add(box.dataset.c);else if(box.classList.contains('k'))OUT.add('pr');setTimeout(()=>{box.remove();if(role=='man'||role=='dir'){const y=$('scr').scrollTop;OFF[role]();wire();$('scr').scrollTop=y}},280)}})}
+/* ---- выбор роли ---- */
+function pick(r){SHOP.close();role=r;RR=ROLES[r];hideUndo();$('ov').classList.remove('on');[...$('sw').children].forEach(b=>b.classList.toggle('on',b.dataset.r==r));history.replaceState(null,'','#'+r);
+ if(RR.office){gen++;cutting=false;tw.length=0;OFF[r]();wire();$('scr').scrollTop=0;ui();return}
+ scale=Math.min(2,devicePixelRatio||1);slow=.016;cnt=-40;size();mode='idle';done=0;last=null;oi=0;day=RR.day;O=RR.ord?RR.ord[0]:{v:3};setup();if(RR.k==3)D.start();ui()}
+$('sw').innerHTML=Object.entries(ROLES).map(([k,r])=>`<button data-r="${k}">${r.t}</button>`).join('');$('sw').onclick=e=>e.target.dataset&&e.target.dataset.r&&pick(e.target.dataset.r);
+addEventListener('resize',()=>{size();if(role=='dir')pick('dir')});
+Promise.all([document.fonts.load('700 40px Onest','Я4'),document.fonts.load('500 20px Onest','Я')]).then(()=>{size();pick(ROLES[location.hash.slice(1)]?location.hash.slice(1):'saw');requestAnimationFrame(frame);setTimeout(()=>{if(parent!==window)parent.postMessage('cut-ready',location.origin)},700)});
+</script></body></html>
